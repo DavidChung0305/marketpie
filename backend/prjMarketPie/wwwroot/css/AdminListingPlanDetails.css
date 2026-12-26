@@ -1,0 +1,622 @@
+﻿
+/* ========================================
+   市集派 - 後台刊登方案詳細資料
+   AdminListingPlanDetails.css
+
+   Light / Dark
+
+   設計原則：
+   1. 淺色奶油系
+   2. 深色暖灰棕
+   3. 四個主要欄位同一行
+   4. 狀態僅顯示於右上角
+   5. 方案說明獨立一行
+   6. 建立及修改時間各自一行
+======================================== */
+
+/* ========================================
+   淺色模式變數
+======================================== */
+
+.listing-plan-details-page {
+    --detail-primary: #AA5234;
+    --detail-primary-hover: #8F4128;
+    --detail-text: #392F29;
+    --detail-muted: #675B50;
+    --detail-border: #E8DED2;
+    --detail-card: #FFFDFB;
+    --detail-surface: #FAF5EE;
+    --detail-button-text: #FFFFFF;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--detail-text);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .listing-plan-details-page *,
+    .listing-plan-details-page *::before,
+    .listing-plan-details-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式變數
+======================================== */
+
+[data-bs-theme="dark"] .listing-plan-details-page {
+    --detail-primary: #E3B582;
+    --detail-primary-hover: #F0C99E;
+    --detail-text: #F7F1E8;
+    --detail-muted: #E1D6C9;
+    --detail-border: #71685E;
+    --detail-card: #49453F;
+    --detail-surface: #5C554D;
+    --detail-button-text: #302F2B;
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .listing-plan-details-page
+    .listing-plan-details-page-header
+    .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   主要卡片
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    background: var(--detail-card);
+    border: 1px solid var(--detail-border);
+    border-radius: 18px;
+    color: var(--detail-text);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"]
+.listing-plan-details-page
+.listing-plan-details-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題區
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+/* ========================================
+   區塊標題
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.listing-plan-details-page .listing-plan-details-section-mark {
+    width: 5px;
+    height: 21px;
+    flex: 0 0 5px;
+    border-radius: 6px;
+    background: var(--detail-primary);
+}
+
+.listing-plan-details-page .listing-plan-details-section-heading h2 {
+    margin: 0;
+    color: var(--detail-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ========================================
+   狀態標籤
+   僅顯示在卡片右上角
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex-shrink: 0;
+    min-height: 32px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ========================================
+   狀態圓點
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ========================================
+   啟用：綠色
+======================================== */
+
+.listing-plan-details-page .status-active {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+/* ========================================
+   停用：灰色
+======================================== */
+
+.listing-plan-details-page .status-inactive {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   深色模式狀態標籤
+   保持淺底深字
+======================================== */
+
+[data-bs-theme="dark"]
+.listing-plan-details-page .status-active {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+[data-bs-theme="dark"]
+.listing-plan-details-page .status-inactive {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   卡片內容
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-card-body {
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+}
+
+/* ========================================
+   主要資料區
+   四個欄位同一行
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-main-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   主要欄位卡片
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-info-item {
+    min-width: 0;
+    min-height: 105px;
+    padding: 19px 20px;
+    background: var(--detail-surface);
+    border: 1px solid var(--detail-border);
+    border-radius: 12px;
+}
+
+    /* ========================================
+   欄位名稱
+======================================== */
+
+    .listing-plan-details-page .listing-plan-details-info-item dt {
+        margin: 0 0 12px;
+        color: var(--detail-muted);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.5;
+    }
+
+    /* ========================================
+   欄位內容
+======================================== */
+
+    .listing-plan-details-page .listing-plan-details-info-item dd {
+        margin: 0;
+        color: var(--detail-text);
+        font-size: 16px;
+        font-weight: 750;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+        /* ========================================
+   方案名稱
+======================================== */
+
+        .listing-plan-details-page
+        .listing-plan-details-info-item
+        dd.listing-plan-details-plan-name {
+            color: var(--detail-text);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        /* ========================================
+   方案價格
+======================================== */
+
+        .listing-plan-details-page
+        .listing-plan-details-info-item
+        dd.listing-plan-details-price {
+            color: var(--detail-primary);
+            font-size: 20px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+/* ========================================
+   刊登額度與有效月數
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-number {
+    color: var(--detail-text);
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.listing-plan-details-page .listing-plan-details-unit {
+    margin-left: 5px;
+    color: var(--detail-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ========================================
+   方案說明區
+   獨立一行
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-description-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--detail-border);
+}
+
+    .listing-plan-details-page .listing-plan-details-description-section h3 {
+        margin: 0 0 13px;
+        color: var(--detail-muted);
+        font-size: 14px;
+        font-weight: 750;
+        line-height: 1.5;
+    }
+
+/* ========================================
+   方案說明內容
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-description {
+    width: 100%;
+    min-height: 90px;
+    padding: 18px 20px;
+    background: var(--detail-surface);
+    border: 1px solid var(--detail-border);
+    border-radius: 12px;
+    color: var(--detail-text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   無方案說明
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-empty-text {
+    color: var(--detail-muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ========================================
+   時間資訊區
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-time-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 26px;
+    border-top: 1px solid var(--detail-border);
+}
+
+/* ========================================
+   每筆時間獨立一行
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-time-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 55px;
+    padding: 15px 4px;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+/* ========================================
+   時間欄位名稱
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-time-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    color: var(--detail-muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+    .listing-plan-details-page .listing-plan-details-time-label i {
+        color: var(--detail-primary);
+        font-size: 15px;
+    }
+
+/* ========================================
+   時間資料
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-time-value {
+    color: var(--detail-text);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   底部操作區
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ========================================
+   操作按鈕共用樣式
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-edit-btn,
+.listing-plan-details-page .listing-plan-details-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 19px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* ========================================
+   編輯方案按鈕
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-edit-btn {
+    background: var(--detail-primary);
+    border: 1px solid var(--detail-primary);
+    color: var(--detail-button-text);
+}
+
+    .listing-plan-details-page .listing-plan-details-edit-btn:hover {
+        background: var(--detail-primary-hover);
+        border-color: var(--detail-primary-hover);
+        color: var(--detail-button-text);
+    }
+
+/* ========================================
+   返回方案列表按鈕
+======================================== */
+
+.listing-plan-details-page .listing-plan-details-back-btn {
+    background: var(--detail-card);
+    border: 1px solid var(--detail-border);
+    color: var(--detail-text);
+}
+
+    .listing-plan-details-page .listing-plan-details-back-btn:hover {
+        background: var(--detail-surface);
+        border-color: var(--detail-primary);
+        color: var(--detail-primary);
+    }
+
+    /* ========================================
+   鍵盤焦點
+======================================== */
+
+    .listing-plan-details-page .listing-plan-details-edit-btn:focus-visible,
+    .listing-plan-details-page .listing-plan-details-back-btn:focus-visible {
+        outline: 3px solid rgba(170, 82, 52, .25);
+        outline-offset: 3px;
+    }
+
+[data-bs-theme="dark"]
+.listing-plan-details-page .listing-plan-details-edit-btn:focus-visible,
+[data-bs-theme="dark"]
+.listing-plan-details-page .listing-plan-details-back-btn:focus-visible {
+    outline-color: rgba(227, 181, 130, .45);
+}
+
+/* ========================================
+   RWD - 中型螢幕
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .listing-plan-details-page .listing-plan-details-main-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .listing-plan-details-page .listing-plan-details-card-body {
+        padding: 24px;
+    }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .listing-plan-details-page {
+        padding: 8px 0 20px;
+    }
+
+        .listing-plan-details-page .listing-plan-details-card {
+            border-radius: 14px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-card-header {
+            padding: 18px 16px;
+            gap: 12px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-section-heading h2 {
+            font-size: 15px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-card-body {
+            padding: 18px 16px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-main-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-info-item {
+            min-height: 100px;
+            padding: 14px;
+        }
+
+            .listing-plan-details-page .listing-plan-details-info-item dt {
+                font-size: 12px;
+            }
+
+            .listing-plan-details-page .listing-plan-details-info-item dd {
+                font-size: 14px;
+            }
+
+                .listing-plan-details-page .listing-plan-details-info-item dd.listing-plan-details-price,
+                .listing-plan-details-page .listing-plan-details-number {
+                    font-size: 17px;
+                }
+
+        .listing-plan-details-page .listing-plan-details-description-section {
+            margin-top: 22px;
+            padding-top: 20px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-description {
+            padding: 15px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-time-row {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .listing-plan-details-page .listing-plan-details-time-value {
+            padding-left: 24px;
+            text-align: left;
+        }
+}
+
+/* ========================================
+   RWD - 小螢幕
+======================================== */
+
+@media (max-width: 420px) {
+
+    .listing-plan-details-page .listing-plan-details-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .listing-plan-details-page .listing-plan-details-card-header {
+        align-items: flex-start;
+    }
+
+    .listing-plan-details-page .listing-plan-details-status {
+        padding: 5px 9px;
+        font-size: 11px;
+    }
+
+    .listing-plan-details-page .listing-plan-details-info-item {
+        min-height: auto;
+    }
+
+    .listing-plan-details-page .listing-plan-details-actions {
+        gap: 10px;
+    }
+}

@@ -1,0 +1,274 @@
+
+@model prjMarketPie.ViewModels.ListingPlan.CListingPlanViewModel
+
+@{
+    ViewData["Title"] = "編輯刊登方案";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminListingPlanEdit.css"
+      asp-append-version="true" />
+
+<div class="listing-plan-edit-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="listing-plan-edit-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "編輯刊登方案",
+                Subtitle: "修改市集刊登方案的價格、額度、有效期限與啟用狀態"
+            )
+        )
+
+    </div>
+
+    @* ========================================
+       編輯表單
+    ======================================== *@
+
+    <form asp-action="Edit"
+          method="post"
+          class="listing-plan-edit-form">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="ListingPlanId" />
+
+        <section class="listing-plan-edit-card">
+
+            @* 卡片標題 *@
+
+            <div class="listing-plan-edit-card-header">
+
+                <div class="listing-plan-edit-section-heading">
+
+                    <span class="listing-plan-edit-section-mark"></span>
+
+                    <h2>修改刊登方案內容</h2>
+
+                </div>
+
+            </div>
+
+            <div class="listing-plan-edit-card-body">
+
+                @* ========================================
+                   Model 驗證訊息
+                ======================================== *@
+
+                <div asp-validation-summary="ModelOnly"
+                     class="listing-plan-edit-validation-summary text-danger">
+                </div>
+
+                @* ========================================
+                   第一行：四個主要欄位
+                ======================================== *@
+
+                <div class="listing-plan-edit-main-grid">
+
+                    @* 方案名稱 *@
+
+                    <div class="listing-plan-edit-field">
+
+                        <label asp-for="PlanName"
+                               class="listing-plan-edit-label">
+                        </label>
+
+                        <input asp-for="PlanName"
+                               class="form-control listing-plan-edit-input"
+                               placeholder="請輸入方案名稱" />
+
+                        <span asp-validation-for="PlanName"
+                              class="listing-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 方案價格 *@
+
+                    <div class="listing-plan-edit-field">
+
+                        <label asp-for="Price"
+                               class="listing-plan-edit-label">
+                        </label>
+
+                        <div class="listing-plan-edit-input-group">
+
+                            <span class="listing-plan-edit-input-prefix">
+                                NT$
+                            </span>
+
+                            <input asp-for="Price"
+                                   class="form-control listing-plan-edit-input has-prefix"
+                                   placeholder="請輸入方案價格" />
+
+                        </div>
+
+                        <span asp-validation-for="Price"
+                              class="listing-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 刊登額度 *@
+
+                    <div class="listing-plan-edit-field">
+
+                        <label asp-for="ListingQuota"
+                               class="listing-plan-edit-label">
+                        </label>
+
+                        <div class="listing-plan-edit-input-group">
+
+                            <input asp-for="ListingQuota"
+                                   class="form-control listing-plan-edit-input has-suffix"
+                                   placeholder="請輸入刊登額度" />
+
+                            <span class="listing-plan-edit-input-suffix">
+                                場
+                            </span>
+
+                        </div>
+
+                        <span asp-validation-for="ListingQuota"
+                              class="listing-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 有效月數 *@
+
+                    <div class="listing-plan-edit-field">
+
+                        <label asp-for="ValidMonths"
+                               class="listing-plan-edit-label">
+                        </label>
+
+                        <div class="listing-plan-edit-input-group">
+
+                            <input asp-for="ValidMonths"
+                                   class="form-control listing-plan-edit-input has-suffix"
+                                   placeholder="請輸入有效月數" />
+
+                            <span class="listing-plan-edit-input-suffix">
+                                個月
+                            </span>
+
+                        </div>
+
+                        <span asp-validation-for="ValidMonths"
+                              class="listing-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   第二行：方案說明
+                ======================================== *@
+
+                <div class="listing-plan-edit-description-section">
+
+                    <div class="listing-plan-edit-field">
+
+                        <label asp-for="Description"
+                               class="listing-plan-edit-label">
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control listing-plan-edit-textarea"
+                                  rows="5"
+                                  placeholder="請輸入方案說明"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="listing-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   第三行：啟用狀態
+                ======================================== *@
+
+                <div class="listing-plan-edit-status-section">
+
+                    <div class="listing-plan-edit-status-info">
+
+                        <div class="listing-plan-edit-status-title">
+                            啟用狀態
+                        </div>
+
+                        <p class="listing-plan-edit-status-description">
+                            控制此刊登方案是否啟用
+                        </p>
+
+                    </div>
+
+                    <div class="listing-plan-edit-status-control">
+
+                        <label class="listing-plan-edit-switch"
+                               for="IsActive">
+
+                            <input asp-for="IsActive"
+                                   class="listing-plan-edit-switch-input"
+                                   role="switch" />
+
+                            <span class="listing-plan-edit-switch-slider"></span>
+
+                        </label>
+
+                        <span asp-validation-for="IsActive"
+                              class="listing-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        @* ========================================
+           底部操作按鈕
+        ======================================== *@
+
+        <div class="listing-plan-edit-actions">
+
+            <button type="submit"
+                    class="listing-plan-edit-save-btn">
+
+                <i class="bi bi-check-lg"></i>
+
+                儲存修改
+
+            </button>
+
+            <a asp-action="Index"
+               class="listing-plan-edit-back-btn">
+
+                <i class="bi bi-arrow-left"></i>
+
+                返回刊登方案列表
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

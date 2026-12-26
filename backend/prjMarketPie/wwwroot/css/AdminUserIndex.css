@@ -1,0 +1,571 @@
+﻿/* ========================================
+   市集派 - 後台使用者管理清單
+   AdminUserIndex.css | Light / Dark
+   ======================================== */
+.user-page {
+    --user-orange: #AA5234;
+    --user-orange-dark: #8F4128;
+    --user-brown: #392F29;
+    --user-muted: #675B50;
+    --user-border: #E8DED2;
+    --user-card: #FFFDFB;
+    --user-table-bg: #FFFDFB;
+    --user-table-head: #FFF9F2;
+    --user-table-hover: #FAF0E6;
+    --user-input: #FFFCF8;
+    --user-input-border: #BDA18B;
+    --user-input-text: #392F29;
+    --user-placeholder: #78695D;
+    --user-label: #514036;
+    --user-subtle: #F7E8D8;
+    --user-focus: rgba(170,82,52,.20);
+    --user-button-text: #FFFFFF;
+    padding: 8px 12px 24px;
+    color: var(--user-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    min-width: 0;
+}
+
+/* 深色主題：與 AdminLayout 暖灰棕一致 */
+[data-bs-theme="dark"] .user-page {
+    --user-orange: #E3B582;
+    --user-orange-dark: #F0C99E;
+    --user-brown: #F7F1E8;
+    --user-muted: #E1D6C9;
+    --user-border: #71685E;
+    --user-card: #49453F;
+    --user-table-bg: #5C554D;
+    --user-table-head: #6B6259;
+    --user-table-hover: #686056;
+    --user-input: #625A50;
+    --user-input-border: #B59B81;
+    --user-input-text: #FFF8EE;
+    --user-placeholder: #E4D5C5;
+    --user-label: #F0E4D6;
+    --user-subtle: #5B4C40;
+    --user-focus: rgba(227,181,130,.25);
+    --user-button-text: #302F2B;
+}
+
+/* 頁首：標題內容由共用 _AdminPageHeader 與 AdminLayout.css 管理 */
+.user-page-header .mp-page-header {
+    margin-bottom: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.user-page-header .user-total {
+    flex-shrink: 0;
+}
+
+/* 頁首 */
+.user-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.user-page .user-total {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    background: #F4DCC5;
+    border: 2px solid #CDA17E;
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: 0 3px 10px rgba(104, 66, 39, .09);
+    color: var(--user-brown);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .user-page .user-total strong {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1;
+        color: #944424;
+    }
+
+/* 查詢結果：深色模式維持醒目的暖金色對比 */
+[data-bs-theme="dark"] .user-page .user-total {
+    background: #705744;
+    border-color: #C8A17A;
+    color: #FFF1DF;
+    box-shadow: 0 3px 12px rgba(0,0,0,.12);
+}
+
+    [data-bs-theme="dark"] .user-page .user-total strong {
+        color: #FFD19B;
+    }
+
+/* 共用卡片 */
+.user-page .user-card {
+    background: var(--user-card);
+    border: 1px solid var(--user-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60,40,26,.06);
+    margin-bottom: 24px;
+    color: var(--user-brown);
+    min-width: 0;
+}
+
+[data-bs-theme="dark"] .user-page .user-card {
+    box-shadow: none;
+}
+
+.user-page .user-search-card {
+    padding: 25px 28px;
+}
+
+.user-page .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .user-page .section-heading h2 {
+        font-size: 17px;
+        font-weight: 750;
+        margin: 0;
+        color: var(--user-brown);
+    }
+
+.user-page .section-mark {
+    width: 5px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--user-orange);
+    flex: 0 0 5px;
+}
+
+/* 搜尋區：兩種主題均加強輸入框辨識度 */
+.user-page .search-grid {
+    display: grid;
+    grid-template-columns: minmax(220px,1.5fr) minmax(0,1fr) minmax(0,1fr);
+    gap: 18px;
+    margin-top: 23px;
+}
+
+.user-page .search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+    .user-page .search-field label {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--user-label);
+    }
+
+    .user-page .search-field input,
+    .user-page .search-field .form-control {
+        width: 100%;
+        min-height: 45px;
+        padding: 10px 13px;
+        border: 1.5px solid var(--user-input-border);
+        border-radius: 10px;
+        background: var(--user-input);
+        color: var(--user-input-text);
+        font-size: 14px;
+        font-weight: 550;
+        outline: none;
+        box-shadow: 0 1px 3px rgba(55,35,23,.06);
+        transition: border-color .2s, box-shadow .2s, background .2s;
+        color-scheme: light;
+    }
+
+[data-bs-theme="dark"] .user-page .search-field input,
+[data-bs-theme="dark"] .user-page .search-field .form-control {
+    color-scheme: dark;
+}
+
+.user-page .search-field input:focus,
+.user-page .search-field .form-control:focus {
+    border-color: var(--user-orange);
+    background: var(--user-input);
+    color: var(--user-input-text);
+    box-shadow: 0 0 0 3px var(--user-focus);
+}
+
+.user-page .search-field input::placeholder,
+.user-page .search-field .form-control::placeholder {
+    color: var(--user-placeholder);
+    opacity: 1;
+}
+
+.user-page .search-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.user-page .btn-search,
+.user-page .btn-reset {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 41px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.user-page .btn-search {
+    border: 1px solid var(--user-orange);
+    background: var(--user-orange);
+    color: var(--user-button-text);
+}
+
+    .user-page .btn-search:hover {
+        background: var(--user-orange-dark);
+        border-color: var(--user-orange-dark);
+        color: var(--user-button-text);
+        transform: translateY(-1px);
+    }
+
+.user-page .btn-reset {
+    background: var(--user-input);
+    color: var(--user-input-text);
+    border: 1px solid var(--user-input-border);
+}
+
+    .user-page .btn-reset:hover {
+        background: var(--user-table-head);
+        color: var(--user-brown);
+    }
+
+.user-page .user-validation {
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+[data-bs-theme="dark"] .user-page .user-validation {
+    color: #FFAAA0;
+}
+
+.user-page .user-validation:empty {
+    display: none;
+}
+
+.user-page .user-validation ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* 清單卡片 */
+.user-page .user-list-card {
+    overflow: hidden;
+}
+
+.user-page .list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--user-border);
+    gap: 12px;
+}
+
+.user-page .list-count {
+    color: var(--user-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-page .user-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 表格：表頭與資料列有清楚的色階區隔 */
+[data-bs-theme="dark"] .user-page .user-table thead th {
+    border-bottom-color: #928071;
+}
+
+.user-page .user-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: auto;
+    background: var(--user-table-bg);
+    color: var(--user-brown);
+    --bs-table-bg: var(--user-table-bg);
+    --bs-table-color: var(--user-brown);
+    --bs-table-border-color: var(--user-border);
+}
+
+    .user-page .user-table thead,
+    .user-page .user-table thead th {
+        background: var(--user-table-head);
+    }
+
+        .user-page .user-table thead th {
+            padding: 16px 13px;
+            text-align: center;
+            color: var(--user-brown);
+            font-weight: 750;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--user-border);
+        }
+
+    .user-page .user-table tbody td {
+        padding: 16px 13px;
+        color: var(--user-brown);
+        background: var(--user-table-bg);
+        border-bottom: 1px solid var(--user-border);
+        vertical-align: middle;
+        font-weight: 550;
+    }
+    /* 表頭全置中；資料欄位僅指定序、身分、狀態、日期、操作置中 */
+    .user-page .user-table thead th {
+        text-align: center;
+    }
+
+    .user-page .user-table tbody tr > td:nth-child(1):not(.empty-state),
+    .user-page .user-table tbody tr > td:nth-child(2),
+    .user-page .user-table tbody tr > td:nth-child(6),
+    .user-page .user-table tbody tr > td:nth-child(7),
+    .user-page .user-table tbody tr > td:nth-child(8) {
+        text-align: center;
+    }
+    /* Email、名稱及統編／身分證保留靠左，避免內容難以掃讀 */
+    .user-page .user-table tbody tr > td:nth-child(3),
+    .user-page .user-table tbody tr > td:nth-child(4),
+    .user-page .user-table tbody tr > td:nth-child(5) {
+        text-align: left;
+    }
+
+    .user-page .user-table tbody tr:hover td {
+        background: var(--user-table-hover);
+    }
+
+    .user-page .user-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .user-page .user-table thead tr > th:first-child,
+    .user-page .user-table tbody tr > td:first-child:not(.empty-state),
+    .user-page .user-table thead th.index-cell,
+    .user-page .user-table tbody td.index-cell {
+        text-align: center !important;
+        width: 55px;
+        min-width: 55px;
+    }
+
+    .user-page .user-table tbody td.index-cell,
+    .user-page .user-table tbody tr > td:first-child:not(.empty-state) {
+        color: var(--user-muted);
+        font-weight: 650;
+    }
+
+    .user-page .user-table .email-cell {
+        color: var(--user-brown);
+        font-weight: 600;
+        min-width: 175px;
+        overflow-wrap: anywhere;
+    }
+
+    .user-page .user-table .name-cell {
+        font-weight: 750;
+        color: var(--user-brown);
+        min-width: 110px;
+    }
+
+    .user-page .user-table .taxid-cell {
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .4px;
+        color: var(--user-muted);
+        font-weight: 600;
+    }
+
+    .user-page .user-table .date-cell {
+        white-space: nowrap;
+        color: var(--user-muted);
+        font-weight: 600;
+    }
+
+/* 身分、帳號狀態標籤：維持語意顏色 */
+.user-page .role-tag,
+.user-page .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.user-page .role-organizer {
+    color: #8B4F21;
+    background: #FFEBD2;
+}
+
+.user-page .role-vendor {
+    color: #2F6B4F;
+    background: #DFF1E6;
+}
+
+.user-page .role-member {
+    color: #53538B;
+    background: #EAE8FA;
+}
+
+.user-page .role-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+.user-page .status-normal {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+.user-page .status-suspended {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+.user-page .status-locked {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+.user-page .status-disabled {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+.user-page .status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+.user-page .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 7px;
+}
+
+/* 修改按鈕 */
+.user-page .btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border: 1px solid #CDA482;
+    border-radius: 8px;
+    background: #FFF2E5;
+    color: #95502E;
+    font-weight: 750;
+    font-size: 12px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+    .user-page .btn-edit:hover {
+        background: #F6DFCB;
+        color: #793B20;
+    }
+
+[data-bs-theme="dark"] .user-page .btn-edit {
+    border-color: #B99B7D;
+    background: #655344;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"] .user-page .btn-edit:hover {
+        background: #79614D;
+        color: #FFF1DE;
+    }
+
+/* 無資料 */
+.user-page .user-table .empty-state {
+    text-align: center !important;
+    padding: 55px 20px !important;
+    width: auto;
+    min-width: 0;
+}
+
+.user-page .empty-title {
+    font-size: 15px;
+    font-weight: 750;
+    color: var(--user-brown);
+}
+
+.user-page .empty-state p {
+    margin: 8px 0 0;
+    color: var(--user-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* RWD */
+@media (max-width: 900px) {
+    .user-page {
+        padding: 8px 8px 20px;
+    }
+
+        .user-page .search-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .user-page .search-field:first-child {
+            grid-column: 1 / -1;
+        }
+}
+
+@media (max-width: 600px) {
+    .user-page .user-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .user-page .user-search-card {
+        padding: 20px 16px;
+    }
+
+    .user-page .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-page .search-field:first-child {
+        grid-column: auto;
+    }
+
+    .user-page .search-actions {
+        flex-wrap: wrap;
+    }
+
+    .user-page .btn-search, .user-page .btn-reset {
+        flex: 1;
+    }
+
+    .user-page .list-heading {
+        padding: 18px 16px;
+    }
+
+    .user-page .user-table {
+        min-width: 800px;
+    }
+}

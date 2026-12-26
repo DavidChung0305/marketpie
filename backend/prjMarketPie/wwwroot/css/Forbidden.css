@@ -1,0 +1,140 @@
+﻿/* 403 頁面容器 */
+.forbidden-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* 403 卡片 */
+.forbidden-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 55px 35px;
+    background-color: #FFFDF7;
+    border: 1px solid #E8D8C8;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(91, 59, 39, 0.08);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* 圖示背景 */
+.forbidden-icon {
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #F8E7DC;
+    color: #A94F30;
+    font-size: 40px;
+    line-height: 1;
+}
+
+    /* 讓盾牌圖示本身置中 */
+    .forbidden-icon i {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        line-height: 1;
+    }
+
+/* 403 數字 */
+.forbidden-code {
+    margin-bottom: 16px;
+    color: #A94F30;
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 3px;
+}
+
+/* 標題 */
+.forbidden-title {
+    margin-bottom: 16px;
+    color: #49352B;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* 說明文字 */
+.forbidden-description {
+    margin-bottom: 30px;
+    color: #8B776A;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+    .forbidden-description span {
+        display: block;
+    }
+
+/* 返回首頁按鈕 */
+.forbidden-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 28px;
+    background-color: #A94F30;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+    /* 首頁圖示置中 */
+    .forbidden-button i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        line-height: 1;
+    }
+
+    .forbidden-button .bi {
+        position: relative;
+        top: -2px;
+    }
+
+    .forbidden-button:hover {
+        background-color: #8F4027;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+/* 手機版 */
+@@media (max-width: 768px) {
+    .forbidden-page {
+        min-height: 65vh;
+        padding: 24px 12px;
+    }
+
+    .forbidden-card {
+        padding: 40px 20px;
+    }
+
+    .forbidden-code {
+        font-size: 60px;
+    }
+
+    .forbidden-title {
+        font-size: 21px;
+    }
+
+    .forbidden-description {
+        font-size: 14px;
+    }
+}

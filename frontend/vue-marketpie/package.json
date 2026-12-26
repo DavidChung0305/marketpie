@@ -1,0 +1,34 @@
+{
+  "name": "marketpie-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "vite build",
+    "test:browser": "node tests/check-browser.mjs",
+    "format": "prettier --write src/ index.html vite.config.js"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@heroicons/vue": "^2.2.0",
+    "axios": "^1.20.0",
+    "heroicons": "^2.2.0",
+    "pinia": "^3.0.3",
+    "swiper": "^14.3.0",
+    "vue": "^3.5.42",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "prettier": "^3.9.6",
+    "vite": "^8.2.2",
+    "vite-plugin-vue-devtools": "^8.2.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  }
+}

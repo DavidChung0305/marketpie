@@ -1,0 +1,816 @@
+﻿
+@using prjMarketPie.Services
+@using prjMarketPie.Models
+@using prjMarketPie.ViewModels
+@inject CRolePermissionService PermissionService
+@inject CCurrentPersonService CurrentPersonService
+
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+
+    // 透過 Service 取得目前後台登入者 AccountId
+    int? loginAccountId = CurrentPersonService.GetAccountId(CEnums.LoginType.Admin);
+
+    // 取得資料庫中的最新登入者資料
+    CLoginPersonViewModel? currentPerson = loginAccountId.HasValue
+        ? CurrentPersonService.GetLoginPerson(loginAccountId.Value)
+        : null;
+
+    // Sidebar 顯示最新姓名及身分
+    string? loginName = currentPerson?.PersonName;
+    string? roleName = currentPerson?.RoleName;
+    int? roleId = currentPerson?.RoleId;
+
+    bool HasPermission(string code) =>
+        loginAccountId.HasValue &&
+        roleId.HasValue &&
+        PermissionService.HasPermission(roleId.Value, code);
+
+    bool canViewUsers = HasPermission("A0003R");
+    bool canViewSuspensionHistory = HasPermission("A0004R");
+    bool canViewStaff = HasPermission("A0001R");
+    bool canViewMarkets = HasPermission("A0006R");
+    bool canViewCategories = HasPermission("A0007R");
+    bool canViewListingPlans = HasPermission("A0011R");
+    bool canViewListingCredits = HasPermission("A0011R");
+    bool canViewPromotionPlans = HasPermission("A0008R");
+    bool canViewSupport = HasPermission("A0010R");
+    bool canViewRolePermission = HasPermission("A0002R");
+    bool canViewAnnouncements = HasPermission("A0012R");
+    bool canViewPayments = HasPermission("A0009R");
+
+    // 會員管理與停權紀錄使用同一個 Controller，
+    // 因此需要同時判斷 Action。
+    bool isSuspensionHistory =
+        controller == "AdminUser" &&
+        action == "SuspensionHistory";
+
+    bool isUserManagement =
+        controller == "AdminUser" &&
+        !isSuspensionHistory;
+
+    // 帳號與人員管理
+    var accounts = new[] { "AdminUser", "AdminStaff" };
+
+    // 市集與內容管理
+    var markets = new[] {
+        "AdminMarket",
+        "AdminCategory",
+        "AdminAnnouncement"
+    };
+
+    // 方案與刊登管理
+    var plans = new[] {
+        "AdminListingPlan",
+        "AdminListingCredit",
+        "AdminPromotionPlans"
+    };
+
+    // 金流管理
+    var payment = new[] { "Payment" };
+
+    // 客服管理
+    var support = new[] { "SupportTicket" };
+
+    // 系統設定
+    var system = new[] { "AdminRolePermission" };
+}
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - 市集派 MarketPie</title>
+
+    <script>
+        // 在 CSS 載入前套用主題，避免深色模式重新整理時閃白。
+        (function () {
+            var saved =
+                localStorage.getItem('marketpie-admin-theme') ||
+                localStorage.getItem('theme');
+
+            var theme = saved === 'dark' ? 'dark' : 'light';
+
+            document.documentElement.setAttribute(
+                'data-bs-theme',
+                theme
+            );
+
+            document.documentElement.style.colorScheme = theme;
+
+            // 在主題開關完成初始化前先隱藏，
+            // 避免看到切換動畫。
+            document.documentElement.classList.add(
+                'mp-theme-initializing'
+            );
+        })();
+    </script>
+
+    <style>
+        /* 初始化期間隱藏主題開關 */
+        .mp-theme-initializing .mp-theme-row {
+            visibility: hidden !important;
+        }
+
+        /* 頁面切換時不播放初始動畫 */
+        .mp-theme-initializing .mp-switch,
+        .mp-theme-initializing .mp-switch *,
+        .mp-theme-initializing .mp-switch *::before,
+        .mp-theme-initializing .mp-switch *::after {
+            transition: none !important;
+            animation: none !important;
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/mazer/assets/extensions/bootstrap-icons/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/AdminLayout.css"
+          asp-append-version="true" />
+
+    @* 不載入 Mazer app.css、initTheme.js、app.js，
+       也不載入舊 site.css。 *@
+</head>
+
+<body class="mp-admin">
+
+    <div class="mp-shell">
+
+        <div class="mp-backdrop"
+             id="mp-backdrop"
+             hidden></div>
+
+        <!-- ========================================
+             側邊導覽列
+             ======================================== -->
+        <aside class="mp-sidebar"
+               id="mp-sidebar"
+               aria-label="後台導覽">
+
+            <!-- Sidebar 標頭 -->
+            <div class="mp-sidebar-head">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="mp-brand">
+                    市集派 <span>MarketPie</span>
+                </a>
+
+                <button type="button"
+                        class="mp-sidebar-close"
+                        id="mp-sidebar-close"
+                        aria-label="關閉選單">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+                <!-- 深淺色模式 -->
+                <div class="mp-theme-row">
+
+                    <i class="bi bi-sun-fill"
+                       aria-hidden="true"></i>
+
+                    <label class="mp-switch"
+                           for="toggle-dark">
+
+                        <input type="checkbox"
+                               id="toggle-dark"
+                               role="switch"
+                               aria-label="深色模式" />
+
+                        <span class="mp-switch-track"></span>
+                    </label>
+
+                    <i class="bi bi-moon-stars-fill"
+                       aria-hidden="true"></i>
+
+                </div>
+            </div>
+
+            <!-- ========================================
+                 登入者資訊
+                 ======================================== -->
+            <div class="mp-account">
+
+                @if (loginAccountId != null)
+                {
+                    <div class="mp-account-name">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <span id="mp-sidebar-account-name">
+                            @loginName
+                        </span>
+
+                    </div>
+
+                    <div class="mp-account-role">
+                        @roleName
+                    </div>
+
+                    <a asp-controller="Account"
+                       asp-action="Logout"
+                       class="mp-account-link">
+
+                        <i class="bi bi-box-arrow-right"></i>
+                        登出
+
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="mp-account-link">
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        登入
+
+                    </a>
+                }
+
+            </div>
+
+            <!-- ========================================
+                 功能選單
+                 ======================================== -->
+            <nav class="mp-nav" aria-label="功能選單">
+
+                <!-- 首頁與個人資料 -->
+                <ul class="mp-group-list">
+
+                    <li>
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="mp-nav-link @(controller == "Home" ? "is-active" : "")"
+                           aria-current="@(controller == "Home" ? "page" : null)">
+
+                            <i class="bi bi-house-door-fill"></i>
+                            <span>首頁總覽</span>
+
+                        </a>
+                    </li>
+
+                    @if (loginAccountId != null)
+                    {
+                        <li>
+                            <a asp-controller="AdminStaffProfile"
+                               asp-action="Index"
+                               class="mp-nav-link @(controller == "AdminStaffProfile" ? "is-active" : "")"
+                               aria-current="@(controller == "AdminStaffProfile" ? "page" : null)">
+
+                                <i class="bi bi-person-vcard"></i>
+                                <span>我的個人資料</span>
+
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+                <!-- ========================================
+                     帳號與人員管理
+                     ======================================== -->
+                @if (canViewUsers ||
+                     canViewSuspensionHistory ||
+                     canViewStaff)
+                {
+                    <section class="mp-nav-group">
+
+                        <button class="mp-group-button"
+                                type="button"
+                                aria-expanded="@(accounts.Contains(controller) ? "true" : "false")"
+                                aria-controls="mp-group-accounts">
+
+                            <span>帳號與人員管理</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <ul class="mp-group-list"
+                            id="mp-group-accounts"
+                            hidden="@(!accounts.Contains(controller))">
+
+                            <!-- 會員管理 -->
+                            @if (canViewUsers)
+                            {
+                                <li>
+                                    <a asp-controller="AdminUser"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(isUserManagement ? "is-active" : "")"
+                                       aria-current="@(isUserManagement ? "page" : null)">
+
+                                        <i class="bi bi-people-fill"></i>
+                                        <span>會員管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- 停權紀錄管理：新增 -->
+                            @if (canViewSuspensionHistory)
+                            {
+                                <li>
+                                    <a asp-controller="AdminUser"
+                                       asp-action="SuspensionHistory"
+                                       class="mp-nav-link @(isSuspensionHistory ? "is-active" : "")"
+                                       aria-current="@(isSuspensionHistory ? "page" : null)">
+
+                                        <i class="bi bi-shield-exclamation"></i>
+                                        <span>停權紀錄管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                            <!-- 平台人員管理 -->
+                            @if (canViewStaff)
+                            {
+                                <li>
+                                    <a asp-controller="AdminStaff"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminStaff" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminStaff" ? "page" : null)">
+
+                                        <i class="bi bi-person-badge-fill"></i>
+                                        <span>平台人員管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+                    </section>
+                }
+
+                <!-- ========================================
+                     市集與內容管理
+                     ======================================== -->
+                @if (canViewMarkets ||
+                     canViewCategories ||
+                     canViewAnnouncements)
+                {
+                    <section class="mp-nav-group">
+
+                        <button class="mp-group-button"
+                                type="button"
+                                aria-expanded="@(markets.Contains(controller) ? "true" : "false")"
+                                aria-controls="mp-group-markets">
+
+                            <span>市集與內容管理</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <ul class="mp-group-list"
+                            id="mp-group-markets"
+                            hidden="@(!markets.Contains(controller))">
+
+                            @if (canViewMarkets)
+                            {
+                                <li>
+                                    <a asp-controller="AdminMarket"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminMarket" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminMarket" ? "page" : null)">
+
+                                        <i class="bi bi-shop"></i>
+                                        <span>市集管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                            @if (canViewCategories)
+                            {
+                                <li>
+                                    <a asp-controller="AdminCategory"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminCategory" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminCategory" ? "page" : null)">
+
+                                        <i class="bi bi-tags-fill"></i>
+                                        <span>市集分類管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                            @if (canViewAnnouncements)
+                            {
+                                <li>
+                                    <a asp-controller="AdminAnnouncement"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminAnnouncement" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminAnnouncement" ? "page" : null)">
+
+                                        <i class="bi bi-megaphone"></i>
+                                        <span>跑馬燈公告管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+                    </section>
+                }
+
+                <!-- ========================================
+                     方案與刊登管理
+                     ======================================== -->
+                @if (canViewListingPlans ||
+                     canViewListingCredits ||
+                     canViewPromotionPlans)
+                {
+                    <section class="mp-nav-group">
+
+                        <button class="mp-group-button"
+                                type="button"
+                                aria-expanded="@(plans.Contains(controller) ? "true" : "false")"
+                                aria-controls="mp-group-plans">
+
+                            <span>方案與刊登管理</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <ul class="mp-group-list"
+                            id="mp-group-plans"
+                            hidden="@(!plans.Contains(controller))">
+
+                            @if (canViewListingPlans)
+                            {
+                                <li>
+                                    <a asp-controller="AdminListingPlan"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminListingPlan" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminListingPlan" ? "page" : null)">
+
+                                        <i class="bi bi-card-list"></i>
+                                        <span>刊登方案管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                            @if (canViewListingCredits)
+                            {
+                                <li>
+                                    <a asp-controller="AdminListingCredit"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminListingCredit" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminListingCredit" ? "page" : null)">
+
+                                        <i class="bi bi-journal-check"></i>
+                                        <span>主辦方刊登額度</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                            @if (canViewPromotionPlans)
+                            {
+                                <li>
+                                    <a asp-controller="AdminPromotionPlans"
+                                       asp-action="Index"
+                                       class="mp-nav-link @(controller == "AdminPromotionPlans" ? "is-active" : "")"
+                                       aria-current="@(controller == "AdminPromotionPlans" ? "page" : null)">
+
+                                        <i class="bi bi-megaphone-fill"></i>
+                                        <span>曝光方案管理</span>
+
+                                    </a>
+                                </li>
+                            }
+
+                        </ul>
+                    </section>
+                }
+
+                <!-- ========================================
+                     金流管理
+                     ======================================== -->
+                @if (canViewPayments)
+                {
+                    <section class="mp-nav-group">
+
+                        <button class="mp-group-button"
+                                type="button"
+                                aria-expanded="@(payment.Contains(controller) ? "true" : "false")"
+                                aria-controls="mp-group-payment">
+
+                            <span>金流管理</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <ul class="mp-group-list"
+                            id="mp-group-payment"
+                            hidden="@(!payment.Contains(controller))">
+
+                            <li>
+                                <a asp-controller="Payment"
+                                   asp-action="Index"
+                                   class="mp-nav-link @(controller == "Payment" ? "is-active" : "")"
+                                   aria-current="@(controller == "Payment" ? "page" : null)">
+
+                                    <i class="bi bi-credit-card-fill"></i>
+                                    <span>付款紀錄</span>
+
+                                </a>
+                            </li>
+
+                        </ul>
+                    </section>
+                }
+
+                <!-- ========================================
+                     客服管理
+                     ======================================== -->
+                @if (canViewSupport)
+                {
+                    <section class="mp-nav-group">
+
+                        <button class="mp-group-button"
+                                type="button"
+                                aria-expanded="@(support.Contains(controller) ? "true" : "false")"
+                                aria-controls="mp-group-support">
+
+                            <span>客服管理</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <ul class="mp-group-list"
+                            id="mp-group-support"
+                            hidden="@(!support.Contains(controller))">
+
+                            <li>
+                                <a asp-controller="SupportTicket"
+                                   asp-action="Index"
+                                   class="mp-nav-link @(controller == "SupportTicket" ? "is-active" : "")"
+                                   aria-current="@(controller == "SupportTicket" ? "page" : null)">
+
+                                    <i class="bi bi-chat-dots"></i>
+                                    <span>客服案件管理</span>
+
+                                </a>
+                            </li>
+
+                        </ul>
+                    </section>
+                }
+
+                <!-- ========================================
+                     系統設定
+                     ======================================== -->
+                @if (canViewRolePermission)
+                {
+                    <section class="mp-nav-group">
+
+                        <button class="mp-group-button"
+                                type="button"
+                                aria-expanded="@(system.Contains(controller) ? "true" : "false")"
+                                aria-controls="mp-group-system">
+
+                            <span>系統設定</span>
+                            <i class="bi bi-chevron-down"></i>
+
+                        </button>
+
+                        <ul class="mp-group-list"
+                            id="mp-group-system"
+                            hidden="@(!system.Contains(controller))">
+
+                            <li>
+                                <a asp-controller="AdminRolePermission"
+                                   asp-action="Index"
+                                   class="mp-nav-link @(controller == "AdminRolePermission" ? "is-active" : "")"
+                                   aria-current="@(controller == "AdminRolePermission" ? "page" : null)">
+
+                                    <i class="bi bi-shield-lock-fill"></i>
+                                    <span>身分權限管理</span>
+
+                                </a>
+                            </li>
+
+                        </ul>
+                    </section>
+                }
+
+            </nav>
+        </aside>
+
+        <!-- ========================================
+             主內容區
+             ======================================== -->
+        <div class="mp-main" id="main">
+
+            <!-- 手機版標頭 -->
+            <header class="mp-mobile-header">
+
+                <button type="button"
+                        id="mp-sidebar-open"
+                        class="mp-menu-button"
+                        aria-label="開啟導覽選單"
+                        aria-controls="mp-sidebar"
+                        aria-expanded="false">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <span>市集派 MarketPie</span>
+
+            </header>
+
+            <!-- 頁面內容 -->
+            <main class="mp-page-content page-content"
+                  id="mp-content">
+
+                @RenderBody()
+
+            </main>
+
+            <!-- 頁尾 -->
+            <footer class="mp-footer">
+                2026 &copy; 市集派 MarketPie
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ========================================
+         共用 JavaScript
+         ======================================== -->
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    <script>
+        // 提供個資頁面更新 Sidebar 姓名的共用方法。
+        window.updateAdminSidebarName = function (newName) {
+
+            if (typeof newName !== 'string') return;
+
+            const name = newName.trim();
+
+            if (!name) return;
+
+            const nameElement =
+                document.getElementById('mp-sidebar-account-name');
+
+            if (nameElement) {
+                nameElement.textContent = name;
+            }
+        };
+
+        // 個資頁面透過自訂事件通知 Layout。
+        window.addEventListener('admin-profile-updated', function (event) {
+
+            const name = event.detail?.staffName;
+
+            if (typeof name === 'string') {
+                window.updateAdminSidebarName(name);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const themeInput =
+                document.getElementById('toggle-dark');
+
+            const root = document.documentElement;
+
+            // 初始化深淺色開關
+            if (themeInput) {
+
+                themeInput.checked =
+                    root.getAttribute('data-bs-theme') === 'dark';
+
+                // 避免初始化動畫
+                void themeInput.offsetWidth;
+
+                root.classList.remove('mp-theme-initializing');
+
+                themeInput.addEventListener('change', function () {
+
+                    const value = this.checked ? 'dark' : 'light';
+
+                    root.setAttribute('data-bs-theme', value);
+                    root.style.colorScheme = value;
+
+                    localStorage.setItem(
+                        'marketpie-admin-theme',
+                        value
+                    );
+
+                    localStorage.setItem('theme', value);
+                });
+            }
+            else {
+                root.classList.remove('mp-theme-initializing');
+            }
+
+            // 側邊選單群組展開與收合
+            document.querySelectorAll('.mp-group-button')
+                .forEach(function (button) {
+
+                    button.addEventListener('click', function () {
+
+                        const list = document.getElementById(
+                            button.getAttribute('aria-controls')
+                        );
+
+                        if (!list) return;
+
+                        const open =
+                            button.getAttribute('aria-expanded') === 'true';
+
+                        button.setAttribute(
+                            'aria-expanded',
+                            String(!open)
+                        );
+
+                        list.hidden = open;
+                    });
+                });
+
+            // 手機版 Sidebar
+            const sidebar =
+                document.getElementById('mp-sidebar');
+
+            const backdrop =
+                document.getElementById('mp-backdrop');
+
+            const openButton =
+                document.getElementById('mp-sidebar-open');
+
+            const closeButton =
+                document.getElementById('mp-sidebar-close');
+
+            function setSidebarOpen(open) {
+
+                sidebar.classList.toggle(
+                    'mp-sidebar-open',
+                    open
+                );
+
+                backdrop.hidden = !open;
+
+                openButton.setAttribute(
+                    'aria-expanded',
+                    String(open)
+                );
+            }
+
+            openButton.addEventListener(
+                'click',
+                () => setSidebarOpen(true)
+            );
+
+            closeButton.addEventListener(
+                'click',
+                () => setSidebarOpen(false)
+            );
+
+            backdrop.addEventListener(
+                'click',
+                () => setSidebarOpen(false)
+            );
+
+            document.addEventListener('keydown', e => {
+
+                if (e.key === 'Escape') {
+                    setSidebarOpen(false);
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    @if (TempData["Message"] != null)
+    {
+        <script>
+            alert(@Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(
+                    TempData["Message"]!.ToString()
+                )
+            ));
+        </script>
+    }
+
+</body>
+</html>

@@ -1,0 +1,762 @@
+﻿
+/* ========================================
+   市集派 - 後台廣告方案一覽表
+   AdminPromotionPlanIndex.css
+
+   Light / Dark
+
+   設計原則：
+   1. 淺色奶油系
+   2. 深色暖灰棕
+   3. 統一後台查詢卡片
+   4. 表格標頭置中
+   5. 序號、狀態、操作置中
+   6. 方案名稱與描述靠左
+   7. 移除建立時間與更新時間
+======================================== */
+
+/* ========================================
+   淺色模式
+======================================== */
+
+.promotion-plan-page {
+    --promo-primary: #AA5234;
+    --promo-primary-hover: #8F4128;
+    --promo-text: #392F29;
+    --promo-muted: #675B50;
+    --promo-border: #E8DED2;
+    --promo-card: #FFFDFB;
+    --promo-table-bg: #FFFDFB;
+    --promo-table-head: #FFF9F2;
+    --promo-table-hover: #FAF0E6;
+    --promo-input-bg: #FFFFFF;
+    --promo-button-text: #FFFFFF;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--promo-text);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .promotion-plan-page *,
+    .promotion-plan-page *::before,
+    .promotion-plan-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式
+======================================== */
+
+[data-bs-theme="dark"] .promotion-plan-page {
+    --promo-primary: #E3B582;
+    --promo-primary-hover: #F0C99E;
+    --promo-text: #F7F1E8;
+    --promo-muted: #E1D6C9;
+    --promo-border: #71685E;
+    --promo-card: #49453F;
+    --promo-table-bg: #5C554D;
+    --promo-table-head: #6B6259;
+    --promo-table-hover: #686056;
+    --promo-input-bg: #5C554D;
+    --promo-button-text: #302F2B;
+}
+
+/* ========================================
+   頁面標題區
+======================================== */
+
+.promotion-plan-page .promotion-plan-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .promotion-plan-page
+    .promotion-plan-page-header
+    .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   新增方案按鈕
+======================================== */
+
+.promotion-plan-page .promotion-plan-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 18px;
+    background: var(--promo-primary);
+    border: 1px solid var(--promo-primary);
+    border-radius: 10px;
+    color: var(--promo-button-text);
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s;
+}
+
+    .promotion-plan-page .promotion-plan-create-btn:hover {
+        background: var(--promo-primary-hover);
+        border-color: var(--promo-primary-hover);
+        color: var(--promo-button-text);
+    }
+
+/* ========================================
+   卡片共用樣式
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-card,
+.promotion-plan-page .promotion-plan-list-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--promo-card);
+    border: 1px solid var(--promo-border);
+    border-radius: 18px;
+    color: var(--promo-text);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"]
+.promotion-plan-page .promotion-plan-search-card,
+[data-bs-theme="dark"]
+.promotion-plan-page .promotion-plan-list-card {
+    box-shadow: none;
+}
+
+.promotion-plan-page .promotion-plan-search-card {
+    margin-bottom: 24px;
+}
+
+/* ========================================
+   卡片標題區
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-header,
+.promotion-plan-page .promotion-plan-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--promo-border);
+}
+
+/* ========================================
+   區塊標題
+======================================== */
+
+.promotion-plan-page .promotion-plan-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.promotion-plan-page .promotion-plan-section-mark {
+    width: 5px;
+    height: 21px;
+    flex: 0 0 5px;
+    background: var(--promo-primary);
+    border-radius: 6px;
+}
+
+.promotion-plan-page .promotion-plan-section-heading h2 {
+    margin: 0;
+    color: var(--promo-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ========================================
+   查詢內容
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-body {
+    padding: 22px 24px;
+}
+
+.promotion-plan-page .promotion-plan-search-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+}
+
+/* ========================================
+   查詢欄位
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-field {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 420px;
+    min-width: 220px;
+}
+
+.promotion-plan-page .promotion-plan-search-label {
+    margin-bottom: 9px;
+    color: var(--promo-text);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* ========================================
+   查詢輸入框
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-input {
+    width: 100%;
+    height: 42px;
+    padding: 10px 13px;
+    background: var(--promo-input-bg);
+    border: 1px solid var(--promo-border);
+    border-radius: 10px;
+    color: var(--promo-text);
+    font-size: 13px;
+    box-shadow: none;
+}
+
+    .promotion-plan-page .promotion-plan-search-input::placeholder {
+        color: #9D9287;
+        opacity: 1;
+    }
+
+[data-bs-theme="dark"]
+.promotion-plan-page .promotion-plan-search-input::placeholder {
+    color: #C8BCAF;
+}
+
+.promotion-plan-page .promotion-plan-search-input:focus {
+    background: var(--promo-input-bg);
+    border-color: var(--promo-primary);
+    color: var(--promo-text);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(170, 82, 52, .12);
+}
+
+[data-bs-theme="dark"]
+.promotion-plan-page .promotion-plan-search-input:focus {
+    box-shadow: 0 0 0 3px rgba(227, 181, 130, .2);
+}
+
+/* ========================================
+   查詢按鈕區
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ========================================
+   查詢 / 清除按鈕
+======================================== */
+
+.promotion-plan-page .promotion-plan-search-btn,
+.promotion-plan-page .promotion-plan-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.promotion-plan-page .promotion-plan-search-btn {
+    background: var(--promo-primary);
+    border: 1px solid var(--promo-primary);
+    color: var(--promo-button-text);
+}
+
+    .promotion-plan-page .promotion-plan-search-btn:hover {
+        background: var(--promo-primary-hover);
+        border-color: var(--promo-primary-hover);
+        color: var(--promo-button-text);
+    }
+
+.promotion-plan-page .promotion-plan-clear-btn {
+    background: var(--promo-card);
+    border: 1px solid var(--promo-border);
+    color: var(--promo-text);
+}
+
+    .promotion-plan-page .promotion-plan-clear-btn:hover {
+        background: var(--promo-table-hover);
+        border-color: var(--promo-primary);
+        color: var(--promo-primary);
+    }
+
+/* ========================================
+   資料總數
+======================================== */
+
+.promotion-plan-page .promotion-plan-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 5px 12px;
+    background: var(--promo-table-head);
+    border: 1px solid var(--promo-border);
+    border-radius: 8px;
+    color: var(--promo-muted);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* ========================================
+   表格容器
+======================================== */
+
+.promotion-plan-page .promotion-plan-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* ========================================
+   表格基本樣式
+======================================== */
+
+.promotion-plan-page .promotion-plan-table {
+    width: 100%;
+    min-width: 850px;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--promo-table-bg);
+    color: var(--promo-text);
+    font-size: 13px;
+}
+
+    /* ========================================
+   表格標頭
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table thead {
+        background: var(--promo-table-head);
+    }
+
+        .promotion-plan-page .promotion-plan-table thead th {
+            padding: 16px 12px;
+            background: var(--promo-table-head);
+            border-bottom: 1px solid var(--promo-border);
+            color: var(--promo-text);
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+    /* ========================================
+   表格內容
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table tbody td {
+        padding: 15px 12px;
+        background: var(--promo-table-bg);
+        border-bottom: 1px solid var(--promo-border);
+        color: var(--promo-text);
+        font-size: 13px;
+        font-weight: 550;
+        line-height: 1.6;
+        vertical-align: middle;
+        overflow-wrap: anywhere;
+    }
+
+    .promotion-plan-page .promotion-plan-table tbody tr:hover td {
+        background: var(--promo-table-hover);
+    }
+
+    .promotion-plan-page .promotion-plan-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* ========================================
+   欄位寬度
+   共七欄
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table .col-index {
+        width: 6%;
+    }
+
+    .promotion-plan-page .promotion-plan-table .col-name {
+        width: 18%;
+    }
+
+    .promotion-plan-page .promotion-plan-table .col-price {
+        width: 13%;
+    }
+
+    .promotion-plan-page .promotion-plan-table .col-description {
+        width: 25%;
+    }
+
+    .promotion-plan-page .promotion-plan-table .col-status {
+        width: 10%;
+    }
+
+    .promotion-plan-page .promotion-plan-table .col-staff {
+        width: 12%;
+    }
+
+    .promotion-plan-page .promotion-plan-table .col-actions {
+        width: 16%;
+    }
+
+    /* ========================================
+   序號
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table .promotion-plan-index {
+        text-align: center;
+        font-weight: 800;
+    }
+
+    /* ========================================
+   方案名稱
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table .promotion-plan-name {
+        text-align: left;
+        font-weight: 750;
+    }
+
+    /* ========================================
+   每日價格
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table .promotion-plan-price {
+        text-align: center;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* ========================================
+   方案描述
+======================================== */
+
+    .promotion-plan-page .promotion-plan-table .promotion-plan-description {
+        text-align: left;
+        color: var(--promo-muted);
+    }
+
+/* ========================================
+   無資料欄位
+======================================== */
+
+.promotion-plan-page .promotion-plan-muted {
+    color: var(--promo-muted);
+}
+
+/* ========================================
+   狀態欄位
+======================================== */
+
+.promotion-plan-page .promotion-plan-table .promotion-plan-status-cell {
+    text-align: center;
+}
+
+/* ========================================
+   狀態標籤
+======================================== */
+
+.promotion-plan-page .promotion-plan-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    min-height: 28px;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ========================================
+   啟用狀態
+======================================== */
+
+.promotion-plan-page .status-active {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+/* ========================================
+   停用狀態
+======================================== */
+
+.promotion-plan-page .status-inactive {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   深色模式狀態標籤
+   保留淺底深字
+======================================== */
+
+[data-bs-theme="dark"]
+.promotion-plan-page .status-active {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+[data-bs-theme="dark"]
+.promotion-plan-page .status-inactive {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   建立人員
+======================================== */
+
+.promotion-plan-page .promotion-plan-table .promotion-plan-staff {
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ========================================
+   操作欄位
+======================================== */
+
+.promotion-plan-page .promotion-plan-table .promotion-plan-actions-cell {
+    text-align: center;
+}
+
+/* ========================================
+   操作按鈕排列
+======================================== */
+
+.promotion-plan-page .promotion-plan-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+/* ========================================
+   操作按鈕共用樣式
+======================================== */
+
+.promotion-plan-page .promotion-plan-edit-btn,
+.promotion-plan-page .promotion-plan-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* ========================================
+   修改按鈕
+======================================== */
+
+.promotion-plan-page .promotion-plan-edit-btn {
+    background: #F4E0CF;
+    border: 1px solid #E8C7AB;
+    color: #8B4B2D;
+}
+
+    .promotion-plan-page .promotion-plan-edit-btn:hover {
+        background: #EBCFB9;
+        border-color: #DDB08B;
+        color: #763A20;
+    }
+
+/* ========================================
+   刪除按鈕
+======================================== */
+
+.promotion-plan-page .promotion-plan-delete-btn {
+    background: #F7DEDC;
+    border: 1px solid #EEC2BE;
+    color: #A53F3B;
+}
+
+    .promotion-plan-page .promotion-plan-delete-btn:hover {
+        background: #F0C9C5;
+        border-color: #E4AAA4;
+        color: #8D302C;
+    }
+
+/* ========================================
+   深色模式操作按鈕
+   保留淺底深字
+======================================== */
+
+[data-bs-theme="dark"]
+.promotion-plan-page .promotion-plan-edit-btn {
+    background: #F4E0CF;
+    border-color: #E8C7AB;
+    color: #8B4B2D;
+}
+
+[data-bs-theme="dark"]
+.promotion-plan-page .promotion-plan-delete-btn {
+    background: #F7DEDC;
+    border-color: #EEC2BE;
+    color: #A53F3B;
+}
+
+/* ========================================
+   查無資料
+======================================== */
+
+.promotion-plan-page .promotion-plan-table tbody td.promotion-plan-empty {
+    padding: 46px 20px;
+    text-align: center;
+    color: var(--promo-muted);
+}
+
+.promotion-plan-page .promotion-plan-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--promo-muted);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+    .promotion-plan-page .promotion-plan-empty-content i {
+        font-size: 28px;
+        opacity: .7;
+    }
+
+/* ========================================
+   鍵盤焦點
+======================================== */
+
+.promotion-plan-page .promotion-plan-create-btn:focus-visible,
+.promotion-plan-page .promotion-plan-search-btn:focus-visible,
+.promotion-plan-page .promotion-plan-clear-btn:focus-visible,
+.promotion-plan-page .promotion-plan-edit-btn:focus-visible,
+.promotion-plan-page .promotion-plan-delete-btn:focus-visible {
+    outline: 3px solid rgba(170, 82, 52, .25);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .promotion-plan-page .promotion-plan-table {
+        min-width: 850px;
+    }
+
+    .promotion-plan-page .promotion-plan-search-body {
+        padding: 20px;
+    }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .promotion-plan-page {
+        padding: 8px 0 20px;
+    }
+
+        .promotion-plan-page .promotion-plan-page-header {
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .promotion-plan-page .promotion-plan-search-card,
+        .promotion-plan-page .promotion-plan-list-card {
+            border-radius: 14px;
+        }
+
+        .promotion-plan-page .promotion-plan-search-header,
+        .promotion-plan-page .promotion-plan-list-header {
+            padding: 18px 16px;
+        }
+
+        .promotion-plan-page .promotion-plan-search-body {
+            padding: 18px 16px;
+        }
+
+        .promotion-plan-page .promotion-plan-search-field {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+        .promotion-plan-page .promotion-plan-section-heading h2 {
+            font-size: 15px;
+        }
+
+        .promotion-plan-page .promotion-plan-table {
+            min-width: 850px;
+        }
+}
+
+/* ========================================
+   RWD - 小螢幕
+======================================== */
+
+@media (max-width: 420px) {
+
+    .promotion-plan-page .promotion-plan-create-btn {
+        width: 100%;
+    }
+
+    .promotion-plan-page .promotion-plan-search-actions {
+        width: 100%;
+    }
+
+    .promotion-plan-page .promotion-plan-search-btn,
+    .promotion-plan-page .promotion-plan-clear-btn {
+        flex: 1 1 auto;
+    }
+}

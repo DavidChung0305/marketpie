@@ -1,0 +1,77 @@
+{
+    "CompletedAt":  "2026-10-24T23:21:28.5548927+08:00",
+    "BackupPath":  "C:\\Program Files\\Microsoft SQL Server\\MSSQL17.MSSQLSERVER\\MSSQL\\Backup\\marketpiedb_before_marketno_fix_20261024_232126.bak",
+    "ChangedMarkets":  12,
+    "AllocatedNewNumbers":  7,
+    "SequenceBefore":  83,
+    "SequenceAfter":  90,
+    "OnlyMarketNoChanged":  true,
+    "OtherTablesUnchanged":  true,
+    "ProtectedTablesUnchanged":  true,
+    "SchemaUnchanged":  true,
+    "SequenceDefinitionUnchanged":  true,
+    "ValidationChecks":  120,
+    "ValidationFailures":  0,
+    "Changes":  [
+                    {
+                        "MarketID":  1038,
+                        "Previous":  "DM1038",
+                        "MarketNo":  "MKT00000078"
+                    },
+                    {
+                        "MarketID":  1039,
+                        "Previous":  "DM1039",
+                        "MarketNo":  "MKT00000079"
+                    },
+                    {
+                        "MarketID":  1040,
+                        "Previous":  "DM1040",
+                        "MarketNo":  "MKT00000080"
+                    },
+                    {
+                        "MarketID":  1041,
+                        "Previous":  "DM1041",
+                        "MarketNo":  "MKT00000081"
+                    },
+                    {
+                        "MarketID":  1042,
+                        "Previous":  "DM1042",
+                        "MarketNo":  "MKT00000082"
+                    },
+                    {
+                        "MarketID":  1043,
+                        "Previous":  "DM1043",
+                        "MarketNo":  "MKT00000084"
+                    },
+                    {
+                        "MarketID":  1044,
+                        "Previous":  "DM1044",
+                        "MarketNo":  "MKT00000085"
+                    },
+                    {
+                        "MarketID":  1045,
+                        "Previous":  "DM1045",
+                        "MarketNo":  "MKT00000086"
+                    },
+                    {
+                        "MarketID":  1046,
+                        "Previous":  "DM1046",
+                        "MarketNo":  "MKT00000087"
+                    },
+                    {
+                        "MarketID":  1047,
+                        "Previous":  "DM1047",
+                        "MarketNo":  "MKT00000088"
+                    },
+                    {
+                        "MarketID":  1048,
+                        "Previous":  "DM1048",
+                        "MarketNo":  "MKT00000089"
+                    },
+                    {
+                        "MarketID":  1049,
+                        "Previous":  "DM1049",
+                        "MarketNo":  "MKT00000090"
+                    }
+                ]
+}

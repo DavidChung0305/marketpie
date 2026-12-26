@@ -1,0 +1,722 @@
+﻿
+/* ========================================
+   市集派 - 員工個人資料
+   方案 A：左右分欄式
+   AdminStaffProfile.css
+   Light / Dark
+======================================== */
+
+/* ==============================
+   頁面變數
+============================== */
+
+.staff-profile-page {
+    --profile-primary: #AA5234;
+    --profile-primary-hover: #8F4128;
+    --profile-text: #392F29;
+    --profile-muted: #675B50;
+    --profile-label: #514036;
+    --profile-border: #E8DED2;
+    --profile-card: #FFFDFB;
+    --profile-input: #FFFCF8;
+    --profile-input-border: #BDA18B;
+    --profile-readonly: #F7F2EC;
+    --profile-focus: rgba(170, 82, 52, .20);
+    --profile-button-text: #FFFFFF;
+    --profile-avatar-bg: #F4DCC5;
+    --profile-avatar-text: #AA5234;
+    padding: 8px 12px 24px;
+    color: var(--profile-text);
+    font-family: "Noto Sans TC", sans-serif;
+    min-width: 0;
+}
+
+/* ==============================
+   深色模式
+============================== */
+
+[data-bs-theme="dark"] .staff-profile-page {
+    --profile-primary: #E3B582;
+    --profile-primary-hover: #F0C99E;
+    --profile-text: #F7F1E8;
+    --profile-muted: #E1D6C9;
+    --profile-label: #F0E4D6;
+    --profile-border: #71685E;
+    --profile-card: #49453F;
+    --profile-input: #625A50;
+    --profile-input-border: #B59B81;
+    --profile-readonly: #5C554D;
+    --profile-focus: rgba(227, 181, 130, .25);
+    --profile-button-text: #302F2B;
+    --profile-avatar-bg: #705744;
+    --profile-avatar-text: #FFD19B;
+}
+
+/* ==============================
+   共用頁首
+============================== */
+
+.staff-profile-page-header {
+    margin-bottom: 26px;
+}
+
+    .staff-profile-page-header .mp-page-header {
+        margin-bottom: 0;
+    }
+
+/* ==============================
+   左右分欄版型
+============================== */
+
+.staff-profile-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.staff-profile-identity-card,
+.staff-profile-main-card {
+    min-width: 0;
+    background: var(--profile-card);
+    border: 1px solid var(--profile-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+}
+
+[data-bs-theme="dark"] .staff-profile-identity-card,
+[data-bs-theme="dark"] .staff-profile-main-card {
+    box-shadow: none;
+}
+
+/* ==============================
+   左側：員工身分卡片
+============================== */
+
+.staff-profile-identity-card {
+    padding: 30px 24px 22px;
+}
+
+.staff-profile-identity-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.staff-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 86px;
+    height: 86px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: var(--profile-avatar-bg);
+    color: var(--profile-avatar-text);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.staff-profile-display-name {
+    margin: 0 0 12px;
+    color: var(--profile-text);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.staff-profile-identity-caption {
+    margin: 16px 0 0;
+    color: var(--profile-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.staff-profile-identity-divider {
+    height: 1px;
+    margin: 26px 0 22px;
+    background: var(--profile-border);
+}
+
+.staff-profile-identity-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.staff-profile-identity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+}
+
+.staff-profile-identity-label {
+    flex-shrink: 0;
+    color: var(--profile-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.staff-profile-identity-value {
+    color: var(--profile-text);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.staff-profile-identity-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--profile-border);
+    color: var(--profile-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.staff-profile-identity-footer-mark {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--profile-primary);
+}
+
+/* ==============================
+   右側：基本資料卡片
+============================== */
+
+.staff-profile-main-card {
+    overflow: hidden;
+}
+
+.staff-profile-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--profile-border);
+}
+
+.staff-profile-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.staff-profile-section-mark {
+    width: 5px;
+    height: 38px;
+    border-radius: 6px;
+    background: var(--profile-primary);
+    flex: 0 0 5px;
+}
+
+.staff-profile-section-heading h2 {
+    margin: 0;
+    color: var(--profile-text);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.staff-profile-section-heading p {
+    margin: 6px 0 0;
+    color: var(--profile-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==============================
+   右上角按鈕
+============================== */
+
+.staff-profile-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.staff-profile-edit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+    .staff-profile-edit-actions[hidden] {
+        display: none !important;
+    }
+
+/* ==============================
+   表單區域
+============================== */
+
+.staff-profile-form-body {
+    padding: 28px;
+}
+
+.staff-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+    margin-top: 22px;
+}
+
+.staff-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.staff-profile-field-full {
+    width: 100%;
+}
+
+.staff-profile-label {
+    color: var(--profile-label);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.staff-profile-required {
+    margin-left: 3px;
+    color: #B84237;
+}
+
+[data-bs-theme="dark"] .staff-profile-required {
+    color: #FFAAA0;
+}
+
+/* ==============================
+   唯讀欄位
+============================== */
+
+.staff-profile-readonly {
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    padding: 10px 13px;
+    background: var(--profile-readonly);
+    border: 1px solid var(--profile-border);
+    border-radius: 10px;
+    color: var(--profile-text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   可編輯欄位
+============================== */
+
+.staff-profile-input {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--profile-border);
+    border-radius: 10px;
+    background: var(--profile-readonly);
+    color: var(--profile-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    outline: none;
+    box-shadow: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+    .staff-profile-input[readonly] {
+        cursor: default;
+    }
+
+    .staff-profile-input.is-editing {
+        background: var(--profile-input);
+        border-color: var(--profile-input-border);
+    }
+
+        .staff-profile-input.is-editing:focus {
+            border-color: var(--profile-primary);
+            box-shadow: 0 0 0 3px var(--profile-focus);
+        }
+
+    .staff-profile-input.is-invalid {
+        border-color: #C44F43;
+    }
+
+        .staff-profile-input.is-invalid:focus {
+            box-shadow: 0 0 0 3px rgba(196, 79, 67, .16);
+        }
+
+[data-bs-theme="dark"] .staff-profile-input {
+    color-scheme: dark;
+}
+
+/* 避免 hidden 被 display:block 覆蓋 */
+.staff-profile-input[hidden],
+.staff-profile-readonly[hidden] {
+    display: none !important;
+}
+
+/* ==============================
+   驗證訊息
+============================== */
+
+.staff-profile-field-message {
+    min-height: 18px;
+}
+
+.staff-profile-error {
+    display: block;
+    color: #B84237;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+[data-bs-theme="dark"] .staff-profile-error {
+    color: #FFAAA0;
+}
+
+/* ==============================
+   角色與帳號狀態
+============================== */
+
+.staff-profile-role-tag,
+.staff-profile-status-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+    /* 角色 */
+    .staff-profile-role-tag[data-role="最高管理者"] {
+        background: #FBE1CC;
+        color: #91451E;
+    }
+
+    .staff-profile-role-tag[data-role="管理者"] {
+        background: #ECE4FA;
+        color: #654E98;
+    }
+
+    .staff-profile-role-tag[data-role="客服"] {
+        background: #D9F0EB;
+        color: #216D69;
+    }
+
+    .staff-profile-role-tag[data-role="一般員工"] {
+        background: #DFECFA;
+        color: #315E92;
+    }
+
+/* 深色模式角色 */
+[data-bs-theme="dark"]
+.staff-profile-role-tag[data-role="最高管理者"] {
+    background: #FFE0C3;
+    color: #85421F;
+}
+
+[data-bs-theme="dark"]
+.staff-profile-role-tag[data-role="管理者"] {
+    background: #E9DDFB;
+    color: #59418C;
+}
+
+[data-bs-theme="dark"]
+.staff-profile-role-tag[data-role="客服"] {
+    background: #CFF2E8;
+    color: #20685F;
+}
+
+[data-bs-theme="dark"]
+.staff-profile-role-tag[data-role="一般員工"] {
+    background: #D9ECFF;
+    color: #245A88;
+}
+
+/* 帳號狀態 */
+.staff-profile-status-tag[data-status="正常"] {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+.staff-profile-status-tag[data-status="停權"] {
+    background: #FCE4E0;
+    color: #A7352D;
+}
+
+.staff-profile-status-tag[data-status="封鎖"] {
+    background: #FCEBC8;
+    color: #8D5517;
+}
+
+.staff-profile-status-tag[data-status="停用"] {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+.staff-profile-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 7px;
+}
+
+/* ==============================
+   編輯提示
+============================== */
+
+.staff-profile-edit-notice {
+    margin-top: 24px;
+    padding: 12px 15px;
+    border: 1px solid #E3C19E;
+    border-radius: 10px;
+    background: #FFF5E9;
+    color: #86512C;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+[data-bs-theme="dark"] .staff-profile-edit-notice {
+    background: #665344;
+    border-color: #B99B7D;
+    color: #FFE2BC;
+}
+
+.staff-profile-edit-notice[hidden] {
+    display: none !important;
+}
+
+/* ==============================
+   按鈕
+============================== */
+
+.staff-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 41px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.staff-profile-btn-primary {
+    border: 1px solid var(--profile-primary);
+    background: var(--profile-primary);
+    color: var(--profile-button-text);
+}
+
+    .staff-profile-btn-primary:hover {
+        border-color: var(--profile-primary-hover);
+        background: var(--profile-primary-hover);
+        color: var(--profile-button-text);
+        transform: translateY(-1px);
+    }
+
+.staff-profile-btn-secondary {
+    border: 1px solid var(--profile-input-border);
+    background: var(--profile-input);
+    color: var(--profile-text);
+}
+
+    .staff-profile-btn-secondary:hover {
+        background: var(--profile-readonly);
+        color: var(--profile-text);
+    }
+
+.staff-profile-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.staff-profile-btn[hidden],
+.staff-profile-modal[hidden] {
+    display: none !important;
+}
+
+/* ==============================
+   彈跳視窗
+============================== */
+
+.staff-profile-modal-open {
+    overflow: hidden;
+}
+
+.staff-profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: "Noto Sans TC", sans-serif;
+}
+
+.staff-profile-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(25, 20, 16, .55);
+}
+
+.staff-profile-modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px 28px 28px;
+    background: #FFFDFB;
+    border: 1px solid #E8DED2;
+    border-radius: 18px;
+    box-shadow: 0 20px 65px rgba(25, 20, 16, .25);
+    text-align: center;
+    outline: none;
+}
+
+.staff-profile-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.staff-profile-modal.is-success .staff-profile-modal-icon {
+    background: #E0F0E5;
+    color: #31704E;
+}
+
+.staff-profile-modal.is-error .staff-profile-modal-icon {
+    background: #FBE7DF;
+    color: #A34830;
+}
+
+.staff-profile-modal-title {
+    margin: 0 0 12px;
+    color: #392F29;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.staff-profile-modal-message {
+    margin: 0 0 24px;
+    color: #675B50;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.staff-profile-modal .staff-profile-btn-primary {
+    min-width: 138px;
+    border-color: #AA5234;
+    background: #AA5234;
+    color: #FFFFFF;
+}
+
+    .staff-profile-modal .staff-profile-btn-primary:hover {
+        border-color: #8F4128;
+        background: #8F4128;
+    }
+
+/* ==============================
+   RWD
+============================== */
+
+@media (max-width: 1100px) {
+    .staff-profile-layout {
+        grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .staff-profile-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .staff-profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .staff-profile-identity-card {
+        padding: 24px;
+    }
+
+    .staff-profile-identity-details {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .staff-profile-page {
+        padding: 8px 8px 20px;
+    }
+
+    .staff-profile-card-header {
+        padding: 20px 18px;
+        flex-wrap: wrap;
+    }
+
+    .staff-profile-header-actions {
+        width: 100%;
+    }
+
+        .staff-profile-header-actions > .staff-profile-btn {
+            width: 100%;
+        }
+
+    .staff-profile-edit-actions {
+        width: 100%;
+    }
+
+        .staff-profile-edit-actions .staff-profile-btn {
+            flex: 1;
+        }
+
+    .staff-profile-form-body {
+        padding: 20px 18px;
+    }
+
+    .staff-profile-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .staff-profile-modal-panel {
+        padding: 26px 20px;
+    }
+}

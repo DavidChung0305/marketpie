@@ -1,0 +1,92 @@
+[
+    {
+        "AccountID":  1,
+        "Login":  "admin.test@marketpie.local",
+        "Name":  "平台管理員"
+    },
+    {
+        "AccountID":  2,
+        "Login":  "staff2.test@marketpie.local",
+        "Name":  "營運管理員"
+    },
+    {
+        "AccountID":  3,
+        "Login":  "staff3.test@marketpie.local",
+        "Name":  "客服專員"
+    },
+    {
+        "AccountID":  30,
+        "Login":  "member1.test@marketpie.local",
+        "Name":  "小美的市集日常"
+    },
+    {
+        "AccountID":  31,
+        "Login":  "member2.test@marketpie.local",
+        "Name":  "阿傑"
+    },
+    {
+        "AccountID":  32,
+        "Login":  "member3.test@marketpie.local",
+        "Name":  "週末散步"
+    },
+    {
+        "AccountID":  36,
+        "Login":  "bearbear@test.com",
+        "Name":  "棉花熊插畫工作室"
+    },
+    {
+        "AccountID":  39,
+        "Login":  "david1@example.com",
+        "Name":  "浪花咖啡"
+    },
+    {
+        "AccountID":  40,
+        "Login":  "david2@example.com",
+        "Name":  "木木手作"
+    },
+    {
+        "AccountID":  41,
+        "Login":  "organizer01@test.com",
+        "Name":  "漫步熊生活策展"
+    },
+    {
+        "AccountID":  42,
+        "Login":  "organizer02@example.com",
+        "Name":  "森光共好企劃"
+    },
+    {
+        "AccountID":  43,
+        "Login":  "organizer03@example.com",
+        "Name":  "巷口時光文化"
+    },
+    {
+        "AccountID":  44,
+        "Login":  "vendor01@example.com",
+        "Name":  "日和甜點室"
+    },
+    {
+        "AccountID":  45,
+        "Login":  "vendor02@example.com",
+        "Name":  "山霧手沖"
+    },
+    {
+        "AccountID":  46,
+        "Login":  "vendor03@example.com",
+        "Name":  "月石飾物"
+    },
+    {
+        "AccountID":  47,
+        "Login":  "vendor04@example.com",
+        "Name":  "紙上散步"
+    },
+    {
+        "AccountID":  49,
+        "Login":  "member5@test.com",
+        "Name":  "以安"
+    },
+    {
+        "AccountID":  50,
+        "Login":  "kuma.organizer@example.com",
+        "Name":  "熊熊策展"
+    }
+]

@@ -1,0 +1,419 @@
+﻿
+@model IEnumerable<prjMarketPie.Models.CPaymentWrap>
+
+@{
+    ViewData["Title"] = "付款紀錄列表";
+
+    string? transactionNo = ViewBag.TransactionNo?.ToString();
+
+    var payments = Model?.ToList()
+        ?? new List<prjMarketPie.Models.CPaymentWrap>();
+
+    int totalCount = payments.Count;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminPaymentIndex.css"
+      asp-append-version="true" />
+
+@* SweetAlert2 *@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="payment-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="payment-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "付款紀錄列表",
+                Subtitle: "查詢與管理平台付款紀錄、交易資訊及付款狀態"
+            )
+        )
+
+    </div>
+
+    @* ========================================
+       查詢卡片
+    ======================================== *@
+
+    <section class="payment-search-card">
+
+        <div class="payment-search-header">
+
+            <div class="payment-section-heading">
+
+                <span class="payment-section-mark"></span>
+
+                <h2>付款紀錄查詢</h2>
+
+            </div>
+
+        </div>
+
+        <div class="payment-search-body">
+
+            <form asp-action="Index"
+                  method="get"
+                  class="payment-search-form">
+
+                <div class="payment-search-field">
+
+                    <label for="transactionNo"
+                           class="payment-search-label">
+                        交易序號
+                    </label>
+
+                    <input type="text"
+                           id="transactionNo"
+                           name="transactionNo"
+                           value="@transactionNo"
+                           class="form-control payment-search-input"
+                           placeholder="請輸入交易序號" />
+
+                </div>
+
+                <div class="payment-search-actions">
+
+                    <button type="submit"
+                            class="payment-search-btn">
+
+                        <i class="bi bi-search"></i>
+                        查詢
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="payment-clear-btn">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        清除查詢
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    @* ========================================
+       付款紀錄列表
+    ======================================== *@
+
+    <section class="payment-list-card">
+
+        <div class="payment-list-header">
+
+            <div class="payment-section-heading">
+
+                <span class="payment-section-mark"></span>
+
+                <h2>付款紀錄</h2>
+
+            </div>
+
+            <span class="payment-count">
+                共 @totalCount 筆
+            </span>
+
+        </div>
+
+        <div class="payment-table-wrapper">
+
+            <table class="payment-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="col-index">
+                            序
+                        </th>
+
+                        <th class="col-payment-no">
+                            @Html.DisplayNameFor(model => model.PaymentNo)
+                        </th>
+
+                        <th class="col-amount">
+                            @Html.DisplayNameFor(model => model.Amount)
+                        </th>
+
+                        <th class="col-payment-type">
+                            @Html.DisplayNameFor(model => model.PaymentType)
+                        </th>
+
+                        <th class="col-payment-method">
+                            @Html.DisplayNameFor(model => model.PaymentMethod)
+                        </th>
+
+                        <th class="col-status">
+                            @Html.DisplayNameFor(model => model.PaymentStatus)
+                        </th>
+
+                        <th class="col-transaction">
+                            @Html.DisplayNameFor(model => model.TransactionNo)
+                        </th>
+
+                        <th class="col-date">
+                            @Html.DisplayNameFor(model => model.PaidTime)
+                        </th>
+
+                        <th class="col-date">
+                            @Html.DisplayNameFor(model => model.ConfirmedTime)
+                        </th>
+
+                        <th class="col-staff">
+                            @Html.DisplayNameFor(model => model.ConfirmedStaffId)
+                        </th>
+
+                        <th class="col-date">
+                            @Html.DisplayNameFor(model => model.CreatedTime)
+                        </th>
+
+                        <th class="col-actions">
+                            操作
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (totalCount == 0)
+                    {
+                        <tr>
+
+                            <td colspan="12"
+                                class="payment-empty">
+
+                                <div class="payment-empty-content">
+
+                                    <i class="bi bi-inbox"></i>
+
+                                    <span>查無付款紀錄</span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                    else
+                    {
+                        int count = 0;
+
+                        foreach (var item in payments)
+                        {
+                            count++;
+
+                            @* 僅決定付款狀態的 CSS 類別 *@
+
+                            string statusClass = item.PaymentStatus switch
+                            {
+                                0 => "payment-status-unpaid",
+                                1 => "payment-status-paid",
+                                2 => "payment-status-refunded",
+                                _ => "payment-status-default"
+                            };
+
+                            <tr>
+
+                                @* 序號 *@
+
+                                <td class="payment-index">
+                                    @count
+                                </td>
+
+                                @* 付款單號 *@
+
+                                <td class="payment-no">
+                                    @item.PaymentNo
+                                </td>
+
+                                @* 金額 *@
+
+                                <td class="payment-amount">
+                                    @item.Amount.ToString("C0")
+                                </td>
+
+                                @* 付款類型 *@
+
+                                <td class="payment-type">
+                                    @item.PaymentTypeName
+                                </td>
+
+                                @* 付款方式 *@
+
+                                <td class="payment-method">
+                                    @item.PaymentMethodName
+                                </td>
+
+                                @* 付款狀態 *@
+
+                                <td class="payment-status-cell">
+
+                                    <span class="payment-status-badge @statusClass">
+
+                                        <span class="payment-status-dot"></span>
+
+                                        @item.PaymentStatusName
+
+                                    </span>
+
+                                </td>
+
+                                @* 交易序號 *@
+
+                                <td class="payment-transaction">
+
+                                    @if (!string.IsNullOrEmpty(item.TransactionNo))
+                                    {
+                                        <span title="@item.TransactionNo">
+                                            @item.TransactionNo
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="payment-muted">
+                                            -
+                                        </span>
+                                    }
+
+                                </td>
+
+                                @* 付款時間 *@
+
+                                <td class="payment-date">
+                                    @(item.PaidTime?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                                </td>
+
+                                @* 確認時間 *@
+
+                                <td class="payment-date">
+                                    @(item.ConfirmedTime?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                                </td>
+
+                                @* 審核人員 *@
+
+                                <td class="payment-staff">
+                                    @(item.ConfirmedStaffId?.ToString() ?? "-")
+                                </td>
+
+                                @* 建立時間 *@
+
+                                <td class="payment-date">
+                                    @item.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+                                </td>
+
+                                @* 操作 *@
+
+                                <td class="payment-actions-cell">
+
+                                    <div class="payment-row-actions">
+
+                                        @* 修改 *@
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.PaymentId"
+                                           class="payment-edit-btn">
+
+                                            <i class="bi bi-pencil-square"></i>
+                                            修改
+
+                                        </a>
+
+                                        @* 刪除 *@
+
+                                        <form id="deleteForm-@item.PaymentId"
+                                              asp-action="Delete"
+                                              asp-route-id="@item.PaymentId"
+                                              method="post"
+                                              class="payment-delete-form">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="button"
+                                                    class="payment-delete-btn"
+                                                    data-payment-id="@item.PaymentId"
+                                                    data-payment-no="@item.PaymentNo"
+                                                    onclick="confirmDelete(this)">
+
+                                                <i class="bi bi-trash"></i>
+                                                刪除
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+@* ========================================
+   刪除確認視窗
+======================================== *@
+
+<script>
+    function confirmDelete(button) {
+
+        const id = button.dataset.paymentId;
+        const paymentNo = button.dataset.paymentNo;
+
+        Swal.fire({
+            title: '確定要刪除嗎？',
+            text: `即將刪除付款單號：${paymentNo}，此操作無法復原！`,
+            icon: 'warning',
+
+            showCancelButton: true,
+
+            confirmButtonText: '確定刪除',
+            cancelButtonText: '取消',
+
+            confirmButtonColor: '#B94C42',
+            cancelButtonColor: '#81766C',
+
+            reverseButtons: true,
+
+            customClass: {
+                popup: 'payment-swal-popup',
+                title: 'payment-swal-title',
+                htmlContainer: 'payment-swal-text'
+            }
+
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                const form = document.getElementById(`deleteForm-${id}`);
+
+                if (form) {
+                    form.submit();
+                }
+
+            }
+
+        });
+    }
+</script>

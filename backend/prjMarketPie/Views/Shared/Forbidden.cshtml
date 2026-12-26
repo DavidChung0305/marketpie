@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewData["Title"] = "無權限存取";
+}
+
+<link rel="stylesheet"
+      href="~/css/Forbidden.css"
+      asp-append-version="true" />
+
+<div class="forbidden-page">
+
+    <div class="forbidden-card">
+
+        <!-- 鎖頭圖示 -->
+        <div class="forbidden-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+
+        <!-- 錯誤代碼 -->
+        <div class="forbidden-code">
+            403
+        </div>
+
+        <!-- 錯誤標題 -->
+        <h2 class="forbidden-title">
+            您沒有權限存取此功能
+        </h2>
+
+        <!-- 說明 -->
+        <p class="forbidden-description">
+            抱歉，您目前的身分沒有使用此功能的權限。
+            <span>如有需要，請聯絡平台管理者。</span>
+        </p>
+
+        <!-- 返回後台首頁 -->
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="forbidden-button">
+            <i class="bi bi-house-door"></i>
+            返回首頁
+        </a>
+
+    </div>
+
+</div>

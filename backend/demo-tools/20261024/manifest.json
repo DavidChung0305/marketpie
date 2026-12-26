@@ -1,0 +1,233 @@
+{
+  "Database": "marketpiedb",
+  "ExportedAt": "2026-10-24T22:34:02.2660875+08:00",
+  "BackupPath": "C:\\Program Files\\Microsoft SQL Server\\MSSQL17.MSSQLSERVER\\MSSQL\\Backup\\marketpiedb_before_demo_20261024_223400.bak",
+  "BackupVerified": true,
+  "TableHashes": {
+    "Accounts": "D467178191101723E9012E2FCA22480284BB48F987BE61E455FF5268518314FA",
+    "AccountSuspensions": "F697B401F731239B8292ADAA1088F47606ABE4A6EB95729539D42F9DA4C30C0C",
+    "Categories": "739FD83C2CE920983D2E0C3D721C823E92B424157B40E471A676B0CB48DE395D",
+    "CategoryRequiredDocuments": "4BE5973EFC9C23E0B7A0AFBC82F69B5D0E6732F58D8B8635346375C7FC9DB903",
+    "DocumentTypes": "9B6A864C3A76EF51BAEA7563811312FBD675DA7412D7EF28351E55281F3C94AB",
+    "ListingCreditUsages": "03E75BC0E40CB166C30E754745E4783046087C036C20BCFA0D747055526B2D2B",
+    "ListingPlanPurchases": "3772847D984A9F4049391B2CA3C9D40D71C0E2AC16716C43FE7D6607BB626089",
+    "ListingPlans": "6913FB55CF1137E59B500143023A6EC45F297832AED8F290CD168B10DF99CD70",
+    "LogInLogs": "2C15A9871E33C22820A4B5BFC45340C5C986A029E562EB27CC944824833DDACC",
+    "MarketAnnouncements": "6FC387DCC0944058A489EA411B96259873B2B77A20F3850DB3680B2D002AC277",
+    "MarketBooths": "3E9149CF9823DBDB0B9266200DAA8A5A8D5CFCB62AAC671DF315B47AD6EBDF92",
+    "MarketCategories": "5ACA9752A659E4BF329A02E2D576E5C4E7A5F7D224316C0029618EA132C21639",
+    "MarketChangeRequests": "B2BD686CDE827291F98783E355B8CFD90A645518D00F9A2B014D61C93776A5F4",
+    "MarketImages": "61ED65D7B5D4893B29E03B0716F1421BA37A8ECC68AB491B65A1B2982D5CCDE6",
+    "MarketPromotions": "DD02A02F443453827FD45389C7F14999A6DE3C92AFF1AF66BCAA53B8D2C13C11",
+    "Markets": "33E76F472EA1850C7F7CAD85D404024F84A8BE6182B5D5B536D73F3EECF8C07A",
+    "MarketSchedules": "9837A44657372B0551006BF19539A07889854128C9B1E6A4784D243DF4FAB934",
+    "MemberBrandFollows": "8B2765C8A733B8B118C60CAD0B6B3342498E14C59DBA172FFA939B8A4ED040A3",
+    "MemberMarketFavorites": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "Members": "AA92DF4A975422C13957E8FAFB3C3C8D41686ABA0003A5C6A03C74F58A5EDBFE",
+    "Notifications": "62B949E7F694A1744070261584DC45C7EF3DDBE9E28903756F3539FCD281EDCE",
+    "OrganizerRecords": "8496C94CFDE3109E2D2FE2987E736F4F714DA6873A2F2620894FCA1EC9D7F82C",
+    "Organizers": "E132BC5DE4F47EE093F9ED074A748E7A8D96687A7945D66D6BA081FF69C6E3AB",
+    "Payments": "516873073142736FB6D0B5B9232FEBCB23C2A39B3D5E5368E4A896508F402A12",
+    "Permissions": "C186303FE7A30D41BD815657043C69396DEA6ABF9EF7B407A66D525FF5FBEEB8",
+    "PromotionPlans": "7F1AFDB142A3DBB138EC3DBF3A3FEC3BD53ABD352746487B935D81B66E2D2CA3",
+    "RolePermissions": "346C8FC520E14E177D315541B095587CB366BA69AA5FCFD6595CE200851324B3",
+    "Roles": "158B5A3289402BD832343A7F0AA43F3B541EC3997138394411BB940604783B05",
+    "Staffs": "50DA52C0BBEF6264CBE98E6AEF25084A760D7019FC9B6E2A7E3A25CCE544A186",
+    "SupportTickets": "8DEBB451B9605C5F7448F2C3538F23972AA5AC9DCEA874CDE7B89F9C9E14EAEC",
+    "SystemAnnouncements": "B08C133CD9C50B1A590C3F40CC0C9A1361A9A2D9424EF8789ABDBA4D5C3809E0",
+    "VendorAnnouncements": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "VendorApplications": "AEB8A4547CA452D17783083970961491F441244A9B16D0EF615DCE8E30C23D3D",
+    "VendorCategories": "855B72FB6C137E5F8958406AA677E679A8B361F2F1A47F996D2B94C262CAF5B1",
+    "VendorDocuments": "0165022B3FDCE9CDCD90A6E665FD9AED80C19FCE9DF47535AFDE14D492DB87C5",
+    "VendorEvents": "023065535FD7957F716E583421F5EBFD9306E6C4D6B2E078FC1C31F8AB8E97A4",
+    "VendorImages": "75ADA98632F14DBA65A37904269DB60EB9144ADD7BCD373735F93FBD795172F6",
+    "VendorMarketAbsences": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "VendorMarketFavorites": "DCAFD61C5AA9EF4E6A77C4CE74762A9ADA9BC45003CA865F42D2FCAEB3F823BF",
+    "VendorOrganizerFollows": "9C7636B3495AD56E91AAAAB6C0F7D7792FECDB72923A33677AF5F9C2E31606AB",
+    "VendorProducts": "0184F9FC61D94C09E4A48E99826407F51F84D218D1E1B3FCC8E10ECC17CB87B9",
+    "VendorRecords": "922D9885534D5690EA0FFDEA6145E83C8C28074A28F304C15066EB7246139B7E",
+    "Vendors": "8FE869A0E463B706BF9DD0717099A292054FBAAF7BCC1C4AD70B18D38BA97836"
+  },
+  "SchemaHash": "A380E2DFCF7C1D16969AA95272445FE538B32CB78216086313BD38FDC5909B96",
+  "SchemaQueries": [
+    "SELECT t.name AS T,c.name AS C,c.column_id,c.user_type_id,c.max_length,c.precision,c.scale,c.is_nullable,c.is_identity,c.is_computed,c.default_object_id FROM sys.tables t JOIN sys.columns c ON c.object_id=t.object_id JOIN sys.tables u ON u.object_id=c.object_id ORDER BY t.name,c.column_id",
+    "SELECT t.name AS T,i.name,i.index_id,i.type,i.is_unique,i.is_primary_key,i.is_unique_constraint,i.filter_definition,i.is_disabled FROM sys.tables t JOIN sys.indexes i ON i.object_id=t.object_id ORDER BY t.name,i.index_id",
+    "SELECT OBJECT_NAME(object_id) AS T,index_id,index_column_id,column_id,key_ordinal,is_descending_key,is_included_column FROM sys.index_columns WHERE OBJECTPROPERTY(object_id,'IsUserTable')=1 ORDER BY object_id,index_id,index_column_id",
+    "SELECT name,parent_object_id,type,OBJECT_DEFINITION(object_id) AS Definition FROM sys.objects WHERE type IN ('D','C','F','PK','UQ','TR') AND is_ms_shipped=0 ORDER BY name",
+    "SELECT name,seed_value,increment_value FROM sys.identity_columns ORDER BY object_id,column_id"
+  ],
+  "Tables": [
+    {
+      "name": "Accounts",
+      "pk": "[AccountID]"
+    },
+    {
+      "name": "AccountSuspensions",
+      "pk": "[SuspensionID]"
+    },
+    {
+      "name": "Categories",
+      "pk": "[CategoryID]"
+    },
+    {
+      "name": "CategoryRequiredDocuments",
+      "pk": "[CategoryID],[DocumentTypeID]"
+    },
+    {
+      "name": "DocumentTypes",
+      "pk": "[DocumentTypeID]"
+    },
+    {
+      "name": "ListingCreditUsages",
+      "pk": "[CreditUsageID]"
+    },
+    {
+      "name": "ListingPlanPurchases",
+      "pk": "[PurchaseID]"
+    },
+    {
+      "name": "ListingPlans",
+      "pk": "[ListingPlanID]"
+    },
+    {
+      "name": "LogInLogs",
+      "pk": "[LogInLogID]"
+    },
+    {
+      "name": "MarketAnnouncements",
+      "pk": "[AnnouncementID]"
+    },
+    {
+      "name": "MarketBooths",
+      "pk": "[MarketBoothID]"
+    },
+    {
+      "name": "MarketCategories",
+      "pk": "[MarketID],[CategoryID]"
+    },
+    {
+      "name": "MarketChangeRequests",
+      "pk": "[ChangeRequestID]"
+    },
+    {
+      "name": "MarketImages",
+      "pk": "[MarketImageID]"
+    },
+    {
+      "name": "MarketPromotions",
+      "pk": "[MarketPromotionID]"
+    },
+    {
+      "name": "Markets",
+      "pk": "[MarketID]"
+    },
+    {
+      "name": "MarketSchedules",
+      "pk": "[MarketScheduleID]"
+    },
+    {
+      "name": "MemberBrandFollows",
+      "pk": "[MemberID],[VendorID]"
+    },
+    {
+      "name": "MemberMarketFavorites",
+      "pk": "[MemberID],[MarketID]"
+    },
+    {
+      "name": "Members",
+      "pk": "[MemberID]"
+    },
+    {
+      "name": "Notifications",
+      "pk": "[NotificationID]"
+    },
+    {
+      "name": "OrganizerRecords",
+      "pk": "[OrganizerRecordID]"
+    },
+    {
+      "name": "Organizers",
+      "pk": "[OrganizerID]"
+    },
+    {
+      "name": "Payments",
+      "pk": "[PaymentID]"
+    },
+    {
+      "name": "Permissions",
+      "pk": "[PermissionID]"
+    },
+    {
+      "name": "PromotionPlans",
+      "pk": "[PromotionPlanID]"
+    },
+    {
+      "name": "RolePermissions",
+      "pk": "[RoleID],[PermissionID]"
+    },
+    {
+      "name": "Roles",
+      "pk": "[RoleID]"
+    },
+    {
+      "name": "Staffs",
+      "pk": "[StaffID]"
+    },
+    {
+      "name": "SupportTickets",
+      "pk": "[TicketID]"
+    },
+    {
+      "name": "SystemAnnouncements",
+      "pk": "[AnnouncementId]"
+    },
+    {
+      "name": "VendorAnnouncements",
+      "pk": "[VendorAnnouncementID]"
+    },
+    {
+      "name": "VendorApplications",
+      "pk": "[VendorApplicationID]"
+    },
+    {
+      "name": "VendorCategories",
+      "pk": "[VendorID],[CategoryID]"
+    },
+    {
+      "name": "VendorDocuments",
+      "pk": "[VendorDocumentID]"
+    },
+    {
+      "name": "VendorEvents",
+      "pk": "[VendorEventID]"
+    },
+    {
+      "name": "VendorImages",
+      "pk": "[VendorImageID]"
+    },
+    {
+      "name": "VendorMarketAbsences",
+      "pk": "[VendorID],[MarketID]"
+    },
+    {
+      "name": "VendorMarketFavorites",
+      "pk": "[VendorID],[MarketID]"
+    },
+    {
+      "name": "VendorOrganizerFollows",
+      "pk": "[VendorID],[OrganizerID]"
+    },
+    {
+      "name": "VendorProducts",
+      "pk": "[ProductID]"
+    },
+    {
+      "name": "VendorRecords",
+      "pk": "[VendorRecordID]"
+    },
+    {
+      "name": "Vendors",
+      "pk": "[VendorID]"
+    }
+  ]
+}

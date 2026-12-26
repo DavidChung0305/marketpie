@@ -1,0 +1,297 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - prjMarketPie</title>
+    <script type="importmap"></script>
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <!-- Mazer Theme -->
+    <script src="~/mazer/assets/static/js/initTheme.js"></script>
+    <!-- Mazer CSS -->
+    <link rel="stylesheet"
+          href="~/mazer/assets/compiled/css/app.css" />
+    <link rel="stylesheet"
+          href="~/mazer/assets/extensions/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/prjMarketPie.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div id="app">
+
+        <!-- 左側 Sidebar -->
+        <div id="sidebar">
+            <div class="sidebar-wrapper active">
+
+                <div class="sidebar-header position-relative">
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div class="logo">
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="text-decoration-none">
+                                市集派 MarketPie
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- 日夜模式切換 -->
+                    <div class="theme-toggle d-flex gap-2 align-items-center">
+
+                        <i class="bi bi-sun-fill" style="font-size: 1.2rem;"></i>
+
+                        <div class="form-check form-switch fs-6" style="margin-top: 15px; margin-left:5px">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   id="toggle-dark">
+                        </div>
+
+                        <i class="bi bi-moon-stars-fill" style="font-size: 1rem;"></i>
+
+                    </div>
+                </div>
+                @{
+                    int? LoginAccountId = Context.Session.GetInt32(CDictionary.SK_ADMIN_LOGINED_ACCOUNT_ID);
+                    string? LoginName = Context.Session.GetString(CDictionary.SK_ADMIN_LOGINED_ACCOUNT_NAME);
+                    string? RoleName = Context.Session.GetString(CDictionary.SK_ADMIN_LOGINED_ROLE_NAME);
+                }
+                <div style="margin: 20px 28px;">
+                    @if (LoginAccountId != null)
+                    {
+                        <div>
+                            <i class="bi bi-person-circle"></i>
+                            <span>@LoginName</span>
+                        </div>
+                        <div class="text-muted mb-2">
+                            @RoleName
+                        </div>
+                        <a asp-controller="Account" asp-action="Logout">
+                            <i class="bi bi-box-arrow-right"></i>
+                            登出
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="mb-2">
+                            <a asp-controller="Account" asp-action="Login">
+                                <i class="bi bi-box-arrow-in-right"></i>
+                                登入
+                            </a>
+                        </div>
+                    }
+                </div>
+                <div class="sidebar-menu">
+
+                    <ul class="menu">
+
+                        <li class="sidebar-title">
+                            管理後台
+                        </li>
+
+                        <li class="sidebar-item @(controller == "Home" ? "active" : "")">
+                            <a asp-controller="Home"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-house-door-fill"></i>
+                                <span>首頁</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item @(controller == "AdminUser" ? "active" : "")">
+                            <a asp-controller="AdminUser"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-people-fill"></i>
+                                <span>會員管理</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item @(controller == "AdminMarket" ? "active" : "")">
+                            <a asp-controller="AdminMarket"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-shop"></i>
+                                <span>市集管理</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">
+                            方案管理
+                        </li>
+
+                        <li class="sidebar-item @(controller == "AdminListingPlan" ? "active" : "")">
+                            <a asp-controller="AdminListingPlan"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-card-list"></i>
+                                <span>刊登方案</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item @(controller == "AdminListingCredit" ? "active" : "")">
+                            <a asp-controller="AdminListingCredit"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-card-list"></i>
+                                <span>主辦刊登額度管理</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item @(controller == "AdminPromotionPlans" ? "active" : "")">
+                            <a asp-controller="AdminPromotionPlans"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-megaphone-fill"></i>
+                                <span>曝光方案</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">
+                            金流管理
+                        </li>
+
+                        <li class="sidebar-item @(controller == "Payment" ? "active" : "")">
+                            <a asp-controller="Payment"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-credit-card-fill"></i>
+                                <span>付款紀錄</span>
+                            </a>
+                        </li>
+
+                        @* <li class="sidebar-item @(controller == "Payment" ? "active" : "")">
+                            <a asp-controller="Payment"
+                               asp-action="Create"
+                               class="sidebar-link">
+                                <i class="bi bi-cash-coin"></i>
+                                <span>付款測試</span>
+                            </a>
+                        </li> *@
+
+                        <li class="sidebar-title">
+                            客服管理
+                        </li>
+
+                        <li class="sidebar-item @(controller == "SupportTicket" ? "active" : "")">
+                            <a asp-controller="SupportTicket"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-chat-dots"></i>
+                                <span>客服案件</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-title">
+                            其他
+                        </li>
+                        <li class="sidebar-item @(controller == "AdminRolePermission" ? "active" : "")">
+                            <a asp-controller="AdminRolePermission"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-people-fill"></i>
+                                <span>權限管理</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item @(controller == "AdminStaff" ? "active" : "")">
+                            <a asp-controller="AdminStaff"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-people-fill"></i>
+                                <span>平台人員管理</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item @(controller == "AdminCategory" ? "active" : "")">
+                            <a asp-controller="AdminCategory"
+                               asp-action="Index"
+                               class="sidebar-link">
+                                <i class="bi bi-tags-fill"></i>
+                                <span>分類管理</span>
+                            </a>
+                        </li>
+
+                         <li class="sidebar-item @(controller == "AdminAnnouncement" ? "active" : "")">
+                            <a asp-controller="AdminAnnouncement" asp-action="Index" class="sidebar-link">
+                              <i class="bi bi-megaphone-fill"></i>
+                              <span>跑馬燈公告管理</span>
+                           </a>
+                         </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側主內容 -->
+        <div id="main">
+
+            <header class="mb-3">
+                <a href="#" class="burger-btn d-block d-xl-none">
+                    ☰
+                </a>    
+            </header>
+            @*
+            <div class="page-heading">
+                <h3>@ViewData["Title"]</h3>
+            </div>
+            *@
+            <div class="page-content">
+                @RenderBody()
+            </div>
+
+            <footer>
+                <div class="footer clearfix mb-0 text-muted">
+                    <div class="float-start">
+                        <p>2026 &copy; 市集派 MarketPie</p>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/mazer/assets/compiled/js/app.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+            document.addEventListener("DOMContentLoaded", function() {
+
+                const toggleDark = document.getElementById("toggle-dark");
+
+                // 取得目前主題
+                const currentTheme = localStorage.getItem("theme") || "light";
+
+                // 讓開關狀態跟目前主題同步
+                toggleDark.checked = currentTheme === "dark";
+
+                // 使用者切換開關
+                toggleDark.addEventListener("change", function() {
+
+                    const theme = this.checked ? "dark" : "light";
+
+                    // 立即切換畫面
+                    document.documentElement.setAttribute("data-bs-theme", theme);
+
+                    // 記住使用者選擇
+                    localStorage.setItem("theme", theme);
+                });
+
+            });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    @if (TempData["Message"] != null)
+    {
+        <script>
+                alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(TempData["Message"]!.ToString())));
+        </script>
+    }
+    </body>
+</html>

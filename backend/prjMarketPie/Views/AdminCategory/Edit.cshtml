@@ -1,0 +1,242 @@
+
+@model prjMarketPie.Models.CCategoryWrap
+
+@{
+    ViewData["Title"] = "修改分類";
+
+    var staffNames = ViewBag.StaffNames
+        as Dictionary<int, string> ?? new Dictionary<int, string>();
+
+    string createdStaffName =
+        Model.CreatedStaffId.HasValue &&
+        staffNames.TryGetValue(Model.CreatedStaffId.Value, out var name)
+            ? name
+            : "-";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminCategoryEdit.css"
+      asp-append-version="true" />
+
+<div class="category-edit-page">
+
+    <!-- ============================
+         頁面標題
+         ============================ -->
+    <div class="category-edit-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "修改分類",
+                Subtitle: "編輯分類基本資料與啟用狀態。"
+            )
+        )
+
+    </div>
+
+    <form asp-action="Edit"
+          method="post"
+          class="category-edit-form">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="CategoryId" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="category-edit-validation text-danger">
+        </div>
+
+        <!-- ============================
+             分類建立資訊
+             ============================ -->
+        <section class="category-edit-card">
+
+            <div class="category-edit-card-header">
+
+                <div class="category-edit-section-heading">
+                    <span class="category-edit-section-mark"></span>
+                    <h2>分類建立資訊</h2>
+                </div>
+
+            </div>
+
+            <div class="category-edit-card-body">
+
+                <div class="category-edit-info-grid">
+
+                    <!-- 建立人員 -->
+                    <div class="category-edit-info-item">
+
+                        <span class="category-edit-info-label">
+                            @Html.DisplayNameFor(model => model.CreatedStaffId)
+                        </span>
+
+                        <span class="category-edit-info-value">
+                            @createdStaffName
+                        </span>
+
+                    </div>
+
+                    <!-- 建立日期 -->
+                    <div class="category-edit-info-item">
+
+                        <span class="category-edit-info-label">
+                            @Html.DisplayNameFor(model => model.CreatedTime)
+                        </span>
+
+                        <span class="category-edit-info-value">
+                            @Model.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             分類基本資料
+             ============================ -->
+        <section class="category-edit-card">
+
+            <div class="category-edit-card-header">
+
+                <div class="category-edit-section-heading">
+                    <span class="category-edit-section-mark"></span>
+                    <h2>分類基本資料</h2>
+                </div>
+
+            </div>
+
+            <div class="category-edit-card-body">
+
+                <div class="category-edit-grid">
+
+                    <!-- 分類名稱 -->
+                    <div class="category-edit-field">
+
+                        <label asp-for="CategoryName"
+                               class="category-edit-label">
+                        </label>
+
+                        <input asp-for="CategoryName"
+                               class="form-control category-edit-control"
+                               placeholder="請輸入分類名稱" />
+
+                        <span asp-validation-for="CategoryName"
+                              class="category-edit-field-error">
+                        </span>
+
+                    </div>
+
+                    <!-- 分類描述 -->
+                    <div class="category-edit-field">
+
+                        <label asp-for="Description"
+                               class="category-edit-label">
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control category-edit-control category-edit-textarea"
+                                  rows="4"
+                                  placeholder="請輸入分類描述"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="category-edit-field-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             啟用狀態
+             ============================ -->
+        <section class="category-edit-card">
+
+            <div class="category-edit-card-header">
+
+                <div class="category-edit-section-heading">
+                    <span class="category-edit-section-mark"></span>
+                    <h2>啟用狀態</h2>
+                </div>
+
+            </div>
+
+            <div class="category-edit-card-body">
+
+                <div class="category-edit-status-row">
+
+                    <div class="category-edit-status-text">
+
+                        <span class="category-edit-status-title">
+                            是否啟用此分類
+                        </span>
+
+                        <span class="category-edit-status-description">
+                            停用後，分類將不再提供正常使用。
+                        </span>
+
+                    </div>
+
+                    <div class="category-edit-switch-wrap">
+
+                        <div class="form-check form-switch category-edit-switch">
+
+                            <input asp-for="IsActive"
+                                   class="form-check-input category-edit-switch-input"
+                                   aria-label="是否啟用此分類" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span asp-validation-for="IsActive"
+                      class="category-edit-field-error">
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             底部操作
+             ============================ -->
+        <div class="category-edit-actions">
+
+            <a asp-action="Index"
+               class="category-edit-btn-back">
+
+                <i class="bi bi-arrow-left"></i>
+                返回列表
+
+            </a>
+
+            <button type="submit"
+                    class="category-edit-btn-save">
+
+                <i class="bi bi-check-lg"></i>
+                儲存修改
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

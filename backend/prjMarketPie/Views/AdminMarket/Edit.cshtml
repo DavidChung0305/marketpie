@@ -1,0 +1,471 @@
+
+@model prjMarketPie.Models.CMarketWrap
+
+@{
+    ViewData["Title"] = "編輯市集";
+}
+
+<link rel="stylesheet" href="~/css/AdminMarketEdit.css" asp-append-version="true" />
+
+<div class="market-edit-page">
+
+    <div class="market-edit-page-header">
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "編輯市集",
+                Subtitle: "修改市集基本資料、活動資訊與攤商招募設定"
+            )
+        )
+    </div>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.MarketId"
+          method="post"
+          enctype="multipart/form-data"
+          class="market-edit-form">
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="MarketId" />
+        <input type="hidden" asp-for="MarketNo" />
+
+        <!-- 市集基本資料 -->
+        <section class="market-edit-card">
+
+            <div class="market-edit-card-header">
+                <div class="market-edit-section-heading">
+                    <span class="market-edit-section-mark"></span>
+                    <h2>市集基本資料</h2>
+                </div>
+            </div>
+
+            <div class="market-edit-card-body">
+
+                <div class="market-edit-info-list">
+
+                    <div class="market-edit-info-item">
+                        <div class="market-edit-info-label">市集編號</div>
+                        <div class="market-edit-info-value market-edit-emphasis">
+                            @Model.MarketNo
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <div class="market-edit-info-label">主辦單位</div>
+                        <div class="market-edit-info-value market-edit-emphasis">
+                            @Model.OrganizerName
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="MarketName" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="MarketName" class="form-control" />
+                            <span asp-validation-for="MarketName" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <div class="market-edit-info-label">市集海報</div>
+                        <div class="market-edit-info-value">
+
+                            <div class="market-edit-image-area">
+                                <img id="posterPreview"
+                                     src="@Model.PosterUrl"
+                                     alt="市集海報預覽"
+                                     class="market-edit-poster"
+                                     style="max-width: 200px; max-height: 200px;
+                                     @(string.IsNullOrWhiteSpace(Model.PosterUrl) ? "display:none;" : "")" />
+                            </div>
+
+                            <input asp-for="PosterFile"
+                                   type="file"
+                                   accept=".jpg,.jpeg,.png,.webp"
+                                   class="form-control market-edit-file-input"
+                                   id="posterFileInput" />
+
+                            <span asp-validation-for="PosterFile" class="text-danger"></span>
+
+                            <div class="form-text">
+                                選擇圖片後可立即預覽，儲存修改後才會正式更新。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="Description" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <textarea asp-for="Description"
+                                      class="form-control market-edit-textarea"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="City" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <select asp-for="City" class="form-select">
+                                <option value="">請選擇城市</option>
+                                <option value="臺北市">臺北市</option>
+                                <option value="新北市">新北市</option>
+                                <option value="桃園市">桃園市</option>
+                                <option value="臺中市">臺中市</option>
+                                <option value="臺南市">臺南市</option>
+                                <option value="高雄市">高雄市</option>
+                                <option value="基隆市">基隆市</option>
+                                <option value="新竹市">新竹市</option>
+                                <option value="嘉義市">嘉義市</option>
+                                <option value="新竹縣">新竹縣</option>
+                                <option value="苗栗縣">苗栗縣</option>
+                                <option value="彰化縣">彰化縣</option>
+                                <option value="南投縣">南投縣</option>
+                                <option value="雲林縣">雲林縣</option>
+                                <option value="嘉義縣">嘉義縣</option>
+                                <option value="屏東縣">屏東縣</option>
+                                <option value="宜蘭縣">宜蘭縣</option>
+                                <option value="花蓮縣">花蓮縣</option>
+                                <option value="臺東縣">臺東縣</option>
+                            </select>
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="District" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="District" class="form-control" />
+                            <span asp-validation-for="District" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="Address" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="Address" class="form-control" />
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="ContactEmail" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="ContactEmail" class="form-control" />
+                            <span asp-validation-for="ContactEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 活動資訊 -->
+        <section class="market-edit-card">
+
+            <div class="market-edit-card-header">
+                <div class="market-edit-section-heading">
+                    <span class="market-edit-section-mark"></span>
+                    <h2>活動資訊</h2>
+                </div>
+            </div>
+
+            <div class="market-edit-card-body">
+                <div class="market-edit-info-list">
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="StartDate" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="StartDate"
+                                   type="date"
+                                   asp-format="{0:yyyy-MM-dd}"
+                                   class="form-control" />
+                            <span asp-validation-for="StartDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="EndDate" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="EndDate"
+                                   type="date"
+                                   asp-format="{0:yyyy-MM-dd}"
+                                   class="form-control" />
+                            <span asp-validation-for="EndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <div class="market-edit-info-label">每日活動時間</div>
+                        <div class="market-edit-info-value">
+
+                            @if (Model.Schedules != null && Model.Schedules.Any())
+                            {
+                                <div class="market-edit-table-scroll">
+                                    <table class="market-edit-table market-edit-schedule-table">
+                                        <thead>
+                                            <tr>
+                                                <th>活動日期</th>
+                                                <th>開始時間</th>
+                                                <th>結束時間</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var schedule in Model.Schedules)
+                                            {
+                                                <tr>
+                                                    <td>@schedule.ScheduleDate.ToString("yyyy/MM/dd")</td>
+                                                    <td>@schedule.StartTime.ToString(@"hh\:mm")</td>
+                                                    <td>@schedule.EndTime.ToString(@"hh\:mm")</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="market-edit-empty">尚未設定每日活動時間</span>
+                            }
+
+                            <div class="form-text">
+                                每日活動時間目前僅供查看。
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 攤商招募設定 -->
+        <section class="market-edit-card">
+
+            <div class="market-edit-card-header">
+                <div class="market-edit-section-heading">
+                    <span class="market-edit-section-mark"></span>
+                    <h2>攤商招募設定</h2>
+                </div>
+            </div>
+
+            <div class="market-edit-card-body">
+                <div class="market-edit-info-list">
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="ApplicationStartDate" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="ApplicationStartDate"
+                                   type="date"
+                                   asp-format="{0:yyyy-MM-dd}"
+                                   class="form-control" />
+                            <span asp-validation-for="ApplicationStartDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="ApplicationEndDate" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="ApplicationEndDate"
+                                   type="date"
+                                   asp-format="{0:yyyy-MM-dd}"
+                                   class="form-control" />
+                            <span asp-validation-for="ApplicationEndDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="BoothFee" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="BoothFee" class="form-control" />
+                            <span asp-validation-for="BoothFee" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="BoothLimit" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="BoothLimit" class="form-control" />
+                            <span asp-validation-for="BoothLimit" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="BoothWidth" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="BoothWidth"
+                                   class="form-control"
+                                   type="number"
+                                   step="0.01"
+                                   min="0" />
+                            <span asp-validation-for="BoothWidth" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="BoothDepth" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <input asp-for="BoothDepth"
+                                   class="form-control"
+                                   type="number"
+                                   step="0.01"
+                                   min="0" />
+                            <span asp-validation-for="BoothDepth" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <div class="market-edit-info-label">招募類別</div>
+                        <div class="market-edit-info-value">
+
+                            @if (Model.CategoryNames != null && Model.CategoryNames.Any())
+                            {
+                                <div class="market-edit-category-list">
+                                    @foreach (var categoryName in Model.CategoryNames)
+                                    {
+                                        <span class="market-edit-category-tag">
+                                            @categoryName
+                                        </span>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="market-edit-empty">尚未設定招募類別</span>
+                            }
+
+                            <div class="form-text">
+                                招募類別目前僅供查看。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <div class="market-edit-info-label">攤位配置圖</div>
+                        <div class="market-edit-info-value">
+
+                            <div class="market-edit-image-area">
+                                <img id="boothLayoutPreview"
+                                     src="@Model.BoothLayoutUrl"
+                                     alt="攤位配置圖預覽"
+                                     class="market-edit-layout-image"
+                                     style="max-width: 400px; max-height: 300px;
+                                     @(string.IsNullOrWhiteSpace(Model.BoothLayoutUrl) ? "display:none;" : "")" />
+                            </div>
+
+                            <input asp-for="BoothLayoutFile"
+                                   type="file"
+                                   accept=".jpg,.jpeg,.png,.webp"
+                                   class="form-control market-edit-file-input"
+                                   id="boothLayoutFileInput" />
+
+                            <span asp-validation-for="BoothLayoutFile" class="text-danger"></span>
+
+                            <div class="form-text">
+                                支援 JPG、PNG、WebP，最大 5 MB。
+                                未選擇新圖片時，保留原本的攤位配置圖。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="market-edit-info-item">
+                        <label asp-for="RecruitmentRequirements" class="market-edit-info-label"></label>
+                        <div class="market-edit-info-value">
+                            <textarea asp-for="RecruitmentRequirements"
+                                      class="form-control market-edit-textarea"></textarea>
+                            <span asp-validation-for="RecruitmentRequirements" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 操作按鈕 -->
+        <div class="market-edit-actions">
+
+            <button type="submit" class="market-edit-btn-primary">
+                <i class="bi bi-check-circle"></i>
+                儲存修改
+            </button>
+
+            <a asp-action="Details"
+               asp-route-id="@Model.MarketId"
+               class="market-edit-btn-reset">
+                返回查看市集
+            </a>
+
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const posterFileInput = document.getElementById("posterFileInput");
+        const posterPreview = document.getElementById("posterPreview");
+
+        const originalPosterSrc = posterPreview.getAttribute("src");
+        const originalDisplay = posterPreview.style.display;
+
+        let previewUrl = null;
+
+        posterFileInput.addEventListener("change", function () {
+            // 清除上一張預覽圖的暫存 URL
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+
+            const file = this.files[0];
+
+            if (file) {
+                previewUrl = URL.createObjectURL(file);
+
+                posterPreview.src = previewUrl;
+                posterPreview.style.display = "block";
+            } else {
+                // 取消選擇時恢復原本圖片
+                posterPreview.src = originalPosterSrc || "";
+                posterPreview.style.display = originalDisplay;
+            }
+        });
+
+        const boothLayoutFileInput =
+            document.getElementById("boothLayoutFileInput");
+
+        const boothLayoutPreview =
+            document.getElementById("boothLayoutPreview");
+
+        const originalBoothLayoutSrc =
+            boothLayoutPreview.getAttribute("src");
+
+        const originalBoothLayoutDisplay =
+            boothLayoutPreview.style.display;
+
+        let boothLayoutPreviewUrl = null;
+
+        boothLayoutFileInput.addEventListener("change", function () {
+
+            if (boothLayoutPreviewUrl) {
+                URL.revokeObjectURL(boothLayoutPreviewUrl);
+                boothLayoutPreviewUrl = null;
+            }
+
+            const file = this.files[0];
+
+            if (file) {
+                boothLayoutPreviewUrl = URL.createObjectURL(file);
+
+                boothLayoutPreview.src = boothLayoutPreviewUrl;
+                boothLayoutPreview.style.display = "block";
+            } else {
+                boothLayoutPreview.src = originalBoothLayoutSrc || "";
+                boothLayoutPreview.style.display =
+                    originalBoothLayoutDisplay;
+            }
+        });
+    </script>
+}

@@ -1,0 +1,769 @@
+﻿
+/* ========================================
+   市集派 - 後台市集管理清單
+   AdminMarketIndex.css | Light / Dark
+   參考 AdminUserIndex.css
+   ======================================== */
+
+.market-page {
+    --market-orange: #AA5234;
+    --market-orange-dark: #8F4128;
+    --market-brown: #392F29;
+    --market-muted: #675B50;
+    --market-border: #E8DED2;
+    --market-card: #FFFDFB;
+    --market-table-bg: #FFFDFB;
+    --market-table-head: #FFF9F2;
+    --market-table-hover: #FAF0E6;
+    --market-input: #FFFCF8;
+    --market-input-border: #BDA18B;
+    --market-input-text: #392F29;
+    --market-placeholder: #78695D;
+    --market-label: #514036;
+    --market-focus: rgba(170, 82, 52, .20);
+    --market-button-text: #FFFFFF;
+    padding: 8px 12px 24px;
+    color: var(--market-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    min-width: 0;
+}
+
+/* ========================================
+   深色模式
+   與 AdminUserIndex.css 一致
+   ======================================== */
+
+[data-bs-theme="dark"] .market-page {
+    --market-orange: #E3B582;
+    --market-orange-dark: #F0C99E;
+    --market-brown: #F7F1E8;
+    --market-muted: #E1D6C9;
+    --market-border: #71685E;
+    --market-card: #49453F;
+    --market-table-bg: #5C554D;
+    --market-table-head: #6B6259;
+    --market-table-hover: #686056;
+    --market-input: #625A50;
+    --market-input-border: #B59B81;
+    --market-input-text: #FFF8EE;
+    --market-placeholder: #E4D5C5;
+    --market-label: #F0E4D6;
+    --market-focus: rgba(227, 181, 130, .25);
+    --market-button-text: #302F2B;
+}
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.market-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+    .market-page-header .mp-page-header {
+        margin-bottom: 0;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+/* ========================================
+   查詢結果
+   ======================================== */
+
+.market-page .market-total {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    flex-shrink: 0;
+    background: #F4DCC5;
+    border: 2px solid #CDA17E;
+    border-radius: 14px;
+    padding: 12px 18px;
+    box-shadow: 0 3px 10px rgba(104, 66, 39, .09);
+    color: var(--market-brown);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .market-page .market-total strong {
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1;
+        color: #944424;
+    }
+
+[data-bs-theme="dark"] .market-page .market-total {
+    background: #705744;
+    border-color: #C8A17A;
+    color: #FFF1DF;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+}
+
+    [data-bs-theme="dark"] .market-page .market-total strong {
+        color: #FFD19B;
+    }
+
+/* ========================================
+   共用卡片
+   ======================================== */
+
+.market-page .market-card {
+    background: var(--market-card);
+    border: 1px solid var(--market-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    margin-bottom: 24px;
+    color: var(--market-brown);
+    min-width: 0;
+}
+
+[data-bs-theme="dark"] .market-page .market-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   區塊標題
+   ======================================== */
+
+.market-page .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.market-page .section-mark {
+    width: 5px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--market-orange);
+    flex: 0 0 5px;
+}
+
+.market-page .section-heading h2,
+.market-page .section-title {
+    font-size: 17px;
+    font-weight: 750;
+    margin: 0;
+    color: var(--market-brown);
+}
+
+/* ========================================
+   搜尋區
+   ======================================== */
+
+.market-page .market-search-card {
+    overflow: hidden;
+}
+
+.market-page .market-search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 28px;
+    color: var(--market-brown);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+    .market-page .market-search-toggle:hover {
+        color: var(--market-brown);
+        background: var(--market-table-hover);
+    }
+
+.market-page .market-collapse-icon {
+    color: var(--market-muted);
+    font-size: 16px;
+    transition: transform .2s ease;
+}
+
+.market-page .market-search-toggle[aria-expanded="true"]
+.market-collapse-icon {
+    transform: rotate(180deg);
+}
+
+.market-page .market-search-content {
+    padding: 0 28px 25px;
+}
+
+/* ========================================
+   搜尋欄位
+   ======================================== */
+
+.market-page .market-search-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 4px;
+}
+
+.market-page .market-search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.market-page .market-keyword-field {
+    grid-column: span 2;
+}
+
+.market-page .market-search-field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--market-label);
+}
+
+/* 輸入框與下拉選單 */
+
+.market-page .market-search-field input,
+.market-page .market-search-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--market-input-border);
+    border-radius: 10px;
+    background: var(--market-input);
+    color: var(--market-input-text);
+    font-size: 14px;
+    font-weight: 550;
+    font-family: inherit;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    color-scheme: light;
+}
+
+[data-bs-theme="dark"] .market-page .market-search-field input,
+[data-bs-theme="dark"] .market-page .market-search-field select {
+    color-scheme: dark;
+}
+
+.market-page .market-search-field input:focus,
+.market-page .market-search-field select:focus {
+    border-color: var(--market-orange);
+    background: var(--market-input);
+    color: var(--market-input-text);
+    box-shadow: 0 0 0 3px var(--market-focus);
+}
+
+.market-page .market-search-field input::placeholder {
+    color: var(--market-placeholder);
+    opacity: 1;
+}
+
+.market-page .market-search-field select {
+    cursor: pointer;
+}
+
+/* ========================================
+   搜尋驗證訊息
+   ======================================== */
+
+.market-page .market-validation {
+    margin-top: 15px;
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+[data-bs-theme="dark"] .market-page .market-validation {
+    color: #FFAAA0;
+}
+
+/* ========================================
+   搜尋按鈕
+   ======================================== */
+
+.market-page .market-search-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.market-page .market-btn-search,
+.market-page .market-btn-reset {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 41px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.market-page .market-btn-search {
+    border: 1px solid var(--market-orange);
+    background: var(--market-orange);
+    color: var(--market-button-text);
+}
+
+    .market-page .market-btn-search:hover {
+        background: var(--market-orange-dark);
+        border-color: var(--market-orange-dark);
+        color: var(--market-button-text);
+        transform: translateY(-1px);
+    }
+
+.market-page .market-btn-reset {
+    background: var(--market-input);
+    color: var(--market-input-text);
+    border: 1px solid var(--market-input-border);
+}
+
+    .market-page .market-btn-reset:hover {
+        background: var(--market-table-head);
+        color: var(--market-brown);
+    }
+
+/* ========================================
+   市集清單
+   ======================================== */
+
+.market-page .market-list-card {
+    overflow: hidden;
+}
+
+.market-page .market-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--market-border);
+}
+
+.market-page .market-list-count {
+    color: var(--market-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ========================================
+   表格容器
+   ======================================== */
+
+.market-page .market-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========================================
+   表格
+   ======================================== */
+
+.market-page .market-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: auto;
+    background: var(--market-table-bg);
+    color: var(--market-brown);
+    --bs-table-bg: var(--market-table-bg);
+    --bs-table-color: var(--market-brown);
+    --bs-table-border-color: var(--market-border);
+}
+
+    /* 表頭 */
+
+    .market-page .market-table thead,
+    .market-page .market-table thead th {
+        background: var(--market-table-head);
+    }
+
+        .market-page .market-table thead th {
+            padding: 16px 13px;
+            text-align: center;
+            color: var(--market-brown);
+            font-weight: 750;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--market-border);
+        }
+
+[data-bs-theme="dark"] .market-page .market-table thead th {
+    border-bottom-color: #928071;
+}
+
+/* 資料列 */
+
+.market-page .market-table tbody td {
+    padding: 16px 13px;
+    color: var(--market-brown);
+    background: var(--market-table-bg);
+    border-bottom: 1px solid var(--market-border);
+    vertical-align: middle;
+    font-weight: 550;
+}
+
+.market-page .market-table tbody tr:hover td {
+    background: var(--market-table-hover);
+}
+
+.market-page .market-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   表格欄位對齊
+   ======================================== */
+
+.market-page .market-table tbody .index-cell,
+.market-page .market-table tbody .market-date-cell,
+.market-page .market-table tbody .market-city-cell,
+.market-page .market-table tbody .market-status-cell,
+.market-page .market-table tbody .market-review-cell,
+.market-page .market-table tbody .market-action-cell {
+    text-align: center;
+}
+
+.market-page .market-table tbody .market-number-cell,
+.market-page .market-table tbody .market-name-cell,
+.market-page .market-table tbody .market-organizer-cell {
+    text-align: left;
+}
+
+/* 序號 */
+
+.market-page .market-table .index-cell {
+    width: 55px;
+    min-width: 55px;
+    text-align: center;
+}
+
+.market-page .market-table tbody .index-cell {
+    color: var(--market-muted);
+    font-weight: 650;
+}
+
+/* 市集編號 */
+
+.market-page .market-number-cell {
+    min-width: 115px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 市集名稱 */
+
+.market-page .market-name-cell {
+    min-width: 150px;
+    max-width: 250px;
+    overflow-wrap: anywhere;
+    font-weight: 750 !important;
+}
+
+/* 主辦單位 */
+
+.market-page .market-organizer-cell {
+    min-width: 130px;
+    max-width: 200px;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+/* 日期 */
+
+.market-page .market-date-cell {
+    white-space: nowrap;
+    color: var(--market-muted) !important;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 城市 */
+
+.market-page .market-city-cell {
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+/* ========================================
+   活動狀態與審核狀態標籤
+   與會員清單相同：淺底＋深字
+   ======================================== */
+
+.market-page .market-status-tag,
+.market-page .market-review-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* 圓點 */
+
+.market-page .market-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 7px;
+}
+
+/* ========================================
+   市集活動狀態
+   ======================================== */
+
+/* 尚未上架：琥珀黃 */
+.market-page .status-unpublished {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* 已上架：綠色 */
+.market-page .status-published {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* 已下架：灰色 */
+.market-page .status-unlisted {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* 已過期：紫色 */
+.market-page .status-expired {
+    color: #53538B;
+    background: #EAE8FA;
+}
+
+/* 強制下架：紅色 */
+.market-page .status-forced {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* 未知狀態 */
+.market-page .status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   市集審核狀態
+   ======================================== */
+
+/* 待審核：黃色 */
+.market-page .review-pending {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* 退回修改：橘色 */
+.market-page .review-returned {
+    color: #9B542C;
+    background: #FBE3D0;
+}
+
+/* 審核通過：綠色 */
+.market-page .review-approved {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* 審核不通過：紅色 */
+.market-page .review-rejected {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* 未知狀態 */
+.market-page .review-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   深色模式標籤
+   沿用會員清單的淺底深字配色
+   ======================================== */
+
+/*
+   重要：
+   深色模式不再使用深底淺字標籤。
+   使用和 AdminUserIndex.css 相同的
+   高對比色彩，避免文字看不清楚。
+*/
+
+[data-bs-theme="dark"] .market-page .status-unpublished {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+[data-bs-theme="dark"] .market-page .status-published {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+[data-bs-theme="dark"] .market-page .status-unlisted {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+[data-bs-theme="dark"] .market-page .status-expired {
+    color: #53538B;
+    background: #EAE8FA;
+}
+
+[data-bs-theme="dark"] .market-page .status-forced {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+[data-bs-theme="dark"] .market-page .status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+[data-bs-theme="dark"] .market-page .review-pending {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+[data-bs-theme="dark"] .market-page .review-returned {
+    color: #9B542C;
+    background: #FBE3D0;
+}
+
+[data-bs-theme="dark"] .market-page .review-approved {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+[data-bs-theme="dark"] .market-page .review-rejected {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+[data-bs-theme="dark"] .market-page .review-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   查看按鈕
+   ======================================== */
+
+.market-page .market-btn-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    border: 1px solid #CDA482;
+    border-radius: 8px;
+    background: #FFF2E5;
+    color: #95502E;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+    .market-page .market-btn-view:hover {
+        background: #F6DFCB;
+        color: #793B20;
+    }
+
+[data-bs-theme="dark"] .market-page .market-btn-view {
+    border-color: #B99B7D;
+    background: #655344;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"] .market-page .market-btn-view:hover {
+        background: #79614D;
+        color: #FFF1DE;
+    }
+
+/* ========================================
+   響應式
+   ======================================== */
+
+@media (max-width: 1100px) {
+
+    .market-page .market-search-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .market-page .market-keyword-field {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .market-page {
+        padding: 8px 8px 20px;
+    }
+
+        .market-page .market-search-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .market-page .market-keyword-field {
+            grid-column: 1 / -1;
+        }
+}
+
+@media (max-width: 600px) {
+
+    .market-page .market-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .market-page .market-search-toggle {
+        padding: 20px 16px;
+    }
+
+    .market-page .market-search-content {
+        padding: 0 16px 20px;
+    }
+
+    .market-page .market-search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .market-page .market-keyword-field {
+        grid-column: auto;
+    }
+
+    .market-page .market-search-actions {
+        flex-wrap: wrap;
+    }
+
+    .market-page .market-btn-search,
+    .market-page .market-btn-reset {
+        flex: 1;
+    }
+
+    .market-page .market-list-heading {
+        padding: 18px 16px;
+    }
+
+    .market-page .market-table {
+        min-width: 950px;
+    }
+}

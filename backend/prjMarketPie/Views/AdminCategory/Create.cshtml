@@ -1,0 +1,181 @@
+
+@model prjMarketPie.Models.CCategoryWrap
+
+@{
+    ViewData["Title"] = "新增分類";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminCategoryCreate.css"
+      asp-append-version="true" />
+
+<div class="category-create-page">
+
+    <!-- ============================
+         頁面標題
+         ============================ -->
+    <div class="category-create-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "新增分類",
+                Subtitle: "建立新的分類資料，設定分類名稱、描述與啟用狀態。"
+            )
+        )
+
+    </div>
+
+    <form asp-action="Create"
+          method="post"
+          class="category-create-form">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="category-create-validation text-danger">
+        </div>
+
+        <!-- ============================
+             分類基本資料
+             ============================ -->
+        <section class="category-create-card">
+
+            <div class="category-create-card-header">
+
+                <div class="category-create-section-heading">
+                    <span class="category-create-section-mark"></span>
+                    <h2>分類基本資料</h2>
+                </div>
+
+            </div>
+
+            <div class="category-create-card-body">
+
+                <div class="category-create-grid">
+
+                    <!-- 分類名稱 -->
+                    <div class="category-create-field">
+
+                        <label asp-for="CategoryName"
+                               class="category-create-label">
+                        </label>
+
+                        <input asp-for="CategoryName"
+                               class="form-control category-create-control"
+                               placeholder="請輸入分類名稱" />
+
+                        <span asp-validation-for="CategoryName"
+                              class="category-create-field-error">
+                        </span>
+
+                    </div>
+
+                    <!-- 分類描述 -->
+                    <div class="category-create-field">
+
+                        <label asp-for="Description"
+                               class="category-create-label">
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control category-create-control category-create-textarea"
+                                  rows="4"
+                                  placeholder="請輸入分類描述"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="category-create-field-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             啟用狀態
+             ============================ -->
+        <section class="category-create-card">
+
+            <div class="category-create-card-header">
+
+                <div class="category-create-section-heading">
+                    <span class="category-create-section-mark"></span>
+                    <h2>啟用狀態</h2>
+                </div>
+
+            </div>
+
+            <div class="category-create-card-body">
+
+                <div class="category-create-status-row">
+
+                    <div class="category-create-status-text">
+
+                        <span class="category-create-status-title">
+                            是否啟用此分類
+                        </span>
+
+                        <span class="category-create-status-description">
+                            啟用後，此分類即可提供平台使用。
+                        </span>
+
+                    </div>
+
+                    <div class="category-create-switch-wrap">
+
+                        <div class="form-check form-switch category-create-switch">
+
+                            <input asp-for="IsActive"
+                                   class="form-check-input category-create-switch-input"
+                                   aria-label="是否啟用此分類" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <span asp-validation-for="IsActive"
+                      class="category-create-field-error">
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             底部操作
+             ============================ -->
+        <div class="category-create-actions">
+
+            <a asp-action="Index"
+               class="category-create-btn-back">
+
+                <i class="bi bi-arrow-left"></i>
+                返回列表
+
+            </a>
+
+            <button type="submit"
+                    class="category-create-btn-save">
+
+                <i class="bi bi-plus-lg"></i>
+                送出並新增
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

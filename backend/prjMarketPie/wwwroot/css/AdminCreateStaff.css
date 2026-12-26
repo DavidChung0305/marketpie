@@ -1,0 +1,161 @@
+﻿
+/* 平台人員管理專用樣式 */
+.admin-staff-page {
+    --staff-primary: #A94F30;
+    --staff-primary-hover: #8F4026;
+    --staff-background: #FFFDF7;
+    --staff-border: #E8D8C8;
+    --staff-text: #302C27;
+    --staff-muted: #81786E;
+    --staff-light: #F5EEE7;
+    color: var(--staff-text);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+    /* 頁面標題 */
+    .admin-staff-page .staff-page-header {
+        margin-bottom: 28px;
+    }
+
+        .admin-staff-page .staff-page-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .admin-staff-page .staff-page-header p {
+            color: var(--staff-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+    /* 表單卡片 */
+    .admin-staff-page .staff-card {
+        background: var(--staff-background);
+        border: 1px solid var(--staff-border);
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 24px;
+    }
+
+    .admin-staff-page .staff-card-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 24px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--staff-border);
+    }
+
+    /* 表單網格 */
+    .admin-staff-page .staff-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .admin-staff-page .staff-form-group {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+        .admin-staff-page .staff-form-group label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+    /* 輸入框 */
+    .admin-staff-page .form-control,
+    .admin-staff-page .form-select {
+        border: 1px solid var(--staff-border);
+        border-radius: 8px;
+        background: #FFFFFF;
+        min-height: 44px;
+        padding: 10px 12px;
+        color: var(--staff-text);
+    }
+
+        .admin-staff-page .form-control:focus,
+        .admin-staff-page .form-select:focus {
+            border-color: var(--staff-primary);
+            box-shadow: 0 0 0 3px rgba(169, 79, 48, 0.12);
+            outline: none;
+        }
+
+    /* 驗證錯誤 */
+    .admin-staff-page .text-danger {
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    /* 操作按鈕 */
+    .admin-staff-page .staff-form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .admin-staff-page .staff-btn-primary,
+    .admin-staff-page .staff-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 24px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .admin-staff-page .staff-btn-primary {
+        background: var(--staff-primary);
+        color: white;
+        border: 1px solid var(--staff-primary);
+    }
+
+        .admin-staff-page .staff-btn-primary:hover {
+            background: var(--staff-primary-hover);
+            color: white;
+        }
+
+    .admin-staff-page .staff-btn-secondary {
+        background: var(--staff-light);
+        color: var(--staff-text);
+        border: 1px solid var(--staff-border);
+    }
+
+        .admin-staff-page .staff-btn-secondary:hover {
+            background: #EBDDCF;
+            color: var(--staff-text);
+        }
+
+/* 手機版 */
+@media (max-width: 768px) {
+    .admin-staff-page {
+        padding: 16px;
+    }
+
+        .admin-staff-page .staff-card {
+            padding: 20px;
+        }
+
+        .admin-staff-page .staff-form-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .admin-staff-page .staff-form-actions {
+            flex-direction: column-reverse;
+        }
+
+        .admin-staff-page .staff-btn-primary,
+        .admin-staff-page .staff-btn-secondary {
+            width: 100%;
+        }
+}

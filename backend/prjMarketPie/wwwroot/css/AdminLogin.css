@@ -1,0 +1,471 @@
+﻿/* ==============================================
+   市集派 MarketPie｜平台管理後台登入
+   與後台平台人員管理一致的暖米白 / 陶土橘風格
+   僅淺色模式；保留既有 Razor / JavaScript class
+   ============================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.admin-login-page {
+    --login-primary: #AA5234;
+    --login-primary-hover: #8F4128;
+    --login-text: #392F29;
+    --login-muted: #675B50;
+    --login-border: #E8DED2;
+    --login-input-border: #BDA18B;
+    --login-focus: rgba(170, 82, 52, .20);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 16px;
+    background: #F1EBE3;
+    color: var(--login-text);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    color-scheme: light;
+}
+
+/* 登入卡片 */
+.admin-login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 42px 40px 38px;
+    background: #FFFDFB;
+    border: 1px solid var(--login-border);
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgba(60, 40, 26, .09);
+}
+
+/* 品牌區：與後台頁首同一套字重、色彩 */
+.admin-login-brand {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.admin-login-brand-name {
+    color: var(--login-text);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: .3px;
+}
+
+.admin-login-brand-subtitle {
+    margin-top: 9px;
+    color: var(--login-primary);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+/* 表單與欄位 */
+.admin-login-form {
+    width: 100%;
+}
+
+.admin-form-group {
+    margin-bottom: 12px;
+}
+
+.admin-form-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    margin-bottom: 9px;
+    color: #514036;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.admin-form-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--login-primary);
+}
+
+/* 輸入框 */
+.admin-form-input {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--login-input-border);
+    border-radius: 10px;
+    background: #FFFCF8;
+    color: var(--login-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .05);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+    .admin-form-input::placeholder {
+        color: #78695D;
+        opacity: 1;
+        font-weight: 500;
+    }
+
+    .admin-form-input:focus {
+        border-color: var(--login-primary);
+        background: #FFFDFB;
+        box-shadow: 0 0 0 3px var(--login-focus);
+    }
+
+    .admin-form-input.input-validation-error {
+        border-color: #B84237;
+    }
+
+        .admin-form-input.input-validation-error:focus {
+            box-shadow: 0 0 0 3px rgba(184, 66, 55, .14);
+        }
+
+/* 密碼眼睛按鈕 */
+.admin-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.admin-password-input {
+    padding-right: 51px;
+}
+
+.admin-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #78695D;
+    cursor: pointer;
+    transition: color .2s, background .2s;
+}
+
+    .admin-password-toggle:hover {
+        color: var(--login-primary);
+        background: #F7E8D8;
+    }
+
+    .admin-password-toggle:focus-visible {
+        outline: 2px solid var(--login-primary);
+        outline-offset: 2px;
+    }
+
+/* 固定驗證訊息高度，避免輸入時卡片跳動 */
+.admin-field-message {
+    height: 28px;
+    padding-top: 5px;
+    overflow: hidden;
+}
+
+.admin-validation-error,
+.admin-login-page .field-validation-error {
+    display: block;
+    margin: 0;
+    color: #B84237;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 19px;
+    text-align: left;
+}
+
+    .admin-validation-error:empty,
+    .admin-login-page .field-validation-valid {
+        visibility: hidden;
+    }
+
+/* 忘記密碼 */
+.admin-forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2px;
+    margin-bottom: 14px;
+}
+
+.admin-forgot-link {
+    color: var(--login-primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+    .admin-forgot-link:hover {
+        color: var(--login-primary-hover);
+        text-decoration: underline;
+    }
+
+    .admin-forgot-link:focus-visible {
+        outline: 2px solid var(--login-primary);
+        outline-offset: 3px;
+        border-radius: 3px;
+    }
+
+/* 後端登入錯誤：預留高度 */
+.admin-summary-slot {
+    height: 48px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.admin-validation-summary {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    color: #B84237;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    text-align: left;
+    overflow-y: auto;
+}
+
+    .admin-validation-summary.validation-summary-errors {
+        padding: 9px 12px;
+        background: #FFF1EE;
+        border: 1px solid #F2CFC8;
+        border-radius: 9px;
+    }
+
+    .admin-validation-summary.validation-summary-valid {
+        visibility: hidden;
+    }
+
+    .admin-validation-summary ul {
+        margin: 0;
+        padding-left: 16px;
+    }
+
+    .admin-validation-summary li {
+        margin: 0;
+    }
+
+/* 登入按鈕：與後台查詢/新增按鈕一致 */
+.admin-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 18px;
+    border: 1px solid var(--login-primary);
+    border-radius: 10px;
+    background: var(--login-primary);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+    .admin-login-btn:not(:disabled):hover {
+        background: var(--login-primary-hover);
+        border-color: var(--login-primary-hover);
+    }
+
+    .admin-login-btn:not(:disabled):active {
+        transform: scale(.99);
+    }
+
+    .admin-login-btn:focus-visible {
+        outline: 3px solid var(--login-focus);
+        outline-offset: 3px;
+    }
+
+    .admin-login-btn:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+    }
+
+/* 手機版 */
+@media (max-width: 480px) {
+    .admin-login-page {
+        padding: 20px 12px;
+    }
+
+    .admin-login-card {
+        padding: 30px 22px;
+        border-radius: 16px;
+    }
+
+    .admin-login-brand {
+        margin-bottom: 28px;
+    }
+
+    .admin-login-brand-name {
+        font-size: 24px;
+    }
+
+    .admin-login-brand-subtitle {
+        font-size: 12px;
+    }
+
+    .admin-form-label {
+        font-size: 14px;
+    }
+
+    .admin-form-input {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-login-page *, .admin-login-page *::before, .admin-login-page *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ==============================
+   登入結果彈跳視窗 / 帳號封鎖提示
+   固定淺色風格
+============================== */
+.admin-locked-message[hidden],
+.admin-login-modal[hidden] {
+    display: none !important;
+}
+
+.admin-locked-message {
+    margin: 4px 0 16px;
+    padding: 12px 14px;
+    border: 1px solid #E6B6AC;
+    border-radius: 10px;
+    background: #FFF1EE;
+    color: #A03F2B;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.admin-modal-open {
+    overflow: hidden;
+}
+
+.admin-login-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color-scheme: light;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+.admin-login-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(35, 29, 24, .55);
+}
+
+.admin-login-modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px 28px 28px;
+    border: 1px solid #E8DED2;
+    border-radius: 18px;
+    background: #FFFDFB;
+    box-shadow: 0 20px 65px rgba(25, 20, 16, .25);
+    text-align: center;
+    outline: none;
+}
+
+.admin-modal-icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.admin-login-modal.is-success .admin-modal-icon {
+    background: #E0F0E5;
+    color: #31704E;
+}
+
+.admin-login-modal.is-error .admin-modal-icon {
+    background: #FBE7DF;
+    color: #A34830;
+}
+
+.admin-modal-title {
+    margin: 0 0 12px;
+    color: #392F29;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.admin-modal-message {
+    margin: 0 0 24px;
+    color: #675B50;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.admin-modal-confirm {
+    min-width: 138px;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #AA5234;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+    .admin-modal-confirm:hover {
+        background: #8F4128;
+    }
+
+    .admin-modal-confirm:focus-visible {
+        outline: 3px solid rgba(170, 82, 52, .28);
+        outline-offset: 3px;
+    }
+
+@media (max-width: 480px) {
+    .admin-login-modal-panel {
+        padding: 26px 20px;
+    }
+}
+
+/* 隱藏 Edge 內建的密碼顯示按鈕 */
+.admin-password-input::-ms-reveal,
+.admin-password-input::-ms-clear {
+    display: none;
+}

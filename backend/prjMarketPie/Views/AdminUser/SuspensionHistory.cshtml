@@ -1,0 +1,512 @@
+﻿
+@model List<prjMarketPie.ViewModels.CAccountSuspensionListViewModel>
+
+@{
+    ViewData["Title"] = "停權紀錄查詢";
+
+    string keyword = ViewBag.Keyword as string ?? "";
+    DateTime? startDate = ViewBag.StartDate as DateTime?;
+    DateTime? endDate = ViewBag.EndDate as DateTime?;
+    bool? isActive = ViewBag.IsActive as bool?;
+
+    int activeCount = Model.Count(x => x.IsActive);
+    int closedCount = Model.Count(x => !x.IsActive);
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminSuspensionHistory.css"
+      asp-append-version="true" />
+
+<div class="suspension-history-page">
+
+    <div class="suspension-page-header">
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "停權紀錄查詢",
+                Subtitle: "查詢會員停權原因、處理人員與歷史紀錄。"
+            )
+        )
+
+        <a asp-action="Index"
+           asp-controller="AdminUser"
+           class="suspension-back-link">
+            ← 返回使用者清單
+        </a>
+    </div>
+
+    <!-- 查詢區 -->
+    <section class="suspension-card">
+
+        <div class="suspension-section-heading">
+            <h2>查詢條件</h2>
+            <p>可依關鍵字、停權日期及紀錄狀態篩選。</p>
+        </div>
+
+        <form asp-controller="AdminUser"
+              asp-action="SuspensionHistory"
+              method="get"
+              class="suspension-search-form">
+
+            <div class="suspension-search-grid">
+
+                <div class="suspension-field suspension-keyword">
+                    <label for="keyword">關鍵字</label>
+
+                    <input type="text"
+                           id="keyword"
+                           name="keyword"
+                           value="@keyword"
+                           placeholder="Email、會員名稱、身分、處理人員、停權原因" />
+                </div>
+
+                <div class="suspension-field">
+                    <label for="startDate">停權開始日期</label>
+
+                    <input type="date"
+                           id="startDate"
+                           name="startDate"
+                           value="@startDate?.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <div class="suspension-field">
+                    <label for="endDate">停權結束日期</label>
+
+                    <input type="date"
+                           id="endDate"
+                           name="endDate"
+                           value="@endDate?.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <div class="suspension-field">
+                    <label for="isActive">紀錄狀態</label>
+
+                    <select id="isActive" name="isActive">
+                        <option value="" selected="@(!isActive.HasValue)">
+                            全部狀態
+                        </option>
+
+                        <option value="true" selected="@(isActive == true)">
+                            停權中
+                        </option>
+
+                        <option value="false" selected="@(isActive == false)">
+                            已解除
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="suspension-search-actions">
+
+                <a asp-controller="AdminUser"
+                   asp-action="SuspensionHistory"
+                   class="suspension-btn-reset">
+                    清除條件
+                </a>
+
+                <button type="submit"
+                        class="suspension-btn-search">
+                    查詢紀錄
+                </button>
+
+            </div>
+        </form>
+
+        <div asp-validation-summary="ModelOnly"
+             class="suspension-validation-summary"></div>
+
+    </section>
+
+    <!-- 查詢結果 -->
+    <section class="suspension-card">
+
+        <div class="suspension-results-header">
+
+            <div>
+                <h2>停權紀錄列表</h2>
+                <p>依停權開始時間由新至舊排列。</p>
+            </div>
+
+            <div class="suspension-result-count">
+                共 <strong>@Model.Count</strong> 筆紀錄
+            </div>
+
+        </div>
+
+        <div class="suspension-summary">
+
+            <div class="suspension-summary-item">
+                <span>查詢結果</span>
+                <strong>@Model.Count</strong>
+            </div>
+
+            <div class="suspension-summary-item">
+                <span>停權中</span>
+                <strong>@activeCount</strong>
+            </div>
+
+            <div class="suspension-summary-item">
+                <span>已解除</span>
+                <strong>@closedCount</strong>
+            </div>
+
+        </div>
+
+        <div class="suspension-table-wrapper">
+
+            <table class="suspension-table">
+
+                <thead>
+                    <tr>
+                        <th>序</th>
+                        <th>會員帳號</th>
+                        <th>會員名稱</th>
+                        <th>身分</th>
+                        <th>停權開始時間</th>
+                        <th>紀錄狀態</th>
+                        <th>處理人員</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="8"
+                                class="suspension-empty">
+                                目前沒有符合條件的停權紀錄。
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int index = 1;
+
+                        foreach (var record in Model)
+                        {
+                            <tr>
+                                <td>@index</td>
+
+                                <td class="suspension-email">
+                                    @record.AccountEmail
+                                </td>
+
+                                <td>@record.UserName</td>
+
+                                <td>@record.RoleName</td>
+
+                                <td>
+                                    @record.StartTime.ToString("yyyy-MM-dd HH:mm")
+                                </td>
+
+                                <td>
+                                    @if (record.IsActive)
+                                    {
+                                        <span class="suspension-status active">
+                                            停權中
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="suspension-status closed">
+                                            已解除
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>@record.StaffName</td>
+
+                                <td>
+                                    <button type="button"
+                                            class="suspension-detail-btn"
+                                            data-id="@record.SuspensionId">
+                                        查看
+                                    </button>
+                                </td>
+                            </tr>
+
+                            index++;
+                        }
+                    }
+
+                </tbody>
+            </table>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- 詳細資料視窗 -->
+<div class="suspension-modal-overlay"
+     id="suspensionDetailModal"
+     hidden>
+
+    <div class="suspension-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="suspensionModalTitle">
+
+        <div class="suspension-modal-header">
+            <div>
+                <h2 id="suspensionModalTitle">
+                    停權紀錄詳細資料
+                </h2>
+                <p>查看本次停權的完整紀錄。</p>
+            </div>
+
+            <button type="button"
+                    id="closeSuspensionModal"
+                    class="suspension-modal-close"
+                    aria-label="關閉">
+                ×
+            </button>
+        </div>
+
+        <div class="suspension-modal-body">
+
+            <div class="suspension-detail-grid">
+
+                <div class="suspension-detail-field">
+                    <label>會員帳號</label>
+                    <div id="detailEmail"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>會員名稱</label>
+                    <div id="detailUserName"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>會員身分</label>
+                    <div id="detailRoleName"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>紀錄狀態</label>
+                    <div id="detailStatus"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>停權開始時間</label>
+                    <div id="detailStartTime"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>解除停權時間</label>
+                    <div id="detailEndTime"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>處理人員</label>
+                    <div id="detailStaffName"></div>
+                </div>
+
+                <div class="suspension-detail-field">
+                    <label>紀錄編號</label>
+                    <div id="detailSuspensionId"></div>
+                </div>
+
+            </div>
+
+            <div class="suspension-detail-reason">
+                <label>停權原因</label>
+                <div id="detailReason"></div>
+            </div>
+
+        </div>
+
+        <div class="suspension-modal-footer">
+            <button type="button"
+                    id="closeSuspensionModalFooter"
+                    class="suspension-btn-close">
+                關閉
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- 將查詢結果提供給 JavaScript -->
+<script type="application/json" id="suspensionRecordsJson">
+    @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.Select(r => new
+        {
+            r.SuspensionId,
+            r.AccountEmail,
+            r.UserName,
+            r.RoleName,
+            r.StaffName,
+            r.Reason,
+            StartTime = r.StartTime.ToString("yyyy-MM-dd HH:mm"),
+            EndTime = r.EndTime?.ToString("yyyy-MM-dd HH:mm"),
+            r.IsActive
+        }),
+        new System.Text.Json.JsonSerializerOptions
+        {
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Default
+        }
+    ))
+</script>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const recordsElement = document.getElementById(
+                "suspensionRecordsJson"
+            );
+
+            const records = JSON.parse(
+                recordsElement.textContent
+            );
+
+            const modal = document.getElementById(
+                "suspensionDetailModal"
+            );
+
+            const detailButtons = document.querySelectorAll(
+                ".suspension-detail-btn"
+            );
+
+            const closeButton = document.getElementById(
+                "closeSuspensionModal"
+            );
+
+            const closeFooterButton = document.getElementById(
+                "closeSuspensionModalFooter"
+            );
+
+            const detailFields = {
+                email: document.getElementById("detailEmail"),
+                userName: document.getElementById("detailUserName"),
+                roleName: document.getElementById("detailRoleName"),
+                status: document.getElementById("detailStatus"),
+                startTime: document.getElementById("detailStartTime"),
+                endTime: document.getElementById("detailEndTime"),
+                staffName: document.getElementById("detailStaffName"),
+                suspensionId: document.getElementById("detailSuspensionId"),
+                reason: document.getElementById("detailReason")
+            };
+
+            let lastFocusedButton = null;
+
+            function openModal(record, triggerButton) {
+
+                lastFocusedButton = triggerButton;
+
+                detailFields.email.textContent =
+                    record.AccountEmail || "-";
+
+                detailFields.userName.textContent =
+                    record.UserName || "-";
+
+                detailFields.roleName.textContent =
+                    record.RoleName || "-";
+
+                detailFields.status.textContent =
+                    record.IsActive ? "停權中" : "已解除";
+
+                detailFields.startTime.textContent =
+                    record.StartTime || "-";
+
+                detailFields.endTime.textContent =
+                    record.EndTime || "尚未解除";
+
+                detailFields.staffName.textContent =
+                    record.StaffName || "-";
+
+                detailFields.suspensionId.textContent =
+                    record.SuspensionId;
+
+                detailFields.reason.textContent =
+                    record.Reason || "-";
+
+                modal.hidden = false;
+
+                closeButton.focus();
+            }
+
+            function closeModal() {
+
+                modal.hidden = true;
+
+                if (lastFocusedButton) {
+                    lastFocusedButton.focus();
+                }
+            }
+
+            detailButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const id = Number(button.dataset.id);
+
+                    const record = records.find(
+                        r => r.SuspensionId === id
+                    );
+
+                    if (!record) {
+                        return;
+                    }
+
+                    openModal(record, button);
+                });
+            });
+
+            closeButton.addEventListener(
+                "click",
+                closeModal
+            );
+
+            closeFooterButton.addEventListener(
+                "click",
+                closeModal
+            );
+
+            modal.addEventListener("click", function (event) {
+
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (modal.hidden) {
+                    return;
+                }
+
+                if (event.key === "Escape") {
+                    closeModal();
+                }
+
+                if (event.key === "Tab") {
+                    const focusable = Array.from(
+                        modal.querySelectorAll(
+                            "button:not([disabled])"
+                        )
+                    );
+
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+
+                    if (event.shiftKey &&
+                        document.activeElement === first) {
+                        event.preventDefault();
+                        last.focus();
+                    }
+                    else if (!event.shiftKey &&
+                        document.activeElement === last) {
+                        event.preventDefault();
+                        first.focus();
+                    }
+                }
+            });
+        });
+    </script>
+}

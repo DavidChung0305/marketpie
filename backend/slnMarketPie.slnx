@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="prjMarketPie.Tests/prjMarketPie.Tests.csproj" />
+  <Project Path="prjMarketPie/prjMarketPie.csproj" />
+</Solution>

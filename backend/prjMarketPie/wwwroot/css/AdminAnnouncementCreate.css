@@ -1,0 +1,404 @@
+﻿
+/* ========================================
+   市集派 - 後台新增首頁跑馬燈公告
+   AdminAnnouncementCreate.css
+   參考 AdminMarketEdit.css
+   ======================================== */
+
+/* ========================================
+   淺色模式
+   ======================================== */
+
+.announcement-create-page {
+    --ac-orange: #AA5234;
+    --ac-orange-dark: #8F4128;
+    --ac-brown: #392F29;
+    --ac-muted: #675B50;
+    --ac-border: #E8DED2;
+    --ac-card: #FFFDFB;
+    --ac-input: #FFFCF8;
+    --ac-input-border: #BDA18B;
+    --ac-input-text: #392F29;
+    --ac-placeholder: #78695D;
+    --ac-label: #514036;
+    --ac-focus: rgba(170, 82, 52, .20);
+    --ac-button-text: #FFFFFF;
+    --ac-readonly: #FFF9F2;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--ac-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    box-sizing: border-box;
+}
+
+    .announcement-create-page *,
+    .announcement-create-page *::before,
+    .announcement-create-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式變數
+   ======================================== */
+
+[data-bs-theme="dark"] .announcement-create-page {
+    --ac-orange: #E3B582;
+    --ac-orange-dark: #F0C99E;
+    --ac-brown: #F7F1E8;
+    --ac-muted: #E1D6C9;
+    --ac-border: #71685E;
+    --ac-card: #49453F;
+    --ac-input: #625A50;
+    --ac-input-border: #B59B81;
+    --ac-input-text: #FFF8EE;
+    --ac-placeholder: #E4D5C5;
+    --ac-label: #F0E4D6;
+    --ac-focus: rgba(227, 181, 130, .25);
+    --ac-button-text: #302F2B;
+    --ac-readonly: #565047;
+}
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.announcement-create-page-header {
+    margin-bottom: 26px;
+}
+
+    .announcement-create-page-header .mp-page-header {
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   共用卡片
+   ======================================== */
+
+.announcement-create-page .announcement-create-card {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    background: var(--ac-card);
+    border: 1px solid var(--ac-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    color: var(--ac-brown);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .announcement-create-page .announcement-create-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+   ======================================== */
+
+.announcement-create-page .announcement-create-card-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--ac-border);
+}
+
+.announcement-create-page .announcement-create-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.announcement-create-page .announcement-create-section-mark {
+    width: 5px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--ac-orange);
+    flex: 0 0 5px;
+}
+
+.announcement-create-page .announcement-create-section-heading h2 {
+    margin: 0;
+    color: var(--ac-brown);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+/* ========================================
+   卡片內容
+   ======================================== */
+
+.announcement-create-page .announcement-create-card-body {
+    padding: 26px 28px;
+}
+
+/* ========================================
+   表單欄位排列
+   ======================================== */
+
+.announcement-create-page .announcement-create-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px 22px;
+}
+
+.announcement-create-page .announcement-create-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.announcement-create-page .announcement-create-full {
+    grid-column: 1 / -1;
+}
+
+.announcement-create-page .announcement-create-label {
+    color: var(--ac-label);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.announcement-create-page .announcement-required {
+    color: #CB624E;
+}
+
+/* ========================================
+   輸入框、下拉選單
+   ======================================== */
+
+.announcement-create-page .announcement-create-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--ac-input-border);
+    border-radius: 10px;
+    background-color: var(--ac-input);
+    color: var(--ac-input-text);
+    font-size: 14px;
+    font-weight: 550;
+    font-family: inherit;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    color-scheme: light;
+}
+
+[data-bs-theme="dark"] .announcement-create-page .announcement-create-control {
+    color-scheme: dark;
+}
+
+.announcement-create-page .announcement-create-control:focus {
+    border-color: var(--ac-orange);
+    background-color: var(--ac-input);
+    color: var(--ac-input-text);
+    box-shadow: 0 0 0 3px var(--ac-focus);
+}
+
+.announcement-create-page .announcement-create-control::placeholder {
+    color: var(--ac-placeholder);
+    opacity: 1;
+}
+
+.announcement-create-page select.announcement-create-control {
+    cursor: pointer;
+}
+
+/* ========================================
+   啟用顯示區塊
+   ======================================== */
+
+.announcement-create-page .announcement-create-active-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 15px;
+    background: var(--ac-readonly);
+    border: 1px solid var(--ac-border);
+    border-radius: 10px;
+}
+
+.announcement-create-page .announcement-create-active-text {
+    min-width: 0;
+    color: var(--ac-muted);
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.6;
+}
+
+.announcement-create-page .announcement-create-active-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 26px;
+    margin: 0;
+    padding: 0;
+}
+
+    .announcement-create-page .announcement-create-active-switch .form-check-input {
+        display: block;
+        float: none;
+        width: 46px;
+        height: 25px;
+        margin: 0;
+        border-color: #A99B8F;
+        background-color: #A99B8F;
+        box-shadow: none;
+        cursor: pointer;
+    }
+
+        .announcement-create-page .announcement-create-active-switch .form-check-input:checked {
+            background-color: #AA5234;
+            border-color: #AA5234;
+        }
+
+        .announcement-create-page .announcement-create-active-switch .form-check-input:focus-visible {
+            outline: 3px solid var(--ac-focus);
+            outline-offset: 3px;
+        }
+
+[data-bs-theme="dark"] .announcement-create-page .announcement-create-active-switch .form-check-input {
+    background-color: #93877C;
+    border-color: #93877C;
+}
+
+    [data-bs-theme="dark"] .announcement-create-page .announcement-create-active-switch .form-check-input:checked {
+        background-color: #C36B47;
+        border-color: #C36B47;
+    }
+
+/* ========================================
+   驗證訊息
+   ======================================== */
+
+.announcement-create-page .announcement-create-field-error {
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.announcement-create-page .announcement-create-validation {
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+    .announcement-create-page .announcement-create-validation:empty,
+    .announcement-create-page .announcement-create-field-error:empty {
+        display: none;
+    }
+
+    .announcement-create-page .announcement-create-validation ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+[data-bs-theme="dark"] .announcement-create-page .announcement-create-field-error,
+[data-bs-theme="dark"] .announcement-create-page .announcement-create-validation {
+    color: #FFAAA0;
+}
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.announcement-create-page .announcement-create-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+    padding-bottom: 8px;
+}
+
+.announcement-create-page .announcement-create-btn-submit,
+.announcement-create-page .announcement-create-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+/* 儲存公告 */
+.announcement-create-page .announcement-create-btn-submit {
+    border: 1px solid var(--ac-orange);
+    background: var(--ac-orange);
+    color: var(--ac-button-text);
+}
+
+    .announcement-create-page .announcement-create-btn-submit:hover {
+        background: var(--ac-orange-dark);
+        border-color: var(--ac-orange-dark);
+        color: var(--ac-button-text);
+        transform: translateY(-1px);
+    }
+
+/* 取消返回 */
+.announcement-create-page .announcement-create-btn-reset {
+    border: 1px solid var(--ac-input-border);
+    background: var(--ac-input);
+    color: var(--ac-input-text);
+}
+
+    .announcement-create-page .announcement-create-btn-reset:hover {
+        background: var(--ac-readonly);
+        color: var(--ac-brown);
+    }
+
+/* ========================================
+   RWD
+   ======================================== */
+
+@media (max-width: 900px) {
+    .announcement-create-page {
+        padding: 8px 8px 20px;
+    }
+
+        .announcement-create-page .announcement-create-card-body {
+            padding: 22px 20px;
+        }
+}
+
+@media (max-width: 600px) {
+    .announcement-create-page .announcement-create-card-header {
+        padding: 18px 16px;
+    }
+
+    .announcement-create-page .announcement-create-card-body {
+        padding: 20px 16px;
+    }
+
+    .announcement-create-page .announcement-create-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .announcement-create-page .announcement-create-full {
+        grid-column: auto;
+    }
+
+    .announcement-create-page .announcement-create-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .announcement-create-page .announcement-create-btn-submit,
+    .announcement-create-page .announcement-create-btn-reset {
+        width: 100%;
+    }
+}

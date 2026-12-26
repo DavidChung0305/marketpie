@@ -1,0 +1,387 @@
+
+@model prjMarketPie.ViewModels.ListingCredit.CListingPurchaseDetailsViewModel
+
+@{
+    ViewData["Title"] = "額度購買明細";
+
+    var statusText = Model.StatusText ?? "";
+
+    var statusClass = statusText switch
+    {
+        "使用中" or "有效" or "啟用" or "正常" => "status-active",
+        "已用完" or "額度用完" => "status-used",
+        "已過期" or "過期" => "status-expired",
+        "停用" or "已停用" => "status-inactive",
+        _ => "status-default"
+    };
+
+    var remainingClass = Model.RemainingCredits > 0
+        ? "credit-available"
+        : "credit-empty";
+
+    var usageRecords = Model.UsageRecords?.ToList();
+    var usageCount = usageRecords?.Count ?? 0;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminListingCreditPurchaseDetails.css"
+      asp-append-version="true" />
+
+<div class="listing-details-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="listing-details-page-header">
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "額度購買明細",
+                Subtitle: "查看刊登方案購買資訊、額度使用情況與使用紀錄"
+            )
+        )
+    </div>
+
+    @* ========================================
+       主辦單位資訊
+    ======================================== *@
+
+    <div class="listing-details-organizer-card">
+
+        <div class="listing-details-organizer-info">
+
+            <div class="listing-details-organizer-icon">
+                <i class="bi bi-building"></i>
+            </div>
+
+            <div class="listing-details-organizer-text">
+
+                <span class="listing-details-organizer-label">
+                    主辦單位
+                </span>
+
+                <span class="listing-details-organizer-name">
+                    @Model.OrganizerName
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    @* ========================================
+       購買方案明細
+    ======================================== *@
+
+    <section class="listing-details-card">
+
+        <div class="listing-details-card-header">
+
+            <div class="listing-details-section-heading">
+
+                <span class="listing-details-section-mark"></span>
+
+                <h2>購買方案明細</h2>
+
+            </div>
+
+        </div>
+
+        <div class="listing-details-card-body">
+
+            <dl class="listing-details-info-grid">
+
+                @* 方案名稱 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PlanName)
+                    </dt>
+
+                    <dd class="listing-details-plan-name">
+                        @Html.DisplayFor(model => model.PlanName)
+                    </dd>
+
+                </div>
+
+                @* 購買金額 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PurchasePrice)
+                    </dt>
+
+                    <dd class="listing-details-price">
+                        @Model.PurchasePrice.ToString("C0")
+                    </dd>
+
+                </div>
+
+                @* 購買時間 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PurchasedTime)
+                    </dt>
+
+                    <dd class="listing-details-date">
+                        @Model.PurchasedTime.ToString("yyyy/MM/dd HH:mm")
+                    </dd>
+
+                </div>
+
+                @* 生效日期 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.StartDate)
+                    </dt>
+
+                    <dd class="listing-details-date">
+                        @Model.StartDate.ToString("yyyy/MM/dd")
+                    </dd>
+
+                </div>
+
+                @* 到期日期 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ExpireDate)
+                    </dt>
+
+                    <dd class="listing-details-expire-date">
+                        @Model.ExpireDate.ToString("yyyy/MM/dd")
+                    </dd>
+
+                </div>
+
+                @* 刊登額度 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ListingQuota)
+                    </dt>
+
+                    <dd>
+                        <span class="listing-details-quota">
+                            @Html.DisplayFor(model => model.ListingQuota)
+                        </span>
+                    </dd>
+
+                </div>
+
+                @* 已使用額度 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.UsedCredits)
+                    </dt>
+
+                    <dd class="listing-details-used-content">
+
+                        <span class="listing-details-used-count">
+                            @Html.DisplayFor(model => model.UsedCredits)
+                        </span>
+
+                        @if (Model.UsedCredits > 0)
+                        {
+                            <a href="#usageHistory"
+                               class="listing-details-usage-link">
+
+                                <i class="bi bi-clock-history"></i>
+
+                                查看使用紀錄
+
+                            </a>
+                        }
+
+                    </dd>
+
+                </div>
+
+                @* 剩餘額度 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.RemainingCredits)
+                    </dt>
+
+                    <dd>
+                        <span class="listing-details-credit-badge @remainingClass">
+                            @Html.DisplayFor(model => model.RemainingCredits)
+                        </span>
+                    </dd>
+
+                </div>
+
+                @* 方案狀態 *@
+
+                <div class="listing-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.StatusText)
+                    </dt>
+
+                    <dd>
+                        <span class="listing-details-status @statusClass">
+
+                            <span class="listing-details-status-dot"></span>
+
+                            @Html.DisplayFor(model => model.StatusText)
+
+                        </span>
+                    </dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+    </section>
+
+    @* ========================================
+       額度使用紀錄
+    ======================================== *@
+
+    <section class="listing-details-card"
+             id="usageHistory">
+
+        <div class="listing-details-card-header">
+
+            <div class="listing-details-section-heading">
+
+                <span class="listing-details-section-mark"></span>
+
+                <h2>額度使用紀錄</h2>
+
+            </div>
+
+            <span class="listing-details-count">
+                共 @usageCount 筆
+            </span>
+
+        </div>
+
+        <div class="listing-details-card-body">
+
+            @if (usageCount > 0)
+            {
+                <div class="listing-details-table-responsive">
+
+                    <table class="table listing-details-table">
+
+                        <thead>
+                            <tr>
+
+                                <th class="col-sort">
+                                    序
+                                </th>
+
+                                <th class="col-market-no">
+                                    市集編號
+                                </th>
+
+                                <th class="col-market-name">
+                                    市集名稱
+                                </th>
+
+                                <th class="col-used-time">
+                                    使用時間
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @{
+                                int count = 0;
+                            }
+
+                            @foreach (var item in usageRecords!)
+                            {
+                                count++;
+
+                                <tr>
+
+                                    <td class="col-sort">
+                                        @count
+                                    </td>
+
+                                    <td class="col-market-no">
+                                        <span class="listing-details-market-no">
+                                            @item.MarketNo
+                                        </span>
+                                    </td>
+
+                                    <td class="col-market-name">
+                                        <span class="listing-details-market-name">
+                                            @item.MarketName
+                                        </span>
+                                    </td>
+
+                                    <td class="col-used-time">
+                                        <span class="listing-details-used-time">
+                                            @item.UsedTime.ToString("yyyy/MM/dd HH:mm")
+                                        </span>
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="listing-details-empty">
+
+                    <div class="listing-details-empty-content">
+
+                        <i class="bi bi-clock-history"></i>
+
+                        <span>目前尚無額度使用紀錄</span>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+    @* ========================================
+       返回購買紀錄
+    ======================================== *@
+
+    <div class="listing-details-bottom-actions">
+
+        <a asp-action="PurchaseIndex"
+           asp-route-id="@Model.OrganizerId"
+           class="listing-details-back-btn">
+
+            <i class="bi bi-arrow-left"></i>
+
+            返回購買紀錄
+
+        </a>
+
+    </div>
+
+</div>

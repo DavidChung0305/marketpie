@@ -1,0 +1,339 @@
+
+@model IEnumerable<prjMarketPie.Models.CPromotionPlanWrap>
+
+@{
+    ViewData["Title"] = "廣告方案一覽表";
+
+    var staffNames = ViewBag.StaffNames as Dictionary<int, string>
+        ?? new Dictionary<int, string>();
+
+    string? keyword = ViewBag.Keyword as string;
+
+    var plans = Model?.ToList()
+        ?? new List<prjMarketPie.Models.CPromotionPlanWrap>();
+
+    int totalCount = plans.Count;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminPromotionPlanIndex.css"
+      asp-append-version="true" />
+
+<div class="promotion-plan-page">
+
+    @* ========================================
+       頁面標題與新增按鈕
+    ======================================== *@
+
+    <div class="promotion-plan-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "廣告方案一覽表",
+                Subtitle: "管理平台廣告方案、每日價格與啟用狀態"
+            )
+        )
+
+        <a asp-action="Create"
+           class="promotion-plan-create-btn">
+
+            <i class="bi bi-plus-lg"></i>
+
+            新增廣告方案
+
+        </a>
+
+    </div>
+
+    @* ========================================
+       查詢區
+    ======================================== *@
+
+    <section class="promotion-plan-search-card">
+
+        <div class="promotion-plan-search-header">
+
+            <div class="promotion-plan-section-heading">
+
+                <span class="promotion-plan-section-mark"></span>
+
+                <h2>方案查詢</h2>
+
+            </div>
+
+        </div>
+
+        <div class="promotion-plan-search-body">
+
+            <form asp-action="Index"
+                  method="get"
+                  class="promotion-plan-search-form">
+
+                <div class="promotion-plan-search-field">
+
+                    <label for="promotionPlanKeyword"
+                           class="promotion-plan-search-label">
+                        關鍵字
+                    </label>
+
+                    <input type="text"
+                           id="promotionPlanKeyword"
+                           name="keyword"
+                           value="@keyword"
+                           class="form-control promotion-plan-search-input"
+                           placeholder="請輸入方案名稱或方案描述" />
+
+                </div>
+
+                <div class="promotion-plan-search-actions">
+
+                    <button type="submit"
+                            class="promotion-plan-search-btn">
+
+                        <i class="bi bi-search"></i>
+
+                        查詢
+
+                    </button>
+
+                    @if (!string.IsNullOrEmpty(keyword))
+                    {
+                        <a asp-action="Index"
+                           class="promotion-plan-clear-btn">
+
+                            <i class="bi bi-arrow-counterclockwise"></i>
+
+                            清除
+
+                        </a>
+                    }
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    @* ========================================
+       廣告方案列表
+    ======================================== *@
+
+    <section class="promotion-plan-list-card">
+
+        <div class="promotion-plan-list-header">
+
+            <div class="promotion-plan-section-heading">
+
+                <span class="promotion-plan-section-mark"></span>
+
+                <h2>廣告方案列表</h2>
+
+            </div>
+
+            <span class="promotion-plan-count">
+                共 @totalCount 筆
+            </span>
+
+        </div>
+
+        <div class="promotion-plan-table-wrapper">
+
+            <table class="promotion-plan-table">
+
+                <thead>
+                    <tr>
+                        <th class="col-index">序</th>
+
+                        <th class="col-name">
+                            @Html.DisplayNameFor(model => model.PlanName)
+                        </th>
+
+                        <th class="col-price">
+                            @Html.DisplayNameFor(model => model.DailyPrice)
+                        </th>
+
+                        <th class="col-description">
+                            @Html.DisplayNameFor(model => model.Description)
+                        </th>
+
+                        <th class="col-status">
+                            @Html.DisplayNameFor(model => model.IsActive)
+                        </th>
+
+                        <th class="col-staff">
+                            @Html.DisplayNameFor(model => model.CreatedStaffId)
+                        </th>
+
+                        <th class="col-actions">
+                            操作
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (totalCount == 0)
+                    {
+                        <tr>
+                            <td colspan="7"
+                                class="promotion-plan-empty">
+
+                                <div class="promotion-plan-empty-content">
+
+                                    <i class="bi bi-inbox"></i>
+
+                                    <span>查無資料</span>
+
+                                </div>
+
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int count = 0;
+
+                        foreach (var item in plans)
+                        {
+                            count++;
+
+                            string description = item.Description ?? "";
+
+                            string shortDescription =
+                                description.Length > 30
+                                    ? description.Substring(0, 30) + "..."
+                                    : description;
+
+                            string staffDisplayName = "-";
+
+                            if (item.CreatedStaffId.HasValue &&
+                                staffNames.TryGetValue(
+                                    item.CreatedStaffId.Value,
+                                    out var staffName))
+                            {
+                                staffDisplayName = staffName;
+                            }
+
+                            <tr>
+
+                                @* 序號 *@
+
+                                <td class="promotion-plan-index">
+                                    @count
+                                </td>
+
+                                @* 方案名稱 *@
+
+                                <td class="promotion-plan-name">
+                                    @item.PlanName
+                                </td>
+
+                                @* 每日價格 *@
+
+                                <td class="promotion-plan-price">
+
+                                    @if (item.DailyPrice.HasValue)
+                                    {
+                                        <span>
+                                            NT$ @item.DailyPrice.Value.ToString("#,0.##")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="promotion-plan-muted">
+                                            -
+                                        </span>
+                                    }
+
+                                </td>
+
+                                @* 方案描述 *@
+
+                                <td class="promotion-plan-description"
+                                    title="@description">
+
+                                    @if (!string.IsNullOrWhiteSpace(description))
+                                    {
+                                        @shortDescription
+                                    }
+                                    else
+                                    {
+                                        <span class="promotion-plan-muted">
+                                            -
+                                        </span>
+                                    }
+
+                                </td>
+
+                                @* 啟用狀態 *@
+
+                                <td class="promotion-plan-status-cell">
+
+                                    @if (item.IsActive)
+                                    {
+                                        <span class="promotion-plan-status status-active">
+                                            啟用
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="promotion-plan-status status-inactive">
+                                            停用
+                                        </span>
+                                    }
+
+                                </td>
+
+                                @* 建立人員 *@
+
+                                <td class="promotion-plan-staff">
+                                    @staffDisplayName
+                                </td>
+
+                                @* 操作 *@
+
+                                <td class="promotion-plan-actions-cell">
+
+                                    <div class="promotion-plan-row-actions">
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.PromotionPlanId"
+                                           class="promotion-plan-edit-btn">
+
+                                            <i class="bi bi-pencil-square"></i>
+
+                                            修改
+
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@item.PromotionPlanId"
+                                           class="promotion-plan-delete-btn"
+                                           onclick="return confirm('確定要刪除此廣告方案嗎？');">
+
+                                            <i class="bi bi-trash"></i>
+
+                                            刪除
+
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>

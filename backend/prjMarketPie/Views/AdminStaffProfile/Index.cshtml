@@ -1,0 +1,816 @@
+﻿
+@model prjMarketPie.ViewModels.CStaffProfileViewModel
+
+@{
+    ViewData["Title"] = "我的個人資料";
+
+    string birthValue = Model.Birth == default
+        ? ""
+        : Model.Birth.ToString("yyyy-MM-dd");
+
+    string birthDisplay = Model.Birth == default
+        ? "尚未設定"
+        : Model.Birth.ToString("yyyy/MM/dd");
+
+    string createdDate = Model.CreatedTime.ToString("yyyy-MM-dd");
+
+    string staffName = string.IsNullOrWhiteSpace(Model.StaffName)
+        ? "平台員工"
+        : Model.StaffName;
+
+    string staffInitial = staffName.Substring(0, 1);
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminStaffProfile.css"
+      asp-append-version="true" />
+
+<div class="staff-profile-page">
+
+    <!-- 共用頁首 -->
+    <div class="staff-profile-page-header">
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (Title: "我的個人資料",
+             Subtitle: "查看及管理您的個人資料")
+        )
+    </div>
+
+    <!-- 左右分欄 -->
+    <div class="staff-profile-layout">
+
+        <!-- 左側：員工身分卡片 -->
+        <aside class="staff-profile-identity-card">
+
+            <div class="staff-profile-identity-top">
+
+                <div class="staff-profile-avatar"
+                     aria-hidden="true">
+                    <span id="staffAvatarInitial">
+                        @staffInitial
+                    </span>
+                </div>
+
+                <h2 id="staffDisplayName"
+                    class="staff-profile-display-name">
+                    @staffName
+                </h2>
+
+                <span class="staff-profile-role-tag"
+                      data-role="@Model.RoleName">
+                    @Model.RoleName
+                </span>
+
+                <p class="staff-profile-identity-caption">
+                    MARKETPIE STAFF
+                </p>
+
+            </div>
+
+            <div class="staff-profile-identity-divider"></div>
+
+            <div class="staff-profile-identity-details">
+
+                <!-- 帳號狀態 -->
+                <div class="staff-profile-identity-item">
+
+                    <span class="staff-profile-identity-label">
+                        帳號狀態
+                    </span>
+
+                    <span class="staff-profile-status-tag"
+                          data-status="@Model.StatusName">
+                        <span class="staff-profile-status-dot"></span>
+                        @Model.StatusName
+                    </span>
+
+                </div>
+
+                <!-- 入職日期 -->
+                <div class="staff-profile-identity-item">
+
+                    <span class="staff-profile-identity-label">
+                        入職日期
+                    </span>
+
+                    <strong class="staff-profile-identity-value">
+                        @createdDate
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="staff-profile-identity-footer">
+                <span class="staff-profile-identity-footer-mark"></span>
+                市集派平台管理人員
+            </div>
+
+        </aside>
+
+        <!-- 右側：基本資料 -->
+        <section class="staff-profile-main-card"
+                 aria-labelledby="staffProfileHeading">
+
+            <div class="staff-profile-card-header">
+
+                <div class="staff-profile-section-heading">
+
+                    <span class="staff-profile-section-mark"></span>
+
+                    <div>
+                        <h2 id="staffProfileHeading">
+                            基本資料
+                        </h2>
+                        <p>管理您的個人聯絡資訊</p>
+                    </div>
+
+                </div>
+
+                <!-- 按鈕固定在右上角 -->
+                <div class="staff-profile-header-actions">
+
+                    <button type="button"
+                            id="editProfileButton"
+                            class="staff-profile-btn staff-profile-btn-primary">
+                        修改資料
+                    </button>
+
+                    <div id="profileEditActions"
+                         class="staff-profile-edit-actions"
+                         hidden>
+
+                        <button type="button"
+                                id="cancelProfileButton"
+                                class="staff-profile-btn staff-profile-btn-secondary">
+                            取消
+                        </button>
+
+                        <button type="submit"
+                                id="saveProfileButton"
+                                form="staffProfileForm"
+                                class="staff-profile-btn staff-profile-btn-primary">
+                            儲存變更
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <form id="staffProfileForm"
+                  asp-controller="AdminStaffProfile"
+                  asp-action="UpdateStaffProfile"
+                  method="post"
+                  novalidate>
+
+                @Html.AntiForgeryToken()
+
+                <div class="staff-profile-form-body">
+
+                    <!-- 登入帳號 -->
+                    <div class="staff-profile-field staff-profile-field-full">
+
+                        <label class="staff-profile-label">
+                            登入帳號
+                        </label>
+
+                        <div class="staff-profile-readonly">
+                            @Model.AccountEmail
+                        </div>
+
+                    </div>
+
+                    <div class="staff-profile-form-grid">
+
+                        <!-- 員工姓名 -->
+                        <div class="staff-profile-field">
+
+                            <label for="StaffName"
+                                   class="staff-profile-label">
+                                員工姓名
+                                <span class="staff-profile-required">*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="StaffName"
+                                   name="StaffName"
+                                   value="@Model.StaffName"
+                                   maxlength="50"
+                                   autocomplete="name"
+                                   class="staff-profile-input"
+                                   aria-describedby="StaffNameError"
+                                   readonly />
+
+                            <div class="staff-profile-field-message">
+                                <span id="StaffNameError"
+                                      class="staff-profile-error"
+                                      aria-live="polite"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- 手機號碼 -->
+                        <div class="staff-profile-field">
+
+                            <label for="Phone"
+                                   class="staff-profile-label">
+                                手機號碼
+                                <span class="staff-profile-required">*</span>
+                            </label>
+
+                            <input type="tel"
+                                   id="Phone"
+                                   name="Phone"
+                                   value="@Model.Phone"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   autocomplete="tel"
+                                   class="staff-profile-input"
+                                   aria-describedby="PhoneError"
+                                   readonly />
+
+                            <div class="staff-profile-field-message">
+                                <span id="PhoneError"
+                                      class="staff-profile-error"
+                                      aria-live="polite"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- 出生日期 -->
+                        <div class="staff-profile-field">
+
+                            <label for="Birth"
+                                   class="staff-profile-label">
+                                出生日期
+                                <span class="staff-profile-required">*</span>
+                            </label>
+
+                            <!-- 查看模式：純文字 -->
+                            <div id="BirthReadonly"
+                                 class="staff-profile-readonly">
+                                @birthDisplay
+                            </div>
+
+                            <!-- 修改模式：日期選擇器 -->
+                            <input type="date"
+                                   id="Birth"
+                                   name="Birth"
+                                   value="@birthValue"
+                                   class="staff-profile-input is-editing"
+                                   aria-describedby="BirthError"
+                                   hidden
+                                   disabled />
+
+                            <div class="staff-profile-field-message">
+                                <span id="BirthError"
+                                      class="staff-profile-error"
+                                      aria-live="polite"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- 編輯提示 -->
+                    <div id="staffProfileEditNotice"
+                         class="staff-profile-edit-notice"
+                         hidden>
+                        您正在修改個人資料，請記得儲存變更。
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- 修改結果彈跳視窗 -->
+<div id="staffProfileModal"
+     class="staff-profile-modal"
+     hidden>
+
+    <div class="staff-profile-modal-backdrop"></div>
+
+    <div class="staff-profile-modal-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="staffProfileModalTitle"
+         aria-describedby="staffProfileModalMessage"
+         tabindex="-1">
+
+        <div id="staffProfileModalIcon"
+             class="staff-profile-modal-icon"
+             aria-hidden="true"></div>
+
+        <h2 id="staffProfileModalTitle"
+            class="staff-profile-modal-title"></h2>
+
+        <p id="staffProfileModalMessage"
+           class="staff-profile-modal-message"></p>
+
+        <button type="button"
+                id="staffProfileModalConfirm"
+                class="staff-profile-btn staff-profile-btn-primary">
+            確定
+        </button>
+
+    </div>
+
+</div>
+
+@section Scripts {
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("staffProfileForm");
+
+    const editButton = document.getElementById("editProfileButton");
+    const cancelButton = document.getElementById("cancelProfileButton");
+    const saveButton = document.getElementById("saveProfileButton");
+
+    const actions = document.getElementById("profileEditActions");
+    const editNotice = document.getElementById("staffProfileEditNotice");
+
+    const displayName = document.getElementById("staffDisplayName");
+    const avatarInitial = document.getElementById("staffAvatarInitial");
+
+    const birthReadonly = document.getElementById("BirthReadonly");
+
+    const fields = {
+        StaffName: document.getElementById("StaffName"),
+        Phone: document.getElementById("Phone"),
+        Birth: document.getElementById("Birth")
+    };
+
+    const errors = {
+        StaffName: document.getElementById("StaffNameError"),
+        Phone: document.getElementById("PhoneError"),
+        Birth: document.getElementById("BirthError")
+    };
+
+    const modal = document.getElementById("staffProfileModal");
+    const modalConfirm = document.getElementById("staffProfileModalConfirm");
+
+    let isEditing = false;
+    let isSaving = false;
+    let originalValues = {};
+    let modalReturnFocus = null;
+
+    // =========================
+    // 暫存資料
+    // =========================
+
+    function captureValues() {
+        return {
+            StaffName: fields.StaffName.value,
+            Phone: fields.Phone.value,
+            Birth: fields.Birth.value
+        };
+    }
+
+    function restoreValues(values) {
+        Object.keys(fields).forEach(function (key) {
+            fields[key].value = values[key] ?? "";
+        });
+    }
+
+    // =========================
+    // 欄位驗證
+    // =========================
+
+    function setError(field, message) {
+        errors[field].textContent = message;
+
+        fields[field].classList.toggle(
+            "is-invalid",
+            !!message
+        );
+
+        fields[field].setAttribute(
+            "aria-invalid",
+            message ? "true" : "false"
+        );
+
+        return !message;
+    }
+
+    function clearErrors() {
+        Object.keys(errors).forEach(function (key) {
+            setError(key, "");
+        });
+    }
+
+    function validateName() {
+        const value = fields.StaffName.value.trim();
+
+        if (!value) {
+            return setError("StaffName", "請輸入姓名");
+        }
+
+        if (value.length < 2 || value.length > 50) {
+            return setError(
+                "StaffName",
+                "姓名需為2~50字元"
+            );
+        }
+
+        return setError("StaffName", "");
+    }
+
+    function validatePhone() {
+        const value = fields.Phone.value.trim();
+
+        if (!value) {
+            return setError("Phone", "請輸入手機號碼");
+        }
+
+        if (!/^09[0-9]{8}$/.test(value)) {
+            return setError("Phone", "手機格式不正確");
+        }
+
+        return setError("Phone", "");
+    }
+
+    function getTodayString() {
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            today.getDate()
+        ).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    function validateBirth() {
+        const value = fields.Birth.value;
+
+        if (!value) {
+            return setError(
+                "Birth",
+                "請輸入您的生日"
+            );
+        }
+
+        if (value > getTodayString()) {
+            return setError(
+                "Birth",
+                "生日不可晚於今天"
+            );
+        }
+
+        return setError("Birth", "");
+    }
+
+    function validateAll() {
+        const nameValid = validateName();
+        const phoneValid = validatePhone();
+        const birthValid = validateBirth();
+
+        return nameValid && phoneValid && birthValid;
+    }
+
+    // =========================
+    // 生日顯示格式
+    // =========================
+
+    function formatBirth(value) {
+        if (!value) {
+            return "尚未設定";
+        }
+
+        return value.replaceAll("-", "/");
+    }
+
+    function updateBirthReadonly() {
+        birthReadonly.textContent = formatBirth(
+            fields.Birth.value
+        );
+    }
+
+    // =========================
+    // 編輯模式
+    // =========================
+
+    function setEditMode(editing) {
+        isEditing = editing;
+
+        // 姓名與手機
+        fields.StaffName.readOnly = !editing;
+        fields.Phone.readOnly = !editing;
+
+        fields.StaffName.classList.toggle(
+            "is-editing",
+            editing
+        );
+
+        fields.Phone.classList.toggle(
+            "is-editing",
+            editing
+        );
+
+        // 生日：查看模式與日期輸入框互相切換
+        birthReadonly.hidden = editing;
+        fields.Birth.hidden = !editing;
+        fields.Birth.disabled = !editing;
+
+        // 右上角按鈕互換
+        editButton.hidden = editing;
+        actions.hidden = !editing;
+
+        editNotice.hidden = !editing;
+    }
+
+    // =========================
+    // 彈跳視窗
+    // =========================
+
+    function openModal(title, message, success = false) {
+        modalReturnFocus = document.activeElement;
+
+        document.getElementById(
+            "staffProfileModalTitle"
+        ).textContent = title;
+
+        document.getElementById(
+            "staffProfileModalMessage"
+        ).textContent = message;
+
+        document.getElementById(
+            "staffProfileModalIcon"
+        ).textContent = success ? "✓" : "!";
+
+        modal.classList.toggle("is-success", success);
+        modal.classList.toggle("is-error", !success);
+
+        modal.hidden = false;
+
+        document.body.classList.add(
+            "staff-profile-modal-open"
+        );
+
+        modalConfirm.focus();
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+
+        document.body.classList.remove(
+            "staff-profile-modal-open"
+        );
+
+        if (
+            modalReturnFocus &&
+            modalReturnFocus.isConnected &&
+            !modalReturnFocus.hidden &&
+            !modalReturnFocus.closest("[hidden]")
+        ) {
+            modalReturnFocus.focus();
+        } else {
+            editButton.focus();
+        }
+    }
+
+    modalConfirm.addEventListener(
+        "click",
+        closeModal
+    );
+
+    modal.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Escape") {
+                closeModal();
+            }
+
+            if (event.key === "Tab") {
+                event.preventDefault();
+                modalConfirm.focus();
+            }
+        }
+    );
+
+    // =========================
+    // 修改與取消
+    // =========================
+
+    editButton.addEventListener("click", function () {
+        originalValues = captureValues();
+
+        clearErrors();
+        setEditMode(true);
+
+        fields.StaffName.focus();
+    });
+
+    cancelButton.addEventListener("click", function () {
+        if (isSaving) return;
+
+        restoreValues(originalValues);
+        updateBirthReadonly();
+        clearErrors();
+
+        setEditMode(false);
+        editButton.focus();
+    });
+
+    // =========================
+    // 即時驗證
+    // =========================
+
+    fields.StaffName.addEventListener(
+        "input",
+        function () {
+            if (isEditing) {
+                validateName();
+            }
+        }
+    );
+
+    fields.Phone.addEventListener(
+        "input",
+        function () {
+            if (isEditing) {
+                validatePhone();
+            }
+        }
+    );
+
+    fields.Birth.addEventListener(
+        "change",
+        function () {
+            if (isEditing) {
+                validateBirth();
+            }
+        }
+    );
+
+    // =========================
+    // 更新左側員工資訊
+    // =========================
+
+    function updateIdentityCard() {
+        const name = fields.StaffName.value.trim();
+
+        displayName.textContent = name || "平台員工";
+
+        avatarInitial.textContent =
+            name ? Array.from(name)[0] : "員";
+    }
+
+    // =========================
+    // 儲存資料
+    // =========================
+
+    form.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+            if (!isEditing || isSaving) {
+                return;
+            }
+
+            if (!validateAll()) {
+                const firstInvalid = Object.keys(fields).find(
+                    key => errors[key].textContent
+                );
+
+                if (firstInvalid) {
+                    fields[firstInvalid].focus();
+                }
+
+                return;
+            }
+
+            isSaving = true;
+
+            saveButton.disabled = true;
+            cancelButton.disabled = true;
+            saveButton.textContent = "儲存中...";
+
+            fields.StaffName.value =
+                fields.StaffName.value.trim();
+
+            fields.Phone.value =
+                fields.Phone.value.trim();
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    credentials: "same-origin",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Accept": "application/json"
+                    }
+                });
+
+                const contentType =
+                    response.headers.get("content-type") || "";
+
+                if (!contentType.includes("application/json")) {
+                    throw new Error(
+                        "伺服器回應格式不正確"
+                    );
+                }
+
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+
+                    if (result.errors) {
+                        Object.entries(result.errors).forEach(
+                            function ([field, messages]) {
+
+                                const key = field.split(".").pop();
+
+                                if (errors[key]) {
+                                    setError(
+                                        key,
+                                        Array.isArray(messages)
+                                            ? messages.join("、")
+                                            : String(messages)
+                                    );
+                                }
+                            }
+                        );
+                    }
+
+                    throw new Error(
+                        result.message ||
+                        "個人資料更新失敗"
+                    );
+                }
+
+                originalValues = captureValues();
+
+                updateBirthReadonly();
+                updateIdentityCard();
+
+                // 儲存成功後，立即同步後台 Layout 側邊欄的員工姓名
+                // Controller 已更新 Session，切換頁面後也會保留新姓名
+                const updatedStaffName =
+                    typeof result.staffName === "string" && result.staffName.trim()
+                        ? result.staffName.trim()
+                        : fields.StaffName.value.trim();
+
+                if (typeof window.updateAdminSidebarName === "function") {
+                    window.updateAdminSidebarName(updatedStaffName);
+                } else {
+                    const sidebarName = document.getElementById(
+                        "mp-sidebar-account-name"
+                    );
+                    if (sidebarName) {
+                        sidebarName.textContent = updatedStaffName;
+                    }
+                }
+
+                clearErrors();
+                setEditMode(false);
+
+                openModal(
+                    "修改成功",
+                    result.message ||
+                    "個人資料更新成功",
+                    true
+                );
+
+            } catch (error) {
+
+                openModal(
+                    "修改失敗",
+                    error.message ||
+                    "系統忙碌，請稍後再試"
+                );
+
+            } finally {
+
+                isSaving = false;
+
+                saveButton.disabled = false;
+                cancelButton.disabled = false;
+                saveButton.textContent = "儲存變更";
+            }
+        }
+    );
+
+    // 初始化
+    updateBirthReadonly();
+    setEditMode(false);
+});
+</script>
+}

@@ -1,0 +1,5003 @@
+{
+  "AsOf": "2026-10-26",
+  "ProtectedTables": [
+    "Categories",
+    "DocumentTypes",
+    "Permissions",
+    "RolePermissions",
+    "Roles"
+  ],
+  "AccountStates": [
+    {
+      "AccountID": 1,
+      "Status": 0
+    },
+    {
+      "AccountID": 2,
+      "Status": 0
+    },
+    {
+      "AccountID": 3,
+      "Status": 0
+    },
+    {
+      "AccountID": 30,
+      "Status": 0
+    },
+    {
+      "AccountID": 31,
+      "Status": 1
+    },
+    {
+      "AccountID": 32,
+      "Status": 0
+    },
+    {
+      "AccountID": 36,
+      "Status": 0
+    },
+    {
+      "AccountID": 39,
+      "Status": 0
+    },
+    {
+      "AccountID": 40,
+      "Status": 0
+    },
+    {
+      "AccountID": 41,
+      "Status": 0
+    },
+    {
+      "AccountID": 42,
+      "Status": 0
+    },
+    {
+      "AccountID": 43,
+      "Status": 0
+    },
+    {
+      "AccountID": 44,
+      "Status": 0
+    },
+    {
+      "AccountID": 45,
+      "Status": 0
+    },
+    {
+      "AccountID": 46,
+      "Status": 0
+    },
+    {
+      "AccountID": 47,
+      "Status": 0
+    },
+    {
+      "AccountID": 49,
+      "Status": 0
+    },
+    {
+      "AccountID": 50,
+      "Status": 0
+    }
+  ],
+  "Tables": {
+    "AccountSuspensions": [
+      {
+        "SuspensionID": 2001,
+        "AccountID": 31,
+        "StaffID": 1,
+        "Reason": "經客服確認重複提交不當訊息，暫停使用至申訴完成。",
+        "StartTime": "2026-10-22T10:00:00",
+        "EndTime": "2026-11-08T23:59:59",
+        "IsActive": true,
+        "CreatedTime": "2026-10-22T10:00:00"
+      }
+    ],
+    "CategoryRequiredDocuments": [
+      {
+        "CategoryID": 1,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 1,
+        "DocumentTypeID": 2,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 1,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 2,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 2,
+        "DocumentTypeID": 2,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 2,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 12,
+        "DocumentTypeID": 5,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 15,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 15,
+        "DocumentTypeID": 2,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 15,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 16,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 16,
+        "DocumentTypeID": 2,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 16,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 17,
+        "DocumentTypeID": 6,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 18,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 18,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 19,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 19,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 26,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 26,
+        "DocumentTypeID": 4,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 27,
+        "DocumentTypeID": 1,
+        "IsRequired": true,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      },
+      {
+        "CategoryID": 27,
+        "DocumentTypeID": 3,
+        "IsRequired": false,
+        "CreatedTime": "2026-10-07T11:14:36.847"
+      }
+    ],
+    "ListingCreditUsages": [
+      {
+        "CreditUsageID": 5001,
+        "MarketID": 1038,
+        "PurchaseID": 5001,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5002,
+        "MarketID": 1040,
+        "PurchaseID": 5001,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5003,
+        "MarketID": 1041,
+        "PurchaseID": 5001,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5004,
+        "MarketID": 1042,
+        "PurchaseID": 5001,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": "2026-10-19T23:20:00",
+        "ReturnReason": "審核不通過"
+      },
+      {
+        "CreditUsageID": 5005,
+        "MarketID": 1043,
+        "PurchaseID": 5002,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5006,
+        "MarketID": 1044,
+        "PurchaseID": 5002,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5007,
+        "MarketID": 1045,
+        "PurchaseID": 5003,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5008,
+        "MarketID": 1046,
+        "PurchaseID": 5003,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5009,
+        "MarketID": 1047,
+        "PurchaseID": 5001,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5010,
+        "MarketID": 1048,
+        "PurchaseID": 5002,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      },
+      {
+        "CreditUsageID": 5011,
+        "MarketID": 1049,
+        "PurchaseID": 5003,
+        "UsedTime": "2026-10-19T23:10:00",
+        "ReturnedTime": null,
+        "ReturnReason": null
+      }
+    ],
+    "ListingPlanPurchases": [
+      {
+        "PurchaseID": 5001,
+        "OrganizerID": 8,
+        "ListingPlanID": 3,
+        "PurchasePrice": 3000,
+        "PurchasedTime": "2026-10-19T22:50:00",
+        "PaymentID": 5001,
+        "StartDate": "2026-10-19T00:00:00",
+        "ExpireDate": "2027-04-19T00:00:00"
+      },
+      {
+        "PurchaseID": 5002,
+        "OrganizerID": 9,
+        "ListingPlanID": 2,
+        "PurchasePrice": 1200,
+        "PurchasedTime": "2026-10-19T22:50:00",
+        "PaymentID": 5002,
+        "StartDate": "2026-10-19T00:00:00",
+        "ExpireDate": "2027-01-19T00:00:00"
+      },
+      {
+        "PurchaseID": 5003,
+        "OrganizerID": 10,
+        "ListingPlanID": 3,
+        "PurchasePrice": 3000,
+        "PurchasedTime": "2026-10-19T22:50:00",
+        "PaymentID": 5003,
+        "StartDate": "2026-10-19T00:00:00",
+        "ExpireDate": "2027-04-19T00:00:00"
+      },
+      {
+        "PurchaseID": 5004,
+        "OrganizerID": 8,
+        "ListingPlanID": 1,
+        "PurchasePrice": 500,
+        "PurchasedTime": "2026-10-19T22:50:00",
+        "PaymentID": 5004,
+        "StartDate": "2026-10-19T00:00:00",
+        "ExpireDate": "2026-11-19T00:00:00"
+      }
+    ],
+    "ListingPlans": [
+      {
+        "ListingPlanID": 1,
+        "PlanName": "單次體驗方案",
+        "Price": 500,
+        "ListingQuota": 1,
+        "ValidMonths": 1,
+        "Description": "一個月內可刊登 1 場市集。",
+        "IsActive": true,
+        "CreatedTime": "2026-01-01T00:00:00",
+        "UpdatedTime": "2026-10-14T20:04:56.470",
+        "CreatedStaffID": 1
+      },
+      {
+        "ListingPlanID": 2,
+        "PlanName": "標準方案",
+        "Price": 1200,
+        "ListingQuota": 3,
+        "ValidMonths": 3,
+        "Description": "三個月內可刊登 3 場市集。",
+        "IsActive": true,
+        "CreatedTime": "2026-01-01T00:00:00",
+        "UpdatedTime": "2026-10-14T20:05:09.823",
+        "CreatedStaffID": 1
+      },
+      {
+        "ListingPlanID": 3,
+        "PlanName": "進階方案",
+        "Price": 3000,
+        "ListingQuota": 10,
+        "ValidMonths": 6,
+        "Description": "六個月內可刊登 10 場市集。",
+        "IsActive": true,
+        "CreatedTime": "2026-02-01T00:00:00",
+        "UpdatedTime": "2026-10-14T20:05:27.457",
+        "CreatedStaffID": 3
+      },
+      {
+        "ListingPlanID": 4,
+        "PlanName": "年度舊方案",
+        "Price": 4500,
+        "ListingQuota": 20,
+        "ValidMonths": 12,
+        "Description": "已停止販售的年度刊登方案，保留作方案管理與歷史查詢。",
+        "IsActive": false,
+        "CreatedTime": "2025-10-01T00:00:00",
+        "UpdatedTime": "2026-10-14T20:04:17.627",
+        "CreatedStaffID": 1
+      }
+    ],
+    "LogInLogs": [],
+    "MarketAnnouncements": [
+      {
+        "AnnouncementID": 2001,
+        "MarketID": 1038,
+        "OrganizerID": 8,
+        "Title": "秋日河岸品牌招募中",
+        "Content": "本場開放餐飲、插畫與手作品牌報名，請於十一月十日前完成申請。",
+        "PublishTime": "2026-10-23T19:00:00",
+        "ExpireTime": null,
+        "IsActive": true,
+        "CreatedTime": "2026-10-23T19:00:00"
+      },
+      {
+        "AnnouncementID": 2002,
+        "MarketID": 1040,
+        "OrganizerID": 8,
+        "Title": "暖冬禮物品牌招募中",
+        "Content": "歡迎花草、紙品、甜點與手作品牌參與，攤位費為整場一日費用。",
+        "PublishTime": "2026-10-23T19:00:00",
+        "ExpireTime": null,
+        "IsActive": true,
+        "CreatedTime": "2026-10-23T19:00:00"
+      },
+      {
+        "AnnouncementID": 2003,
+        "MarketID": 1041,
+        "OrganizerID": 8,
+        "Title": "攤位安排已公布",
+        "Content": "請已錄取並繳費的品牌至報名明細確認攤位編號，並於活動前一小時進場。",
+        "PublishTime": "2026-10-23T19:00:00",
+        "ExpireTime": null,
+        "IsActive": true,
+        "CreatedTime": "2026-10-23T19:00:00"
+      },
+      {
+        "AnnouncementID": 2004,
+        "MarketID": 1047,
+        "OrganizerID": 8,
+        "Title": "感謝參與秋日品牌交流日",
+        "Content": "感謝品牌與來訪朋友共同完成活動，歡迎追蹤品牌並關注下一場市集。",
+        "PublishTime": "2026-10-23T19:00:00",
+        "ExpireTime": null,
+        "IsActive": true,
+        "CreatedTime": "2026-10-23T19:00:00"
+      },
+      {
+        "AnnouncementID": 2005,
+        "MarketID": 1048,
+        "OrganizerID": 9,
+        "Title": "活動暫停辦理",
+        "Content": "因合作場地整修，本場暫停辦理，已通知報名品牌並完成相關退款安排。",
+        "PublishTime": "2026-10-23T19:00:00",
+        "ExpireTime": null,
+        "IsActive": true,
+        "CreatedTime": "2026-10-23T19:00:00"
+      }
+    ],
+    "MarketBooths": [
+      {
+        "MarketBoothID": 5001,
+        "MarketID": 1038,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5002,
+        "MarketID": 1038,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5003,
+        "MarketID": 1038,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5004,
+        "MarketID": 1038,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5005,
+        "MarketID": 1038,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5006,
+        "MarketID": 1038,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5007,
+        "MarketID": 1038,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5008,
+        "MarketID": 1038,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5009,
+        "MarketID": 1038,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5010,
+        "MarketID": 1038,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5011,
+        "MarketID": 1038,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5012,
+        "MarketID": 1038,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5013,
+        "MarketID": 1039,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5014,
+        "MarketID": 1039,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5015,
+        "MarketID": 1039,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5016,
+        "MarketID": 1039,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5017,
+        "MarketID": 1039,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5018,
+        "MarketID": 1039,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5019,
+        "MarketID": 1039,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5020,
+        "MarketID": 1039,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5021,
+        "MarketID": 1039,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5022,
+        "MarketID": 1039,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5023,
+        "MarketID": 1039,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5024,
+        "MarketID": 1039,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5025,
+        "MarketID": 1040,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5026,
+        "MarketID": 1040,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5027,
+        "MarketID": 1040,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5028,
+        "MarketID": 1040,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5029,
+        "MarketID": 1040,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5030,
+        "MarketID": 1040,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5031,
+        "MarketID": 1040,
+        "BoothNumber": "A07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5032,
+        "MarketID": 1040,
+        "BoothNumber": "A08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5033,
+        "MarketID": 1040,
+        "BoothNumber": "A09",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5034,
+        "MarketID": 1040,
+        "BoothNumber": "A10",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5035,
+        "MarketID": 1040,
+        "BoothNumber": "A11",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5036,
+        "MarketID": 1040,
+        "BoothNumber": "A12",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5037,
+        "MarketID": 1040,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5038,
+        "MarketID": 1040,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5039,
+        "MarketID": 1040,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5040,
+        "MarketID": 1040,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5041,
+        "MarketID": 1040,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5042,
+        "MarketID": 1040,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5043,
+        "MarketID": 1040,
+        "BoothNumber": "B07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5044,
+        "MarketID": 1040,
+        "BoothNumber": "B08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5045,
+        "MarketID": 1040,
+        "BoothNumber": "B09",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5046,
+        "MarketID": 1040,
+        "BoothNumber": "B10",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5047,
+        "MarketID": 1040,
+        "BoothNumber": "B11",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5048,
+        "MarketID": 1040,
+        "BoothNumber": "B12",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5049,
+        "MarketID": 1041,
+        "BoothNumber": "A01",
+        "VendorApplicationID": 2011
+      },
+      {
+        "MarketBoothID": 5050,
+        "MarketID": 1041,
+        "BoothNumber": "A02",
+        "VendorApplicationID": 2012
+      },
+      {
+        "MarketBoothID": 5051,
+        "MarketID": 1041,
+        "BoothNumber": "A03",
+        "VendorApplicationID": 2013
+      },
+      {
+        "MarketBoothID": 5052,
+        "MarketID": 1041,
+        "BoothNumber": "A04",
+        "VendorApplicationID": 2014
+      },
+      {
+        "MarketBoothID": 5053,
+        "MarketID": 1041,
+        "BoothNumber": "A05",
+        "VendorApplicationID": 2015
+      },
+      {
+        "MarketBoothID": 5054,
+        "MarketID": 1041,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5055,
+        "MarketID": 1041,
+        "BoothNumber": "A07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5056,
+        "MarketID": 1041,
+        "BoothNumber": "A08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5057,
+        "MarketID": 1041,
+        "BoothNumber": "A09",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5058,
+        "MarketID": 1041,
+        "BoothNumber": "A10",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5059,
+        "MarketID": 1041,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5060,
+        "MarketID": 1041,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5061,
+        "MarketID": 1041,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5062,
+        "MarketID": 1041,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5063,
+        "MarketID": 1041,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5064,
+        "MarketID": 1041,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5065,
+        "MarketID": 1041,
+        "BoothNumber": "B07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5066,
+        "MarketID": 1041,
+        "BoothNumber": "B08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5067,
+        "MarketID": 1041,
+        "BoothNumber": "B09",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5068,
+        "MarketID": 1041,
+        "BoothNumber": "B10",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5069,
+        "MarketID": 1042,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5070,
+        "MarketID": 1042,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5071,
+        "MarketID": 1042,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5072,
+        "MarketID": 1042,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5073,
+        "MarketID": 1042,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5074,
+        "MarketID": 1042,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5075,
+        "MarketID": 1042,
+        "BoothNumber": "A07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5076,
+        "MarketID": 1042,
+        "BoothNumber": "A08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5077,
+        "MarketID": 1042,
+        "BoothNumber": "A09",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5078,
+        "MarketID": 1042,
+        "BoothNumber": "A10",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5079,
+        "MarketID": 1042,
+        "BoothNumber": "A11",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5080,
+        "MarketID": 1042,
+        "BoothNumber": "A12",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5081,
+        "MarketID": 1042,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5082,
+        "MarketID": 1042,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5083,
+        "MarketID": 1042,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5084,
+        "MarketID": 1042,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5085,
+        "MarketID": 1042,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5086,
+        "MarketID": 1042,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5087,
+        "MarketID": 1042,
+        "BoothNumber": "B07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5088,
+        "MarketID": 1042,
+        "BoothNumber": "B08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5089,
+        "MarketID": 1042,
+        "BoothNumber": "B09",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5090,
+        "MarketID": 1042,
+        "BoothNumber": "B10",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5091,
+        "MarketID": 1042,
+        "BoothNumber": "B11",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5092,
+        "MarketID": 1042,
+        "BoothNumber": "B12",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5093,
+        "MarketID": 1043,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5094,
+        "MarketID": 1043,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5095,
+        "MarketID": 1043,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5096,
+        "MarketID": 1043,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5097,
+        "MarketID": 1043,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5098,
+        "MarketID": 1043,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5099,
+        "MarketID": 1043,
+        "BoothNumber": "A07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5100,
+        "MarketID": 1043,
+        "BoothNumber": "A08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5101,
+        "MarketID": 1043,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5102,
+        "MarketID": 1043,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5103,
+        "MarketID": 1043,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5104,
+        "MarketID": 1043,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5105,
+        "MarketID": 1043,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5106,
+        "MarketID": 1043,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5107,
+        "MarketID": 1043,
+        "BoothNumber": "B07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5108,
+        "MarketID": 1043,
+        "BoothNumber": "B08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5109,
+        "MarketID": 1044,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5110,
+        "MarketID": 1044,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5111,
+        "MarketID": 1044,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5112,
+        "MarketID": 1044,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5113,
+        "MarketID": 1044,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5114,
+        "MarketID": 1044,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5115,
+        "MarketID": 1044,
+        "BoothNumber": "A07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5116,
+        "MarketID": 1044,
+        "BoothNumber": "A08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5117,
+        "MarketID": 1044,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5118,
+        "MarketID": 1044,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5119,
+        "MarketID": 1044,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5120,
+        "MarketID": 1044,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5121,
+        "MarketID": 1044,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5122,
+        "MarketID": 1044,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5123,
+        "MarketID": 1044,
+        "BoothNumber": "B07",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5124,
+        "MarketID": 1044,
+        "BoothNumber": "B08",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5125,
+        "MarketID": 1045,
+        "BoothNumber": "A01",
+        "VendorApplicationID": 2017
+      },
+      {
+        "MarketBoothID": 5126,
+        "MarketID": 1045,
+        "BoothNumber": "A02",
+        "VendorApplicationID": 2018
+      },
+      {
+        "MarketBoothID": 5127,
+        "MarketID": 1045,
+        "BoothNumber": "B01",
+        "VendorApplicationID": 2019
+      },
+      {
+        "MarketBoothID": 5128,
+        "MarketID": 1046,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5129,
+        "MarketID": 1046,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5130,
+        "MarketID": 1046,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5131,
+        "MarketID": 1046,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5132,
+        "MarketID": 1046,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5133,
+        "MarketID": 1046,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5134,
+        "MarketID": 1046,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5135,
+        "MarketID": 1046,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5136,
+        "MarketID": 1046,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5137,
+        "MarketID": 1046,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5138,
+        "MarketID": 1046,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5139,
+        "MarketID": 1046,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5140,
+        "MarketID": 1047,
+        "BoothNumber": "A01",
+        "VendorApplicationID": 2020
+      },
+      {
+        "MarketBoothID": 5141,
+        "MarketID": 1047,
+        "BoothNumber": "A02",
+        "VendorApplicationID": 2021
+      },
+      {
+        "MarketBoothID": 5142,
+        "MarketID": 1047,
+        "BoothNumber": "A03",
+        "VendorApplicationID": 2022
+      },
+      {
+        "MarketBoothID": 5143,
+        "MarketID": 1047,
+        "BoothNumber": "A04",
+        "VendorApplicationID": 2023
+      },
+      {
+        "MarketBoothID": 5144,
+        "MarketID": 1047,
+        "BoothNumber": "A05",
+        "VendorApplicationID": 2024
+      },
+      {
+        "MarketBoothID": 5145,
+        "MarketID": 1047,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5146,
+        "MarketID": 1047,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5147,
+        "MarketID": 1047,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5148,
+        "MarketID": 1047,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5149,
+        "MarketID": 1047,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5150,
+        "MarketID": 1047,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5151,
+        "MarketID": 1047,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5152,
+        "MarketID": 1048,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5153,
+        "MarketID": 1048,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5154,
+        "MarketID": 1048,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5155,
+        "MarketID": 1048,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5156,
+        "MarketID": 1048,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5157,
+        "MarketID": 1048,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5158,
+        "MarketID": 1048,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5159,
+        "MarketID": 1048,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5160,
+        "MarketID": 1048,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5161,
+        "MarketID": 1048,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5162,
+        "MarketID": 1048,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5163,
+        "MarketID": 1048,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5164,
+        "MarketID": 1049,
+        "BoothNumber": "A01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5165,
+        "MarketID": 1049,
+        "BoothNumber": "A02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5166,
+        "MarketID": 1049,
+        "BoothNumber": "A03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5167,
+        "MarketID": 1049,
+        "BoothNumber": "A04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5168,
+        "MarketID": 1049,
+        "BoothNumber": "A05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5169,
+        "MarketID": 1049,
+        "BoothNumber": "A06",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5170,
+        "MarketID": 1049,
+        "BoothNumber": "B01",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5171,
+        "MarketID": 1049,
+        "BoothNumber": "B02",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5172,
+        "MarketID": 1049,
+        "BoothNumber": "B03",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5173,
+        "MarketID": 1049,
+        "BoothNumber": "B04",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5174,
+        "MarketID": 1049,
+        "BoothNumber": "B05",
+        "VendorApplicationID": null
+      },
+      {
+        "MarketBoothID": 5175,
+        "MarketID": 1049,
+        "BoothNumber": "B06",
+        "VendorApplicationID": null
+      }
+    ],
+    "MarketCategories": [
+      {
+        "MarketID": 1038,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1038,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1038,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1038,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1038,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1038,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1038,
+        "CategoryID": 23
+      },
+      {
+        "MarketID": 1039,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1039,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1039,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1039,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 11
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1040,
+        "CategoryID": 23
+      },
+      {
+        "MarketID": 1041,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1041,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1041,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1041,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1041,
+        "CategoryID": 20
+      },
+      {
+        "MarketID": 1041,
+        "CategoryID": 21
+      },
+      {
+        "MarketID": 1042,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1042,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1042,
+        "CategoryID": 17
+      },
+      {
+        "MarketID": 1042,
+        "CategoryID": 18
+      },
+      {
+        "MarketID": 1042,
+        "CategoryID": 23
+      },
+      {
+        "MarketID": 1043,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1043,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1043,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1043,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1043,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1043,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1044,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1044,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1044,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1044,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1044,
+        "CategoryID": 23
+      },
+      {
+        "MarketID": 1045,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1045,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1045,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1046,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1046,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1046,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1046,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1047,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1047,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1047,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1047,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1047,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1047,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1048,
+        "CategoryID": 2
+      },
+      {
+        "MarketID": 1048,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1048,
+        "CategoryID": 13
+      },
+      {
+        "MarketID": 1048,
+        "CategoryID": 14
+      },
+      {
+        "MarketID": 1049,
+        "CategoryID": 1
+      },
+      {
+        "MarketID": 1049,
+        "CategoryID": 9
+      },
+      {
+        "MarketID": 1049,
+        "CategoryID": 10
+      },
+      {
+        "MarketID": 1049,
+        "CategoryID": 13
+      }
+    ],
+    "MarketChangeRequests": [
+      {
+        "ChangeRequestID": 2001,
+        "MarketID": 1038,
+        "RequestContent": "請協助確認品牌卸貨與報到動線，活動日期、地址及攤位費均維持原設定。",
+        "Status": 0,
+        "AdminNote": null,
+        "CreatedTime": "2026-10-26T16:30:08",
+        "ProcessedTime": null,
+        "ProcessedBy": null
+      }
+    ],
+    "MarketImages": [
+      {
+        "MarketImageID": 5001,
+        "MarketID": 1038,
+        "ImageUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5002,
+        "MarketID": 1039,
+        "ImageUrl": "/uploads/organizers/8/ed6f53ce20a447c69ff4fed2dfc71bba.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5003,
+        "MarketID": 1040,
+        "ImageUrl": "/uploads/organizers/8/f4c36534f5f144818bfa365961d9a078.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5004,
+        "MarketID": 1041,
+        "ImageUrl": "/uploads/organizers/8/dfb7b32ba4c34d4e9e823e68199a367f.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5005,
+        "MarketID": 1042,
+        "ImageUrl": "/uploads/organizers/8/06a8ad089cc24edeb066e7afe8f8ae8b.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5006,
+        "MarketID": 1043,
+        "ImageUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5007,
+        "MarketID": 1044,
+        "ImageUrl": "/uploads/organizers/8/f4c36534f5f144818bfa365961d9a078.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5008,
+        "MarketID": 1045,
+        "ImageUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5009,
+        "MarketID": 1046,
+        "ImageUrl": "/uploads/organizers/8/ed6f53ce20a447c69ff4fed2dfc71bba.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5010,
+        "MarketID": 1047,
+        "ImageUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5011,
+        "MarketID": 1048,
+        "ImageUrl": "/uploads/organizers/8/06a8ad089cc24edeb066e7afe8f8ae8b.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      },
+      {
+        "MarketImageID": 5012,
+        "MarketID": 1049,
+        "ImageUrl": "/uploads/organizers/8/dfb7b32ba4c34d4e9e823e68199a367f.png",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T23:00:00"
+      }
+    ],
+    "MarketPromotions": [
+      {
+        "MarketPromotionID": 2001,
+        "MarketID": 1038,
+        "PromotionPlanID": 1,
+        "StartDate": "2026-10-24T00:00:00",
+        "EndDate": "2026-11-04T00:00:00",
+        "Status": 1,
+        "PaymentID": 5025,
+        "DailyPrice": 300,
+        "TotalAmount": 3600,
+        "BannerImageUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "CreatedTime": "2026-10-20T12:00:00",
+        "UpdatedTime": null
+      },
+      {
+        "MarketPromotionID": 2002,
+        "MarketID": 1040,
+        "PromotionPlanID": 2,
+        "StartDate": "2026-10-24T00:00:00",
+        "EndDate": "2026-11-04T00:00:00",
+        "Status": 1,
+        "PaymentID": 5026,
+        "DailyPrice": 180,
+        "TotalAmount": 2160,
+        "BannerImageUrl": "/uploads/organizers/8/f4c36534f5f144818bfa365961d9a078.png",
+        "CreatedTime": "2026-10-20T12:00:00",
+        "UpdatedTime": null
+      },
+      {
+        "MarketPromotionID": 2003,
+        "MarketID": 1047,
+        "PromotionPlanID": 3,
+        "StartDate": "2026-10-20T00:00:00",
+        "EndDate": "2026-10-22T00:00:00",
+        "Status": 2,
+        "PaymentID": 5027,
+        "DailyPrice": 120,
+        "TotalAmount": 360,
+        "BannerImageUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "CreatedTime": "2026-10-20T12:00:00",
+        "UpdatedTime": null
+      }
+    ],
+    "Markets": [
+      {
+        "MarketID": 1038,
+        "MarketNo": "MKT00000078",
+        "OrganizerID": 8,
+        "MarketName": "秋日河岸散步市集",
+        "Description": "沿著河岸散步，帶一杯手沖咖啡，認識甜點、陶器、插畫與手作飾物的溫暖。歡迎自備杯與購物袋。",
+        "PosterUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "ContactEmail": "organizer8@example.com",
+        "StartDate": "2026-11-14T00:00:00",
+        "EndDate": "2026-11-15T00:00:00",
+        "ApplicationStartDate": "2026-10-19T00:00:00",
+        "ApplicationEndDate": "2026-11-10T00:00:00",
+        "City": "臺北市",
+        "District": "大同區",
+        "Address": "大稻埕河岸活動區",
+        "Status": 1,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 600,
+        "BoothLimit": 12,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場兩日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1038-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1039,
+        "MarketNo": "MKT00000079",
+        "OrganizerID": 8,
+        "MarketName": "冬日紙感插畫市集",
+        "Description": "以紙張觸感與原創故事為主題，集合插畫、紙品與小型手作品牌。挑選一張明信片，寄給惦記的人。",
+        "PosterUrl": "/uploads/organizers/8/ed6f53ce20a447c69ff4fed2dfc71bba.png",
+        "ContactEmail": "organizer8@example.com",
+        "StartDate": "2026-11-28T00:00:00",
+        "EndDate": "2026-11-29T00:00:00",
+        "ApplicationStartDate": "2026-10-24T00:00:00",
+        "ApplicationEndDate": "2026-11-20T00:00:00",
+        "City": "臺北市",
+        "District": "中正區",
+        "Address": "華山文創園區戶外廣場",
+        "Status": 0,
+        "ReviewStatus": 0,
+        "ReviewNote": null,
+        "ReviewedTime": null,
+        "ReviewedBy": null,
+        "BoothFee": 550,
+        "BoothLimit": 12,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場兩日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1039-booths.svg",
+        "SubmittedTime": null,
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:00:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1040,
+        "MarketNo": "MKT00000080",
+        "OrganizerID": 8,
+        "MarketName": "暖冬花草禮物市集",
+        "Description": "以花草、紙品與手作禮物為歲末留下溫柔記憶，集合植栽、香氛與陶器品牌，鼓勵使用可重複利用的包裝。",
+        "PosterUrl": "/uploads/organizers/8/f4c36534f5f144818bfa365961d9a078.png",
+        "ContactEmail": "organizer8@example.com",
+        "StartDate": "2026-12-26T00:00:00",
+        "EndDate": "2026-12-26T00:00:00",
+        "ApplicationStartDate": "2026-10-20T00:00:00",
+        "ApplicationEndDate": "2026-12-19T00:00:00",
+        "City": "高雄市",
+        "District": "鹽埕區",
+        "Address": "駁二藝術特區戶外廣場",
+        "Status": 1,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 750,
+        "BoothLimit": 24,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場一日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1040-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1041,
+        "MarketNo": "MKT00000081",
+        "OrganizerID": 8,
+        "MarketName": "歲末老派收藏市集",
+        "Description": "從咖啡、插畫到有故事的生活器物，透過慢慢挑選與品牌交流，發現老派生活的細節。",
+        "PosterUrl": "/uploads/organizers/8/dfb7b32ba4c34d4e9e823e68199a367f.png",
+        "ContactEmail": "organizer8@example.com",
+        "StartDate": "2026-12-19T00:00:00",
+        "EndDate": "2026-12-19T00:00:00",
+        "ApplicationStartDate": "2026-10-20T00:00:00",
+        "ApplicationEndDate": "2026-10-22T00:00:00",
+        "City": "臺南市",
+        "District": "中西區",
+        "Address": "海安路街區活動廣場",
+        "Status": 1,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 700,
+        "BoothLimit": 20,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場一日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1041-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": "2026-10-21T12:00:00",
+        "BoothAssignmentPublishedAt": "2026-10-21T14:00:00"
+      },
+      {
+        "MarketID": 1042,
+        "MarketNo": "MKT00000082",
+        "OrganizerID": 8,
+        "MarketName": "小農豐收餐桌市集",
+        "Description": "從產地到餐桌，認識當季蔬果與小農加工品，透過試吃及交流了解每一份食材的故事。",
+        "PosterUrl": "/uploads/organizers/8/06a8ad089cc24edeb066e7afe8f8ae8b.png",
+        "ContactEmail": "organizer8@example.com",
+        "StartDate": "2026-12-12T00:00:00",
+        "EndDate": "2026-12-13T00:00:00",
+        "ApplicationStartDate": "2026-10-24T00:00:00",
+        "ApplicationEndDate": "2026-12-05T00:00:00",
+        "City": "臺中市",
+        "District": "西區",
+        "Address": "草悟道周邊活動廣場",
+        "Status": 0,
+        "ReviewStatus": 4,
+        "ReviewNote": "申請場地與送審附件所列場地不一致，無法完成場地使用確認；本次刊登額度已歸還。",
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 500,
+        "BoothLimit": 24,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場兩日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1042-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1043,
+        "MarketNo": "MKT00000084",
+        "OrganizerID": 9,
+        "MarketName": "森光週末手作聚",
+        "Description": "邀請甜點、咖啡與手作品牌共度輕鬆週末，讓每件作品背後的故事有機會被聽見。",
+        "PosterUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "ContactEmail": "organizer9@example.com",
+        "StartDate": "2026-11-21T00:00:00",
+        "EndDate": "2026-11-22T00:00:00",
+        "ApplicationStartDate": "2026-10-24T00:00:00",
+        "ApplicationEndDate": "2026-11-14T00:00:00",
+        "City": "臺中市",
+        "District": "西區",
+        "Address": "審計新村周邊活動區",
+        "Status": 0,
+        "ReviewStatus": 1,
+        "ReviewNote": null,
+        "ReviewedTime": null,
+        "ReviewedBy": null,
+        "BoothFee": 650,
+        "BoothLimit": 16,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場兩日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1043-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:00:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1044,
+        "MarketNo": "MKT00000085",
+        "OrganizerID": 9,
+        "MarketName": "森光綠意生活節",
+        "Description": "結合植栽、生活器物與插畫紙品，以綠意與手作打造可停留、可交流的城市角落。",
+        "PosterUrl": "/uploads/organizers/8/f4c36534f5f144818bfa365961d9a078.png",
+        "ContactEmail": "organizer9@example.com",
+        "StartDate": "2026-11-28T00:00:00",
+        "EndDate": "2026-11-29T00:00:00",
+        "ApplicationStartDate": "2026-10-24T00:00:00",
+        "ApplicationEndDate": "2026-11-20T00:00:00",
+        "City": "新竹市",
+        "District": "東區",
+        "Address": "城市綠地活動廣場",
+        "Status": 0,
+        "ReviewStatus": 2,
+        "ReviewNote": "請補充雨天備案及各攤位用電配置，完成後可於期限內重新送審。",
+        "ReviewedTime": "2026-10-26T16:30:08",
+        "ReviewedBy": 1,
+        "BoothFee": 650,
+        "BoothLimit": 16,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場兩日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1044-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-26T16:30:08",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": "2026-11-02T16:30:08",
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1045,
+        "MarketNo": "MKT00000086",
+        "OrganizerID": 10,
+        "MarketName": "巷口咖啡與手作小聚",
+        "Description": "三個精選品牌的小型聚會，提供咖啡、甜點與天然石飾物，邀請大家近距離認識品牌。",
+        "PosterUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "ContactEmail": "organizer10@example.com",
+        "StartDate": "2026-11-21T00:00:00",
+        "EndDate": "2026-11-21T00:00:00",
+        "ApplicationStartDate": "2026-10-20T00:00:00",
+        "ApplicationEndDate": "2026-11-12T00:00:00",
+        "City": "臺南市",
+        "District": "中西區",
+        "Address": "巷口文化工作室前庭",
+        "Status": 1,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 900,
+        "BoothLimit": 3,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場一日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1045-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": "2026-10-21T12:00:00",
+        "BoothAssignmentPublishedAt": "2026-10-21T14:00:00"
+      },
+      {
+        "MarketID": 1046,
+        "MarketNo": "MKT00000087",
+        "OrganizerID": 10,
+        "MarketName": "巷口紙品與選物日",
+        "Description": "以紙品、器物與手作為主題，邀請喜歡慢生活的朋友一起逛逛；品牌招募將於十一月六日開放。",
+        "PosterUrl": "/uploads/organizers/8/ed6f53ce20a447c69ff4fed2dfc71bba.png",
+        "ContactEmail": "organizer10@example.com",
+        "StartDate": "2026-12-05T00:00:00",
+        "EndDate": "2026-12-06T00:00:00",
+        "ApplicationStartDate": "2026-11-06T00:00:00",
+        "ApplicationEndDate": "2026-11-28T00:00:00",
+        "City": "臺南市",
+        "District": "中西區",
+        "Address": "文化街區戶外廣場",
+        "Status": 1,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 600,
+        "BoothLimit": 12,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場兩日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1046-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1047,
+        "MarketNo": "MKT00000088",
+        "OrganizerID": 8,
+        "MarketName": "秋日品牌交流日",
+        "Description": "已圓滿結束的品牌交流活動。咖啡、甜點與手作品牌分享創作歷程，留下熱鬧而溫暖的週末回憶。",
+        "PosterUrl": "/uploads/organizers/8/8273eb40ab2f4da29f26d8f2285e0759.png",
+        "ContactEmail": "organizer8@example.com",
+        "StartDate": "2026-10-23T00:00:00",
+        "EndDate": "2026-10-23T00:00:00",
+        "ApplicationStartDate": "2026-10-20T00:00:00",
+        "ApplicationEndDate": "2026-10-21T00:00:00",
+        "City": "臺北市",
+        "District": "大同區",
+        "Address": "迪化街交流廣場",
+        "Status": 3,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 500,
+        "BoothLimit": 12,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場一日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1047-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": "2026-10-21T12:00:00",
+        "BoothAssignmentPublishedAt": "2026-10-21T14:00:00"
+      },
+      {
+        "MarketID": 1048,
+        "MarketNo": "MKT00000089",
+        "OrganizerID": 9,
+        "MarketName": "森光秋日交流會",
+        "Description": "原訂舉行的品牌交流會因場地整修暫停辦理，已通知參與品牌並處理相關退款。",
+        "PosterUrl": "/uploads/organizers/8/06a8ad089cc24edeb066e7afe8f8ae8b.png",
+        "ContactEmail": "organizer9@example.com",
+        "StartDate": "2026-11-28T00:00:00",
+        "EndDate": "2026-11-28T00:00:00",
+        "ApplicationStartDate": "2026-10-20T00:00:00",
+        "ApplicationEndDate": "2026-11-20T00:00:00",
+        "City": "臺中市",
+        "District": "西區",
+        "Address": "森光合作空間",
+        "Status": 2,
+        "ReviewStatus": 3,
+        "ReviewNote": null,
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 550,
+        "BoothLimit": 12,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場一日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1048-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      },
+      {
+        "MarketID": 1049,
+        "MarketNo": "MKT00000090",
+        "OrganizerID": 10,
+        "MarketName": "巷口冬日選物會",
+        "Description": "因場地使用確認未完成，由平台暫停公開活動資訊，已通知報名品牌並處理退款。",
+        "PosterUrl": "/uploads/organizers/8/dfb7b32ba4c34d4e9e823e68199a367f.png",
+        "ContactEmail": "organizer10@example.com",
+        "StartDate": "2026-12-06T00:00:00",
+        "EndDate": "2026-12-06T00:00:00",
+        "ApplicationStartDate": "2026-10-20T00:00:00",
+        "ApplicationEndDate": "2026-11-28T00:00:00",
+        "City": "臺南市",
+        "District": "中西區",
+        "Address": "巷口合作活動空間",
+        "Status": 4,
+        "ReviewStatus": 3,
+        "ReviewNote": "場地使用確認未完成，平台暫停公開並通知已報名品牌。",
+        "ReviewedTime": "2026-10-19T23:20:00",
+        "ReviewedBy": 1,
+        "BoothFee": 600,
+        "BoothLimit": 12,
+        "RecruitmentRequirements": "限本場招募類別；商品需具明確來源與品牌介紹。\n餐飲攤商請依報名分類提供有效文件，現場標示成分及過敏原。\n每攤 3 × 3 公尺，提供一桌二椅；用電需求請事先申報，禁止明火。\n活動開始前一小時進場，結束後一小時內撤場；自行分類帶走垃圾。\n攤位費為整場一日費用。遇天候因素由主辦方通知調整。",
+        "BoothLayoutUrl": "/uploads/demo/market-1049-booths.svg",
+        "SubmittedTime": "2026-10-19T23:10:00",
+        "CreatedTime": "2026-10-19T23:00:00",
+        "UpdatedTime": "2026-10-19T23:20:00",
+        "BoothWidth": 3,
+        "BoothDepth": 3,
+        "CorrectionDeadline": null,
+        "BoothAssignmentStartedAt": null,
+        "BoothAssignmentPublishedAt": null
+      }
+    ],
+    "MarketSchedules": [
+      {
+        "MarketScheduleID": 5001,
+        "MarketID": 1038,
+        "ScheduleDate": "2026-11-14",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5002,
+        "MarketID": 1038,
+        "ScheduleDate": "2026-11-15",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5003,
+        "MarketID": 1039,
+        "ScheduleDate": "2026-11-28",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5004,
+        "MarketID": 1039,
+        "ScheduleDate": "2026-11-29",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5005,
+        "MarketID": 1040,
+        "ScheduleDate": "2026-12-26",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5006,
+        "MarketID": 1041,
+        "ScheduleDate": "2026-12-19",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5007,
+        "MarketID": 1042,
+        "ScheduleDate": "2026-12-12",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5008,
+        "MarketID": 1042,
+        "ScheduleDate": "2026-12-13",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5009,
+        "MarketID": 1043,
+        "ScheduleDate": "2026-11-21",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5010,
+        "MarketID": 1043,
+        "ScheduleDate": "2026-11-22",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5011,
+        "MarketID": 1044,
+        "ScheduleDate": "2026-11-28",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5012,
+        "MarketID": 1044,
+        "ScheduleDate": "2026-11-29",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5013,
+        "MarketID": 1045,
+        "ScheduleDate": "2026-11-21",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5014,
+        "MarketID": 1046,
+        "ScheduleDate": "2026-12-05",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5015,
+        "MarketID": 1046,
+        "ScheduleDate": "2026-12-06",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5016,
+        "MarketID": 1047,
+        "ScheduleDate": "2026-10-23",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5017,
+        "MarketID": 1048,
+        "ScheduleDate": "2026-11-28",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      },
+      {
+        "MarketScheduleID": 5018,
+        "MarketID": 1049,
+        "ScheduleDate": "2026-12-06",
+        "StartTime": "11:00:00",
+        "EndTime": "18:00:00"
+      }
+    ],
+    "MemberBrandFollows": [
+      {
+        "MemberID": 1,
+        "VendorID": 9,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 1,
+        "VendorID": 11,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 1,
+        "VendorID": 13,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 3,
+        "VendorID": 7,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 3,
+        "VendorID": 10,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 3,
+        "VendorID": 14,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 4,
+        "VendorID": 9,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 4,
+        "VendorID": 12,
+        "CreatedTime": "2026-10-21T17:00:00"
+      }
+    ],
+    "MemberMarketFavorites": [
+      {
+        "MemberID": 1,
+        "MarketID": 1038,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 1,
+        "MarketID": 1040,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 1,
+        "MarketID": 1041,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 3,
+        "MarketID": 1038,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 3,
+        "MarketID": 1045,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 4,
+        "MarketID": 1040,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "MemberID": 4,
+        "MarketID": 1046,
+        "CreatedTime": "2026-10-21T17:00:00"
+      }
+    ],
+    "Members": [
+      {
+        "MemberID": 1,
+        "AccountID": 30,
+        "RoleID": 7,
+        "Name": "陳小美",
+        "NickName": "小美的市集日常",
+        "Phone": "0988000001",
+        "ProfileImage": null,
+        "CreatedTime": "2026-06-01T00:00:00"
+      },
+      {
+        "MemberID": 2,
+        "AccountID": 31,
+        "RoleID": 7,
+        "Name": "林柏傑",
+        "NickName": "阿傑",
+        "Phone": "0988000002",
+        "ProfileImage": null,
+        "CreatedTime": "2026-06-15T00:00:00"
+      },
+      {
+        "MemberID": 3,
+        "AccountID": 32,
+        "RoleID": 7,
+        "Name": "吳庭安",
+        "NickName": "週末散步",
+        "Phone": null,
+        "ProfileImage": null,
+        "CreatedTime": "2026-07-20T00:00:00"
+      },
+      {
+        "MemberID": 4,
+        "AccountID": 49,
+        "RoleID": 7,
+        "Name": "林以安",
+        "NickName": "以安",
+        "Phone": "0911111111",
+        "ProfileImage": null,
+        "CreatedTime": "2026-10-20T13:55:08.943"
+      }
+    ],
+    "Notifications": [
+      {
+        "NotificationID": 5001,
+        "AccountID": 41,
+        "MarketID": 1038,
+        "NotificationType": 1,
+        "Title": "市集審核結果：秋日河岸散步市集",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": true,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5002,
+        "AccountID": 41,
+        "MarketID": 1040,
+        "NotificationType": 1,
+        "Title": "市集審核結果：暖冬花草禮物市集",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": false,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5003,
+        "AccountID": 41,
+        "MarketID": 1041,
+        "NotificationType": 1,
+        "Title": "市集審核結果：歲末老派收藏市集",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": false,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5004,
+        "AccountID": 41,
+        "MarketID": 1042,
+        "NotificationType": 1,
+        "Title": "市集審核結果：小農豐收餐桌市集",
+        "Content": "申請場地與送審附件所列場地不一致，無法完成場地使用確認；本次刊登額度已歸還。",
+        "IsRead": true,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5005,
+        "AccountID": 42,
+        "MarketID": 1044,
+        "NotificationType": 1,
+        "Title": "市集審核結果：森光綠意生活節",
+        "Content": "請補充雨天備案及各攤位用電配置，完成後可於期限內重新送審。",
+        "IsRead": false,
+        "SendTime": "2026-10-26T16:30:08",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-26T16:30:08",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5006,
+        "AccountID": 43,
+        "MarketID": 1045,
+        "NotificationType": 1,
+        "Title": "市集審核結果：巷口咖啡與手作小聚",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": false,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5007,
+        "AccountID": 43,
+        "MarketID": 1046,
+        "NotificationType": 1,
+        "Title": "市集審核結果：巷口紙品與選物日",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": true,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5008,
+        "AccountID": 41,
+        "MarketID": 1047,
+        "NotificationType": 1,
+        "Title": "市集審核結果：秋日品牌交流日",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": false,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5009,
+        "AccountID": 42,
+        "MarketID": 1048,
+        "NotificationType": 1,
+        "Title": "市集審核結果：森光秋日交流會",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": false,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5010,
+        "AccountID": 43,
+        "MarketID": 1049,
+        "NotificationType": 1,
+        "Title": "市集審核結果：巷口冬日選物會",
+        "Content": "市集已審核通過，可於主辦專區查看招募與活動資訊。",
+        "IsRead": true,
+        "SendTime": "2026-10-19T23:20:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-19T23:20:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5011,
+        "AccountID": 41,
+        "MarketID": 1038,
+        "NotificationType": 8,
+        "Title": "新報名通知：日和甜點室",
+        "Content": "日和甜點室已報名「秋日河岸散步市集」，請前往報名管理審核。",
+        "IsRead": false,
+        "SendTime": "2026-10-20T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "VendorID": 11,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5012,
+        "AccountID": 45,
+        "MarketID": 1038,
+        "NotificationType": 3,
+        "Title": "報名審核通過，請於期限內繳費：秋日河岸散步市集",
+        "Content": "請於 2026-10-30 23:59 前完成繳費；逾期將釋出名額。",
+        "IsRead": false,
+        "SendTime": "2026-10-26T16:30:08",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-26T16:30:08",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5013,
+        "AccountID": 47,
+        "MarketID": 1038,
+        "NotificationType": 2,
+        "Title": "報名審核未通過：秋日河岸散步市集",
+        "Content": "本場同類型品牌已達配置上限，謝謝參與，歡迎報名其他場次。",
+        "IsRead": true,
+        "SendTime": "2026-10-20T10:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T10:00:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5014,
+        "AccountID": 36,
+        "MarketID": 1038,
+        "NotificationType": 3,
+        "Title": "逾期未繳費，報名已失效：秋日河岸散步市集",
+        "Content": "未於期限內完成繳費，報名已失效；招募期間內可重新報名。",
+        "IsRead": false,
+        "SendTime": "2026-10-24T00:30:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-24T00:30:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5015,
+        "AccountID": 41,
+        "MarketID": 1040,
+        "NotificationType": 8,
+        "Title": "新報名通知：棉花熊插畫工作室",
+        "Content": "棉花熊插畫工作室已報名「暖冬花草禮物市集」，請前往報名管理審核。",
+        "IsRead": false,
+        "SendTime": "2026-10-20T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "VendorID": 7,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5016,
+        "AccountID": 41,
+        "MarketID": 1040,
+        "NotificationType": 8,
+        "Title": "新報名通知：木木手作",
+        "Content": "木木手作已報名「暖冬花草禮物市集」，請前往報名管理審核。",
+        "IsRead": true,
+        "SendTime": "2026-10-20T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "VendorID": 10,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5017,
+        "AccountID": 41,
+        "MarketID": 1040,
+        "NotificationType": 8,
+        "Title": "新報名通知：月石飾物",
+        "Content": "月石飾物已報名「暖冬花草禮物市集」，請前往報名管理審核。",
+        "IsRead": false,
+        "SendTime": "2026-10-20T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "VendorID": 13,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5018,
+        "AccountID": 46,
+        "MarketID": 1041,
+        "NotificationType": 2,
+        "Title": "報名審核未通過：歲末老派收藏市集",
+        "Content": "本場同類型品牌已達配置上限，謝謝參與，歡迎報名其他場次。",
+        "IsRead": false,
+        "SendTime": "2026-10-20T10:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T10:00:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5019,
+        "AccountID": 36,
+        "MarketID": 1048,
+        "NotificationType": 2,
+        "Title": "報名審核未通過：森光秋日交流會",
+        "Content": "本場同類型品牌已達配置上限，謝謝參與，歡迎報名其他場次。",
+        "IsRead": true,
+        "SendTime": "2026-10-20T10:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-20T10:00:00",
+        "VendorID": null,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5020,
+        "AccountID": 30,
+        "MarketID": null,
+        "NotificationType": 6,
+        "Title": "自備杯一起減少一次性容器",
+        "Content": "接下來的市集與快閃活動都歡迎自備杯，現場也會介紹本週咖啡豆風味。",
+        "IsRead": false,
+        "SendTime": "2026-10-22T18:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T18:00:00",
+        "VendorID": 9,
+        "VendorAnnouncementID": 2001
+      },
+      {
+        "NotificationID": 5021,
+        "AccountID": 49,
+        "MarketID": null,
+        "NotificationType": 6,
+        "Title": "自備杯一起減少一次性容器",
+        "Content": "接下來的市集與快閃活動都歡迎自備杯，現場也會介紹本週咖啡豆風味。",
+        "IsRead": false,
+        "SendTime": "2026-10-22T18:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T18:00:00",
+        "VendorID": 9,
+        "VendorAnnouncementID": 2001
+      },
+      {
+        "NotificationID": 5022,
+        "AccountID": 30,
+        "MarketID": null,
+        "NotificationType": 6,
+        "Title": "甜點保存與過敏原說明",
+        "Content": "草莓大福需冷藏並於當日食用，購買前可向我們詢問原料與過敏原資訊。",
+        "IsRead": true,
+        "SendTime": "2026-10-22T18:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T18:00:00",
+        "VendorID": 11,
+        "VendorAnnouncementID": 2002
+      },
+      {
+        "NotificationID": 5023,
+        "AccountID": 32,
+        "MarketID": null,
+        "NotificationType": 6,
+        "Title": "十一月紙品交流行程",
+        "Content": "十一月一日將到合作書店參加紙品交流，歡迎帶著手帳來聊聊喜歡的圖案。",
+        "IsRead": false,
+        "SendTime": "2026-10-22T18:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T18:00:00",
+        "VendorID": 14,
+        "VendorAnnouncementID": 2003
+      },
+      {
+        "NotificationID": 5024,
+        "AccountID": 32,
+        "MarketID": 1041,
+        "NotificationType": 7,
+        "Title": "紙上散步取消本場出攤",
+        "Content": "紙上散步因個人行程調整，取消參加歲末老派收藏市集，其餘品牌與市集仍照常舉行。",
+        "IsRead": false,
+        "SendTime": "2026-10-23T18:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-23T18:00:00",
+        "VendorID": 14,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5025,
+        "AccountID": 30,
+        "MarketID": null,
+        "NotificationType": 5,
+        "Title": "品牌新增出攤行程",
+        "Content": "信義週末咖啡快閃：2026-11-08",
+        "IsRead": true,
+        "SendTime": "2026-10-22T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "VendorID": 9,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5026,
+        "AccountID": 49,
+        "MarketID": null,
+        "NotificationType": 5,
+        "Title": "品牌新增出攤行程",
+        "Content": "信義週末咖啡快閃：2026-11-08",
+        "IsRead": false,
+        "SendTime": "2026-10-22T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "VendorID": 9,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5027,
+        "AccountID": 32,
+        "MarketID": null,
+        "NotificationType": 5,
+        "Title": "品牌新增出攤行程",
+        "Content": "木木手作體驗日：2026-11-07",
+        "IsRead": false,
+        "SendTime": "2026-10-22T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "VendorID": 10,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5028,
+        "AccountID": 32,
+        "MarketID": null,
+        "NotificationType": 5,
+        "Title": "品牌新增出攤行程",
+        "Content": "紙品交流小聚：2026-11-01",
+        "IsRead": true,
+        "SendTime": "2026-10-22T09:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "VendorID": 14,
+        "VendorAnnouncementID": null
+      },
+      {
+        "NotificationID": 5029,
+        "AccountID": 49,
+        "MarketID": null,
+        "NotificationType": 7,
+        "Title": "品牌行程取消通知",
+        "Content": "山霧咖啡試飲會：合作場地臨時整修，另行公告新日期。",
+        "IsRead": false,
+        "SendTime": "2026-10-23T10:00:00",
+        "ScheduledTime": null,
+        "CreatedTime": "2026-10-23T10:00:00",
+        "VendorID": 12,
+        "VendorAnnouncementID": null
+      }
+    ],
+    "OrganizerRecords": [
+      {
+        "OrganizerRecordID": 2001,
+        "OrganizerID": 8,
+        "VendorID": 9,
+        "MarketID": 1047,
+        "OrganizerRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "OrganizerRecordID": 2002,
+        "OrganizerID": 8,
+        "VendorID": 10,
+        "MarketID": 1047,
+        "OrganizerRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "OrganizerRecordID": 2003,
+        "OrganizerID": 8,
+        "VendorID": 11,
+        "MarketID": 1047,
+        "OrganizerRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "OrganizerRecordID": 2004,
+        "OrganizerID": 8,
+        "VendorID": 13,
+        "MarketID": 1047,
+        "OrganizerRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "OrganizerRecordID": 2005,
+        "OrganizerID": 8,
+        "VendorID": 14,
+        "MarketID": 1047,
+        "OrganizerRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      }
+    ],
+    "Organizers": [
+      {
+        "OrganizerID": 8,
+        "AccountID": 41,
+        "RoleID": 5,
+        "OrganizerName": "漫步熊生活策展",
+        "ContactName": "王舒涵",
+        "ContactPhone": "0900000101",
+        "Email": "organizer8@example.com",
+        "Description": "以散步、手作與生活美感為主題，策劃適合親友相聚的週末市集，協助小型品牌與在地生活交流。",
+        "LogoImage": "/uploads/organizers/8/2417268d3e43460e9e28096112673f39.png",
+        "OrganizerWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T21:43:57.033"
+      },
+      {
+        "OrganizerID": 9,
+        "AccountID": 42,
+        "RoleID": 5,
+        "OrganizerName": "森光共好企劃",
+        "ContactName": "林柏宇",
+        "ContactPhone": "0900000102",
+        "Email": "organizer9@example.com",
+        "Description": "關注友善環境、地方飲食與職人手藝，透過清楚的招募規範與活動安排，讓品牌安心參與。",
+        "LogoImage": "/uploads/organizers/9/c6f57b7c0c6041c2bd1f59c51e2ec3a8.png",
+        "OrganizerWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T21:48:53.953"
+      },
+      {
+        "OrganizerID": 10,
+        "AccountID": 43,
+        "RoleID": 5,
+        "OrganizerName": "巷口時光文化",
+        "ContactName": "陳芷寧",
+        "ContactPhone": "0900000103",
+        "Email": "organizer10@example.com",
+        "Description": "從街區故事出發，集合紙品、選物與生活器物品牌，讓市集成為認識城市文化的入口。",
+        "LogoImage": "/uploads/organizers/10/15a24166c2b04df0a1a2ff9d410067bd.png",
+        "OrganizerWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T21:51:14.903"
+      },
+      {
+        "OrganizerID": 11,
+        "AccountID": 50,
+        "RoleID": 5,
+        "OrganizerName": "熊熊策展",
+        "ContactName": "Ellen",
+        "ContactPhone": "0988888888",
+        "Email": "organizer11@example.com",
+        "Description": "以親切的交流空間與原創品牌為核心，籌備小型生活市集，讓第一次出攤也能從容開始。",
+        "LogoImage": null,
+        "OrganizerWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-24T22:22:22.720"
+      }
+    ],
+    "Payments": [
+      {
+        "PaymentID": 5001,
+        "PaymentNo": "DM202600005001",
+        "Amount": 3000,
+        "PaymentType": 3,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5001",
+        "PaidTime": "2026-10-19T22:50:00",
+        "ConfirmedTime": "2026-10-19T22:50:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-19T22:50:00"
+      },
+      {
+        "PaymentID": 5002,
+        "PaymentNo": "DM202600005002",
+        "Amount": 1200,
+        "PaymentType": 3,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5002",
+        "PaidTime": "2026-10-19T22:50:00",
+        "ConfirmedTime": "2026-10-19T22:50:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-19T22:50:00"
+      },
+      {
+        "PaymentID": 5003,
+        "PaymentNo": "DM202600005003",
+        "Amount": 3000,
+        "PaymentType": 3,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5003",
+        "PaidTime": "2026-10-19T22:50:00",
+        "ConfirmedTime": "2026-10-19T22:50:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-19T22:50:00"
+      },
+      {
+        "PaymentID": 5004,
+        "PaymentNo": "DM202600005004",
+        "Amount": 500,
+        "PaymentType": 3,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5004",
+        "PaidTime": "2026-10-19T22:50:00",
+        "ConfirmedTime": "2026-10-19T22:50:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-19T22:50:00"
+      },
+      {
+        "PaymentID": 5005,
+        "PaymentNo": "DM202600005005",
+        "Amount": 500,
+        "PaymentType": 3,
+        "PaymentMethod": 1,
+        "PaymentStatus": 0,
+        "TransactionNo": "PENDING_ORG_11_PLAN_1",
+        "PaidTime": null,
+        "ConfirmedTime": null,
+        "ConfirmedStaffID": null,
+        "CreatedTime": "2026-10-26T16:30:08"
+      },
+      {
+        "PaymentID": 5006,
+        "PaymentNo": "DM202600005006",
+        "Amount": 600,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5006",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5007,
+        "PaymentNo": "DM202600005007",
+        "Amount": 600,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 2,
+        "TransactionNo": "DEMO-5007",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5008,
+        "PaymentNo": "DM202600005008",
+        "Amount": 750,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5008",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5009,
+        "PaymentNo": "DM202600005009",
+        "Amount": 700,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5009",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5010,
+        "PaymentNo": "DM202600005010",
+        "Amount": 700,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5010",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5011,
+        "PaymentNo": "DM202600005011",
+        "Amount": 700,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5011",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5012,
+        "PaymentNo": "DM202600005012",
+        "Amount": 700,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5012",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5013,
+        "PaymentNo": "DM202600005013",
+        "Amount": 700,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5013",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5014,
+        "PaymentNo": "DM202600005014",
+        "Amount": 900,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5014",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5015,
+        "PaymentNo": "DM202600005015",
+        "Amount": 900,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5015",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5016,
+        "PaymentNo": "DM202600005016",
+        "Amount": 900,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5016",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5017,
+        "PaymentNo": "DM202600005017",
+        "Amount": 500,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5017",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5018,
+        "PaymentNo": "DM202600005018",
+        "Amount": 500,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5018",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5019,
+        "PaymentNo": "DM202600005019",
+        "Amount": 500,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5019",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5020,
+        "PaymentNo": "DM202600005020",
+        "Amount": 500,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5020",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5021,
+        "PaymentNo": "DM202600005021",
+        "Amount": 500,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5021",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5022,
+        "PaymentNo": "DM202600005022",
+        "Amount": 550,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 2,
+        "TransactionNo": "DEMO-5022",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5023,
+        "PaymentNo": "DM202600005023",
+        "Amount": 600,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 2,
+        "TransactionNo": "DEMO-5023",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5024,
+        "PaymentNo": "DM202600005024",
+        "Amount": 600,
+        "PaymentType": 1,
+        "PaymentMethod": 1,
+        "PaymentStatus": 2,
+        "TransactionNo": "DEMO-5024",
+        "PaidTime": "2026-10-20T11:00:00",
+        "ConfirmedTime": "2026-10-20T11:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T11:00:00"
+      },
+      {
+        "PaymentID": 5025,
+        "PaymentNo": "DM202600005025",
+        "Amount": 3600,
+        "PaymentType": 2,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5025",
+        "PaidTime": "2026-10-20T12:00:00",
+        "ConfirmedTime": "2026-10-20T12:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T12:00:00"
+      },
+      {
+        "PaymentID": 5026,
+        "PaymentNo": "DM202600005026",
+        "Amount": 2160,
+        "PaymentType": 2,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5026",
+        "PaidTime": "2026-10-20T12:00:00",
+        "ConfirmedTime": "2026-10-20T12:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T12:00:00"
+      },
+      {
+        "PaymentID": 5027,
+        "PaymentNo": "DM202600005027",
+        "Amount": 360,
+        "PaymentType": 2,
+        "PaymentMethod": 1,
+        "PaymentStatus": 1,
+        "TransactionNo": "DEMO-5027",
+        "PaidTime": "2026-10-20T12:00:00",
+        "ConfirmedTime": "2026-10-20T12:00:00",
+        "ConfirmedStaffID": 1,
+        "CreatedTime": "2026-10-20T12:00:00"
+      }
+    ],
+    "PromotionPlans": [
+      {
+        "PromotionPlanID": 1,
+        "PlanName": "首頁輪播",
+        "DailyPrice": 300,
+        "Description": "首頁主視覺輪播曝光，每日計價。",
+        "IsActive": true,
+        "CreatedTime": "2026-01-01T00:00:00",
+        "UpdatedTime": null,
+        "CreatedStaffID": 1
+      },
+      {
+        "PromotionPlanID": 2,
+        "PlanName": "熱門推薦",
+        "DailyPrice": 180,
+        "Description": "熱門市集區塊曝光，每日計價。",
+        "IsActive": true,
+        "CreatedTime": "2026-01-01T00:00:00",
+        "UpdatedTime": "2026-07-01T00:00:00",
+        "CreatedStaffID": 1
+      },
+      {
+        "PromotionPlanID": 3,
+        "PlanName": "搜尋置頂",
+        "DailyPrice": 120,
+        "Description": "搜尋結果優先顯示，每日計價。",
+        "IsActive": true,
+        "CreatedTime": "2026-03-01T00:00:00",
+        "UpdatedTime": null,
+        "CreatedStaffID": 3
+      },
+      {
+        "PromotionPlanID": 4,
+        "PlanName": "舊版首頁曝光",
+        "DailyPrice": 100,
+        "Description": "已停止販售的首頁曝光方案，保留作歷史方案查詢。",
+        "IsActive": false,
+        "CreatedTime": "2025-12-01T00:00:00",
+        "UpdatedTime": "2026-05-01T00:00:00",
+        "CreatedStaffID": 1
+      }
+    ],
+    "Staffs": [
+      {
+        "StaffID": 1,
+        "AccountID": 1,
+        "RoleID": 1,
+        "StaffName": "平台管理員",
+        "Phone": "0911000001",
+        "Birth": "1993-05-12",
+        "CreatedTime": "2026-01-10T00:00:00"
+      },
+      {
+        "StaffID": 2,
+        "AccountID": 2,
+        "RoleID": 2,
+        "StaffName": "營運管理員",
+        "Phone": "0911000002",
+        "Birth": "1996-08-21",
+        "CreatedTime": "2026-03-01T00:00:00"
+      },
+      {
+        "StaffID": 3,
+        "AccountID": 3,
+        "RoleID": 3,
+        "StaffName": "客服專員",
+        "Phone": "0911000003",
+        "Birth": "1991-11-03",
+        "CreatedTime": "2026-05-12T00:00:00"
+      }
+    ],
+    "SupportTickets": [
+      {
+        "TicketID": 2001,
+        "TicketNo": "TKDEMO20262001",
+        "AccountID": 41,
+        "MarketID": 1038,
+        "Subject": "請協助確認進場動線",
+        "Description": "想確認市集進場時是否需要分時段卸貨，並補充報到位置。",
+        "Status": 0,
+        "StaffID": null,
+        "Reply": null,
+        "CreatedTime": "2026-10-26T16:30:08",
+        "UpdatedTime": null,
+        "CategoryID": 4
+      },
+      {
+        "TicketID": 2002,
+        "TicketNo": "TKDEMO20262002",
+        "AccountID": 45,
+        "MarketID": 1038,
+        "Subject": "攤位費繳費期限確認",
+        "Description": "已收到錄取通知，想確認繳費期限與付款後查詢方式。",
+        "Status": 1,
+        "StaffID": 3,
+        "Reply": "請依報名明細顯示的期限付款；付款成功後可於同一頁查看結果。",
+        "CreatedTime": "2026-10-26T16:30:08",
+        "UpdatedTime": "2026-10-26T16:30:08",
+        "CategoryID": 7
+      },
+      {
+        "TicketID": 2003,
+        "TicketNo": "TKDEMO20262003",
+        "AccountID": 42,
+        "MarketID": 1044,
+        "Subject": "補件需要提供哪些內容",
+        "Description": "已收到退回修改通知，想確認雨天備案與用電配置的補充方式。",
+        "Status": 2,
+        "StaffID": 3,
+        "Reply": "請於主辦專區補充雨天備案及用電配置，於補件期限內重新送審。",
+        "CreatedTime": "2026-10-26T16:30:08",
+        "UpdatedTime": "2026-10-26T16:30:08",
+        "CategoryID": 5
+      },
+      {
+        "TicketID": 2004,
+        "TicketNo": "TKDEMO20262004",
+        "AccountID": 45,
+        "MarketID": 1048,
+        "Subject": "活動取消後退款確認",
+        "Description": "收到活動暫停通知，請協助確認已繳攤位費的處理狀況。",
+        "Status": 2,
+        "StaffID": 3,
+        "Reply": "已核對此筆攤位費，付款紀錄已標示為已退款。",
+        "CreatedTime": "2026-10-26T16:30:08",
+        "UpdatedTime": "2026-10-26T16:30:08",
+        "CategoryID": 7
+      },
+      {
+        "TicketID": 2005,
+        "TicketNo": "TKDEMO20262005",
+        "AccountID": 30,
+        "MarketID": null,
+        "Subject": "如何追蹤喜歡的品牌",
+        "Description": "希望收到品牌新的出攤行程與公告，請問在哪裡設定？",
+        "Status": 2,
+        "StaffID": 3,
+        "Reply": "可在品牌詳情按下追蹤，之後於收藏與通知查看相關資訊。",
+        "CreatedTime": "2026-10-26T16:30:08",
+        "UpdatedTime": "2026-10-26T16:30:08",
+        "CategoryID": 1
+      }
+    ],
+    "SystemAnnouncements": [
+      {
+        "AnnouncementId": 2001,
+        "Content": "秋日河岸散步市集開放招募，十一月十日前歡迎品牌報名。",
+        "TargetType": "Market",
+        "TargetId": 1038,
+        "StartDate": "2026-10-24T00:00:00",
+        "EndDate": "2026-11-04T23:59:59",
+        "SortOrder": 1,
+        "IsActive": true,
+        "IsDeleted": false,
+        "CreatedTime": "2026-10-24T00:00:00",
+        "CreatedStaffId": 1
+      },
+      {
+        "AnnouncementId": 2002,
+        "Content": "暖冬花草禮物市集：一起挑選有溫度的手作禮物。",
+        "TargetType": "Market",
+        "TargetId": 1040,
+        "StartDate": "2026-10-24T00:00:00",
+        "EndDate": "2026-11-04T23:59:59",
+        "SortOrder": 2,
+        "IsActive": true,
+        "IsDeleted": false,
+        "CreatedTime": "2026-10-24T00:00:00",
+        "CreatedStaffId": 1
+      },
+      {
+        "AnnouncementId": 2003,
+        "Content": "認識日和甜點室，查看品牌故事與出攤行程。",
+        "TargetType": "Brand",
+        "TargetId": 11,
+        "StartDate": "2026-10-24T00:00:00",
+        "EndDate": "2026-11-04T23:59:59",
+        "SortOrder": 3,
+        "IsActive": true,
+        "IsDeleted": false,
+        "CreatedTime": "2026-10-24T00:00:00",
+        "CreatedStaffId": 1
+      }
+    ],
+    "VendorAnnouncements": [
+      {
+        "VendorAnnouncementID": 2001,
+        "VendorID": 9,
+        "Title": "自備杯一起減少一次性容器",
+        "Content": "接下來的市集與快閃活動都歡迎自備杯，現場也會介紹本週咖啡豆風味。",
+        "CreatedTime": "2026-10-22T18:00:00"
+      },
+      {
+        "VendorAnnouncementID": 2002,
+        "VendorID": 11,
+        "Title": "甜點保存與過敏原說明",
+        "Content": "草莓大福需冷藏並於當日食用，購買前可向我們詢問原料與過敏原資訊。",
+        "CreatedTime": "2026-10-22T18:00:00"
+      },
+      {
+        "VendorAnnouncementID": 2003,
+        "VendorID": 14,
+        "Title": "十一月紙品交流行程",
+        "Content": "十一月一日將到合作書店參加紙品交流，歡迎帶著手帳來聊聊喜歡的圖案。",
+        "CreatedTime": "2026-10-22T18:00:00"
+      }
+    ],
+    "VendorApplications": [
+      {
+        "VendorApplicationID": 2001,
+        "ApplicationNo": "APP2610202001",
+        "MarketID": 1038,
+        "VendorID": 11,
+        "CategoryID": 1,
+        "ProductDescription": "以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": null,
+        "ReviewStatus": 0,
+        "ReviewTime": null,
+        "IsRead": false,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": null,
+        "SubmittedSnapshot": "{\"brand\":\"日和甜點室\",\"owner\":\"林映彤\",\"phone\":\"0900000011\",\"email\":\"brand11@example.com\",\"description\":\"以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。\",\"web\":null,\"logo\":\"/uploads/vendors/11/c722216895df4572afcca29b579a2089.jpg\",\"photos\":[\"/uploads/vendors/11/f9592f9dbb594bd9894b1d85c3923e10.jpg\",\"/uploads/vendors/11/7a921ae7178c42b6b81983cc780ac66b.jpg\",\"/uploads/vendors/11/4d9b58f263944d98971a911e779436dd.jpg\"],\"products\":[{\"name\":\"草莓大福\",\"price\":80,\"description\":\"新鮮草莓搭配柔軟麻糬，當日製作；建議冷藏並於當日食用。\",\"picture\":\"/uploads/vendors/11/a45b486452bc46f7bbc3ed12b44fbb5c.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-11\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"11/demo-application-2001-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2002,
+        "ApplicationNo": "APP2610202002",
+        "MarketID": 1038,
+        "VendorID": 12,
+        "CategoryID": 2,
+        "ProductDescription": "專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。",
+        "NeedElectricity": true,
+        "ElectricityNote": "使用磨豆機與咖啡設備，預估總功率 1000W，需一般插座。",
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-26T16:30:08",
+        "IsRead": true,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-26T16:30:08",
+        "SubmittedSnapshot": "{\"brand\":\"山霧手沖\",\"owner\":\"許承霖\",\"phone\":\"0900000012\",\"email\":\"brand12@example.com\",\"description\":\"專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。\",\"web\":null,\"logo\":\"/uploads/vendors/12/41d7d042efc44e4c8349c98237bcbeea.jpg\",\"photos\":[\"/uploads/vendors/12/64677dc824b8443ca2373a7844242561.jpg\",\"/uploads/vendors/12/86e29f9252d64819b88630580fd85507.jpg\",\"/uploads/vendors/12/ebcd1cb136e445398039d13b99a40381.jpg\"],\"products\":[{\"name\":\"鮮奶拿鐵\",\"price\":110,\"description\":\"濃縮咖啡與鮮奶調製，口感滑順，含乳製品。\",\"picture\":\"/uploads/vendors/12/7b0fd01054d34014b1a6c86f61e696c8.jpg\"},{\"name\":\"山霧美式咖啡\",\"price\":80,\"description\":\"現場沖煮的經典黑咖啡，可選冰飲或熱飲。\",\"picture\":\"/uploads/vendors/12/838bb2f0db924f46bf42d9c5c6bf9412.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-12\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"12/demo-application-2002-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2003,
+        "ApplicationNo": "APP2610202003",
+        "MarketID": 1038,
+        "VendorID": 13,
+        "CategoryID": 9,
+        "ProductDescription": "以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5006,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"月石飾物\",\"owner\":\"吳美雅\",\"phone\":\"0900000013\",\"email\":\"brand13@example.com\",\"description\":\"以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。\",\"web\":null,\"logo\":\"/uploads/vendors/13/2d7a9c16962740b59fc48907e1c1d275.jpg\",\"photos\":[\"/uploads/vendors/13/5e3091da97e54e369825aa6781e29d5e.jpg\",\"/uploads/vendors/13/c83728a8ebdd4129b169491377153d26.jpg\",\"/uploads/vendors/13/8da9a8f9bede4a719231903fafe11df4.jpg\"],\"products\":[{\"name\":\"天然石配色手鍊\",\"price\":480,\"description\":\"依不同天然石搭配色彩，可現場調整尺寸並提供保養說明。\",\"picture\":\"/uploads/vendors/13/137e9593485e469ea4a02bcfd2588a21.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2004,
+        "ApplicationNo": "APP2610202004",
+        "MarketID": 1038,
+        "VendorID": 14,
+        "CategoryID": 10,
+        "ProductDescription": "從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "本場同類型品牌已達配置上限，謝謝參與，歡迎報名其他場次。",
+        "ReviewStatus": 2,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"紙上散步\",\"owner\":\"周以晴\",\"phone\":\"0900000014\",\"email\":\"brand14@example.com\",\"description\":\"從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。\",\"web\":null,\"logo\":\"/uploads/vendors/14/0617f480311049ef8326bd4a2fa3c201.jpg\",\"photos\":[\"/uploads/vendors/14/0f998b568ce546cdaf37d8cb8d6897bf.jpg\",\"/uploads/vendors/14/ce986eb4e2e14516a93f7399abee83ea.jpg\",\"/uploads/vendors/14/acde44f210f74e71b03f3babfae30898.jpg\"],\"products\":[{\"name\":\"水豚日常插畫貼紙\",\"price\":50,\"description\":\"以水豚為主角的紙品設計，適合手帳、卡片與禮物包裝。\",\"picture\":\"/uploads/vendors/14/3e591baf94cd4169a5d4756688601883.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2005,
+        "ApplicationNo": "APP2610192005",
+        "MarketID": 1038,
+        "VendorID": 7,
+        "CategoryID": 10,
+        "ProductDescription": "以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": null,
+        "ReviewStatus": 3,
+        "ReviewTime": "2026-10-19T23:40:00",
+        "IsRead": true,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-19T23:30:00",
+        "UpdatedTime": "2026-10-24T00:30:00",
+        "SubmittedSnapshot": "{\"brand\":\"棉花熊插畫工作室\",\"owner\":\"陳予安\",\"phone\":\"0900000007\",\"email\":\"brand7@example.com\",\"description\":\"以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。\",\"web\":null,\"logo\":\"/uploads/vendors/7/c31494612f084ababa110872bbc4bfd8.jpg\",\"photos\":[\"/uploads/vendors/7/90d5890ea98e4f6bb9b2d4d8fcf33430.jpg\",\"/uploads/vendors/7/11a3ac762bb44e8a8d039cb9ab233a91.jpg\",\"/uploads/vendors/7/f3a7bf88d03f4b35a4e7b047dc66509f.jpg\"],\"products\":[{\"name\":\"海邊散步插畫明信片\",\"price\":60,\"description\":\"棉花熊旅行系列紙品，適合收藏、寄送與裝飾手帳。\",\"picture\":\"/uploads/vendors/7/8e419bdaa7b34fe6b05107fd458763ca.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-19T23:30:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2006,
+        "ApplicationNo": "APP2610202006",
+        "MarketID": 1038,
+        "VendorID": 10,
+        "CategoryID": 13,
+        "ProductDescription": "以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5007,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"木木手作\",\"owner\":\"陳柏言\",\"phone\":\"0900000010\",\"email\":\"brand10@example.com\",\"description\":\"以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。\",\"web\":null,\"logo\":\"/uploads/vendors/10/918b7a7d6b094f4bb767b4194cf076ef.jpg\",\"photos\":[\"/uploads/vendors/10/44ea4f8ee96a4dd28db8a0491e995618.jpg\",\"/uploads/vendors/10/431351306d644d8781cc64d7acd8b64e.jpg\",\"/uploads/vendors/10/175c8fd4b2af43b3a7c9c4d914faf1de.jpg\"],\"products\":[{\"name\":\"手作帆布提袋\",\"price\":380,\"description\":\"厚實帆布製作的日常提袋，可收納書本與隨身用品。\",\"picture\":\"/uploads/vendors/10/beffee3b1e364d4eb3369b656c12bdf5.jpg\"},{\"name\":\"黃金葛桌上盆栽\",\"price\":280,\"description\":\"適合室內明亮散射光，附簡明照護說明。\",\"picture\":\"/uploads/vendors/10/014bb0b2f29c41a080c9231d6eac3a5d.jpg\"},{\"name\":\"陶製小獸擺飾\",\"price\":680,\"description\":\"手作陶器，表面紋理與釉色各有差異，適合作為桌上裝飾。\",\"picture\":\"/uploads/vendors/10/dcdda68b85114f599d0c500d34684e3f.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2007,
+        "ApplicationNo": "APP2610202007",
+        "MarketID": 1040,
+        "VendorID": 7,
+        "CategoryID": 10,
+        "ProductDescription": "以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": null,
+        "ReviewStatus": 0,
+        "ReviewTime": null,
+        "IsRead": false,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": null,
+        "SubmittedSnapshot": "{\"brand\":\"棉花熊插畫工作室\",\"owner\":\"陳予安\",\"phone\":\"0900000007\",\"email\":\"brand7@example.com\",\"description\":\"以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。\",\"web\":null,\"logo\":\"/uploads/vendors/7/c31494612f084ababa110872bbc4bfd8.jpg\",\"photos\":[\"/uploads/vendors/7/90d5890ea98e4f6bb9b2d4d8fcf33430.jpg\",\"/uploads/vendors/7/11a3ac762bb44e8a8d039cb9ab233a91.jpg\",\"/uploads/vendors/7/f3a7bf88d03f4b35a4e7b047dc66509f.jpg\"],\"products\":[{\"name\":\"海邊散步插畫明信片\",\"price\":60,\"description\":\"棉花熊旅行系列紙品，適合收藏、寄送與裝飾手帳。\",\"picture\":\"/uploads/vendors/7/8e419bdaa7b34fe6b05107fd458763ca.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2008,
+        "ApplicationNo": "APP2610202008",
+        "MarketID": 1040,
+        "VendorID": 10,
+        "CategoryID": 14,
+        "ProductDescription": "以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": null,
+        "ReviewStatus": 0,
+        "ReviewTime": null,
+        "IsRead": false,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": null,
+        "SubmittedSnapshot": "{\"brand\":\"木木手作\",\"owner\":\"陳柏言\",\"phone\":\"0900000010\",\"email\":\"brand10@example.com\",\"description\":\"以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。\",\"web\":null,\"logo\":\"/uploads/vendors/10/918b7a7d6b094f4bb767b4194cf076ef.jpg\",\"photos\":[\"/uploads/vendors/10/44ea4f8ee96a4dd28db8a0491e995618.jpg\",\"/uploads/vendors/10/431351306d644d8781cc64d7acd8b64e.jpg\",\"/uploads/vendors/10/175c8fd4b2af43b3a7c9c4d914faf1de.jpg\"],\"products\":[{\"name\":\"手作帆布提袋\",\"price\":380,\"description\":\"厚實帆布製作的日常提袋，可收納書本與隨身用品。\",\"picture\":\"/uploads/vendors/10/beffee3b1e364d4eb3369b656c12bdf5.jpg\"},{\"name\":\"黃金葛桌上盆栽\",\"price\":280,\"description\":\"適合室內明亮散射光，附簡明照護說明。\",\"picture\":\"/uploads/vendors/10/014bb0b2f29c41a080c9231d6eac3a5d.jpg\"},{\"name\":\"陶製小獸擺飾\",\"price\":680,\"description\":\"手作陶器，表面紋理與釉色各有差異，適合作為桌上裝飾。\",\"picture\":\"/uploads/vendors/10/dcdda68b85114f599d0c500d34684e3f.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2009,
+        "ApplicationNo": "APP2610202009",
+        "MarketID": 1040,
+        "VendorID": 11,
+        "CategoryID": 1,
+        "ProductDescription": "以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5008,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"日和甜點室\",\"owner\":\"林映彤\",\"phone\":\"0900000011\",\"email\":\"brand11@example.com\",\"description\":\"以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。\",\"web\":null,\"logo\":\"/uploads/vendors/11/c722216895df4572afcca29b579a2089.jpg\",\"photos\":[\"/uploads/vendors/11/f9592f9dbb594bd9894b1d85c3923e10.jpg\",\"/uploads/vendors/11/7a921ae7178c42b6b81983cc780ac66b.jpg\",\"/uploads/vendors/11/4d9b58f263944d98971a911e779436dd.jpg\"],\"products\":[{\"name\":\"草莓大福\",\"price\":80,\"description\":\"新鮮草莓搭配柔軟麻糬，當日製作；建議冷藏並於當日食用。\",\"picture\":\"/uploads/vendors/11/a45b486452bc46f7bbc3ed12b44fbb5c.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-11\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"11/demo-application-2009-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2010,
+        "ApplicationNo": "APP2610202010",
+        "MarketID": 1040,
+        "VendorID": 13,
+        "CategoryID": 9,
+        "ProductDescription": "以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": null,
+        "ReviewStatus": 0,
+        "ReviewTime": null,
+        "IsRead": false,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": null,
+        "SubmittedSnapshot": "{\"brand\":\"月石飾物\",\"owner\":\"吳美雅\",\"phone\":\"0900000013\",\"email\":\"brand13@example.com\",\"description\":\"以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。\",\"web\":null,\"logo\":\"/uploads/vendors/13/2d7a9c16962740b59fc48907e1c1d275.jpg\",\"photos\":[\"/uploads/vendors/13/5e3091da97e54e369825aa6781e29d5e.jpg\",\"/uploads/vendors/13/c83728a8ebdd4129b169491377153d26.jpg\",\"/uploads/vendors/13/8da9a8f9bede4a719231903fafe11df4.jpg\"],\"products\":[{\"name\":\"天然石配色手鍊\",\"price\":480,\"description\":\"依不同天然石搭配色彩，可現場調整尺寸並提供保養說明。\",\"picture\":\"/uploads/vendors/13/137e9593485e469ea4a02bcfd2588a21.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2011,
+        "ApplicationNo": "APP2610202011",
+        "MarketID": 1041,
+        "VendorID": 9,
+        "CategoryID": 2,
+        "ProductDescription": "以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。",
+        "NeedElectricity": true,
+        "ElectricityNote": "使用磨豆機與咖啡設備，預估總功率 1000W，需一般插座。",
+        "SpecialRequest": null,
+        "BoothNumber": "A01",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5009,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"浪花咖啡\",\"owner\":\"林子恆\",\"phone\":\"0900000009\",\"email\":\"brand9@example.com\",\"description\":\"以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。\",\"web\":null,\"logo\":\"/uploads/vendors/9/87602cda1b884560bd92aee1c6564b2a.jpg\",\"photos\":[\"/uploads/vendors/9/6533c974242541de96c4fd69e65dc092.jpg\",\"/uploads/vendors/9/d25933e7b26744e1a0395b966a5b049c.jpg\",\"/uploads/vendors/9/84acfb3a899a4394a8718cb2fb947c46.jpg\"],\"products\":[{\"name\":\"經典美式咖啡\",\"price\":90,\"description\":\"現磨義式濃縮搭配熱水，保留乾淨的咖啡香氣。\",\"picture\":\"/uploads/vendors/9/518d0a6fb19340ae8a0cf9d741d17e8d.jpg\"},{\"name\":\"卡布奇諾\",\"price\":120,\"description\":\"義式濃縮與鮮奶、綿密奶泡搭配，現點現做。\",\"picture\":\"/uploads/vendors/9/7bfd1a44265b4ae2a707e000782c519a.jpg\"},{\"name\":\"奶蓋咖啡\",\"price\":130,\"description\":\"冷萃咖啡搭配微鹹奶蓋，含乳製品，請依個人飲食需求選購。\",\"picture\":\"/uploads/vendors/9/ec33128759724600a1510ff9822967dd.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-9\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"9/demo-application-2011-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2012,
+        "ApplicationNo": "APP2610202012",
+        "MarketID": 1041,
+        "VendorID": 12,
+        "CategoryID": 2,
+        "ProductDescription": "專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。",
+        "NeedElectricity": true,
+        "ElectricityNote": "使用磨豆機與咖啡設備，預估總功率 1000W，需一般插座。",
+        "SpecialRequest": null,
+        "BoothNumber": "A02",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5010,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"山霧手沖\",\"owner\":\"許承霖\",\"phone\":\"0900000012\",\"email\":\"brand12@example.com\",\"description\":\"專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。\",\"web\":null,\"logo\":\"/uploads/vendors/12/41d7d042efc44e4c8349c98237bcbeea.jpg\",\"photos\":[\"/uploads/vendors/12/64677dc824b8443ca2373a7844242561.jpg\",\"/uploads/vendors/12/86e29f9252d64819b88630580fd85507.jpg\",\"/uploads/vendors/12/ebcd1cb136e445398039d13b99a40381.jpg\"],\"products\":[{\"name\":\"鮮奶拿鐵\",\"price\":110,\"description\":\"濃縮咖啡與鮮奶調製，口感滑順，含乳製品。\",\"picture\":\"/uploads/vendors/12/7b0fd01054d34014b1a6c86f61e696c8.jpg\"},{\"name\":\"山霧美式咖啡\",\"price\":80,\"description\":\"現場沖煮的經典黑咖啡，可選冰飲或熱飲。\",\"picture\":\"/uploads/vendors/12/838bb2f0db924f46bf42d9c5c6bf9412.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-12\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"12/demo-application-2012-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2013,
+        "ApplicationNo": "APP2610202013",
+        "MarketID": 1041,
+        "VendorID": 14,
+        "CategoryID": 10,
+        "ProductDescription": "從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A03",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5011,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"紙上散步\",\"owner\":\"周以晴\",\"phone\":\"0900000014\",\"email\":\"brand14@example.com\",\"description\":\"從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。\",\"web\":null,\"logo\":\"/uploads/vendors/14/0617f480311049ef8326bd4a2fa3c201.jpg\",\"photos\":[\"/uploads/vendors/14/0f998b568ce546cdaf37d8cb8d6897bf.jpg\",\"/uploads/vendors/14/ce986eb4e2e14516a93f7399abee83ea.jpg\",\"/uploads/vendors/14/acde44f210f74e71b03f3babfae30898.jpg\"],\"products\":[{\"name\":\"水豚日常插畫貼紙\",\"price\":50,\"description\":\"以水豚為主角的紙品設計，適合手帳、卡片與禮物包裝。\",\"picture\":\"/uploads/vendors/14/3e591baf94cd4169a5d4756688601883.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2014,
+        "ApplicationNo": "APP2610202014",
+        "MarketID": 1041,
+        "VendorID": 10,
+        "CategoryID": 13,
+        "ProductDescription": "以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A04",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5012,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"木木手作\",\"owner\":\"陳柏言\",\"phone\":\"0900000010\",\"email\":\"brand10@example.com\",\"description\":\"以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。\",\"web\":null,\"logo\":\"/uploads/vendors/10/918b7a7d6b094f4bb767b4194cf076ef.jpg\",\"photos\":[\"/uploads/vendors/10/44ea4f8ee96a4dd28db8a0491e995618.jpg\",\"/uploads/vendors/10/431351306d644d8781cc64d7acd8b64e.jpg\",\"/uploads/vendors/10/175c8fd4b2af43b3a7c9c4d914faf1de.jpg\"],\"products\":[{\"name\":\"手作帆布提袋\",\"price\":380,\"description\":\"厚實帆布製作的日常提袋，可收納書本與隨身用品。\",\"picture\":\"/uploads/vendors/10/beffee3b1e364d4eb3369b656c12bdf5.jpg\"},{\"name\":\"黃金葛桌上盆栽\",\"price\":280,\"description\":\"適合室內明亮散射光，附簡明照護說明。\",\"picture\":\"/uploads/vendors/10/014bb0b2f29c41a080c9231d6eac3a5d.jpg\"},{\"name\":\"陶製小獸擺飾\",\"price\":680,\"description\":\"手作陶器，表面紋理與釉色各有差異，適合作為桌上裝飾。\",\"picture\":\"/uploads/vendors/10/dcdda68b85114f599d0c500d34684e3f.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2015,
+        "ApplicationNo": "APP2610202015",
+        "MarketID": 1041,
+        "VendorID": 7,
+        "CategoryID": 10,
+        "ProductDescription": "以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A05",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5013,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"棉花熊插畫工作室\",\"owner\":\"陳予安\",\"phone\":\"0900000007\",\"email\":\"brand7@example.com\",\"description\":\"以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。\",\"web\":null,\"logo\":\"/uploads/vendors/7/c31494612f084ababa110872bbc4bfd8.jpg\",\"photos\":[\"/uploads/vendors/7/90d5890ea98e4f6bb9b2d4d8fcf33430.jpg\",\"/uploads/vendors/7/11a3ac762bb44e8a8d039cb9ab233a91.jpg\",\"/uploads/vendors/7/f3a7bf88d03f4b35a4e7b047dc66509f.jpg\"],\"products\":[{\"name\":\"海邊散步插畫明信片\",\"price\":60,\"description\":\"棉花熊旅行系列紙品，適合收藏、寄送與裝飾手帳。\",\"picture\":\"/uploads/vendors/7/8e419bdaa7b34fe6b05107fd458763ca.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2016,
+        "ApplicationNo": "APP2610202016",
+        "MarketID": 1041,
+        "VendorID": 13,
+        "CategoryID": 9,
+        "ProductDescription": "以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "本場同類型品牌已達配置上限，謝謝參與，歡迎報名其他場次。",
+        "ReviewStatus": 2,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"月石飾物\",\"owner\":\"吳美雅\",\"phone\":\"0900000013\",\"email\":\"brand13@example.com\",\"description\":\"以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。\",\"web\":null,\"logo\":\"/uploads/vendors/13/2d7a9c16962740b59fc48907e1c1d275.jpg\",\"photos\":[\"/uploads/vendors/13/5e3091da97e54e369825aa6781e29d5e.jpg\",\"/uploads/vendors/13/c83728a8ebdd4129b169491377153d26.jpg\",\"/uploads/vendors/13/8da9a8f9bede4a719231903fafe11df4.jpg\"],\"products\":[{\"name\":\"天然石配色手鍊\",\"price\":480,\"description\":\"依不同天然石搭配色彩，可現場調整尺寸並提供保養說明。\",\"picture\":\"/uploads/vendors/13/137e9593485e469ea4a02bcfd2588a21.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2017,
+        "ApplicationNo": "APP2610202017",
+        "MarketID": 1045,
+        "VendorID": 9,
+        "CategoryID": 2,
+        "ProductDescription": "以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。",
+        "NeedElectricity": true,
+        "ElectricityNote": "使用磨豆機與咖啡設備，預估總功率 1000W，需一般插座。",
+        "SpecialRequest": null,
+        "BoothNumber": "A01",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5014,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"浪花咖啡\",\"owner\":\"林子恆\",\"phone\":\"0900000009\",\"email\":\"brand9@example.com\",\"description\":\"以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。\",\"web\":null,\"logo\":\"/uploads/vendors/9/87602cda1b884560bd92aee1c6564b2a.jpg\",\"photos\":[\"/uploads/vendors/9/6533c974242541de96c4fd69e65dc092.jpg\",\"/uploads/vendors/9/d25933e7b26744e1a0395b966a5b049c.jpg\",\"/uploads/vendors/9/84acfb3a899a4394a8718cb2fb947c46.jpg\"],\"products\":[{\"name\":\"經典美式咖啡\",\"price\":90,\"description\":\"現磨義式濃縮搭配熱水，保留乾淨的咖啡香氣。\",\"picture\":\"/uploads/vendors/9/518d0a6fb19340ae8a0cf9d741d17e8d.jpg\"},{\"name\":\"卡布奇諾\",\"price\":120,\"description\":\"義式濃縮與鮮奶、綿密奶泡搭配，現點現做。\",\"picture\":\"/uploads/vendors/9/7bfd1a44265b4ae2a707e000782c519a.jpg\"},{\"name\":\"奶蓋咖啡\",\"price\":130,\"description\":\"冷萃咖啡搭配微鹹奶蓋，含乳製品，請依個人飲食需求選購。\",\"picture\":\"/uploads/vendors/9/ec33128759724600a1510ff9822967dd.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-9\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"9/demo-application-2017-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2018,
+        "ApplicationNo": "APP2610202018",
+        "MarketID": 1045,
+        "VendorID": 11,
+        "CategoryID": 1,
+        "ProductDescription": "以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A02",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5015,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"日和甜點室\",\"owner\":\"林映彤\",\"phone\":\"0900000011\",\"email\":\"brand11@example.com\",\"description\":\"以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。\",\"web\":null,\"logo\":\"/uploads/vendors/11/c722216895df4572afcca29b579a2089.jpg\",\"photos\":[\"/uploads/vendors/11/f9592f9dbb594bd9894b1d85c3923e10.jpg\",\"/uploads/vendors/11/7a921ae7178c42b6b81983cc780ac66b.jpg\",\"/uploads/vendors/11/4d9b58f263944d98971a911e779436dd.jpg\"],\"products\":[{\"name\":\"草莓大福\",\"price\":80,\"description\":\"新鮮草莓搭配柔軟麻糬，當日製作；建議冷藏並於當日食用。\",\"picture\":\"/uploads/vendors/11/a45b486452bc46f7bbc3ed12b44fbb5c.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-11\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"11/demo-application-2018-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2019,
+        "ApplicationNo": "APP2610202019",
+        "MarketID": 1045,
+        "VendorID": 13,
+        "CategoryID": 9,
+        "ProductDescription": "以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "B01",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5016,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"月石飾物\",\"owner\":\"吳美雅\",\"phone\":\"0900000013\",\"email\":\"brand13@example.com\",\"description\":\"以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。\",\"web\":null,\"logo\":\"/uploads/vendors/13/2d7a9c16962740b59fc48907e1c1d275.jpg\",\"photos\":[\"/uploads/vendors/13/5e3091da97e54e369825aa6781e29d5e.jpg\",\"/uploads/vendors/13/c83728a8ebdd4129b169491377153d26.jpg\",\"/uploads/vendors/13/8da9a8f9bede4a719231903fafe11df4.jpg\"],\"products\":[{\"name\":\"天然石配色手鍊\",\"price\":480,\"description\":\"依不同天然石搭配色彩，可現場調整尺寸並提供保養說明。\",\"picture\":\"/uploads/vendors/13/137e9593485e469ea4a02bcfd2588a21.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2020,
+        "ApplicationNo": "APP2610202020",
+        "MarketID": 1047,
+        "VendorID": 9,
+        "CategoryID": 2,
+        "ProductDescription": "以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。",
+        "NeedElectricity": true,
+        "ElectricityNote": "使用磨豆機與咖啡設備，預估總功率 1000W，需一般插座。",
+        "SpecialRequest": null,
+        "BoothNumber": "A01",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5017,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"浪花咖啡\",\"owner\":\"林子恆\",\"phone\":\"0900000009\",\"email\":\"brand9@example.com\",\"description\":\"以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。\",\"web\":null,\"logo\":\"/uploads/vendors/9/87602cda1b884560bd92aee1c6564b2a.jpg\",\"photos\":[\"/uploads/vendors/9/6533c974242541de96c4fd69e65dc092.jpg\",\"/uploads/vendors/9/d25933e7b26744e1a0395b966a5b049c.jpg\",\"/uploads/vendors/9/84acfb3a899a4394a8718cb2fb947c46.jpg\"],\"products\":[{\"name\":\"經典美式咖啡\",\"price\":90,\"description\":\"現磨義式濃縮搭配熱水，保留乾淨的咖啡香氣。\",\"picture\":\"/uploads/vendors/9/518d0a6fb19340ae8a0cf9d741d17e8d.jpg\"},{\"name\":\"卡布奇諾\",\"price\":120,\"description\":\"義式濃縮與鮮奶、綿密奶泡搭配，現點現做。\",\"picture\":\"/uploads/vendors/9/7bfd1a44265b4ae2a707e000782c519a.jpg\"},{\"name\":\"奶蓋咖啡\",\"price\":130,\"description\":\"冷萃咖啡搭配微鹹奶蓋，含乳製品，請依個人飲食需求選購。\",\"picture\":\"/uploads/vendors/9/ec33128759724600a1510ff9822967dd.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-9\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"9/demo-application-2020-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2021,
+        "ApplicationNo": "APP2610202021",
+        "MarketID": 1047,
+        "VendorID": 10,
+        "CategoryID": 13,
+        "ProductDescription": "以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A02",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5018,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"木木手作\",\"owner\":\"陳柏言\",\"phone\":\"0900000010\",\"email\":\"brand10@example.com\",\"description\":\"以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。\",\"web\":null,\"logo\":\"/uploads/vendors/10/918b7a7d6b094f4bb767b4194cf076ef.jpg\",\"photos\":[\"/uploads/vendors/10/44ea4f8ee96a4dd28db8a0491e995618.jpg\",\"/uploads/vendors/10/431351306d644d8781cc64d7acd8b64e.jpg\",\"/uploads/vendors/10/175c8fd4b2af43b3a7c9c4d914faf1de.jpg\"],\"products\":[{\"name\":\"手作帆布提袋\",\"price\":380,\"description\":\"厚實帆布製作的日常提袋，可收納書本與隨身用品。\",\"picture\":\"/uploads/vendors/10/beffee3b1e364d4eb3369b656c12bdf5.jpg\"},{\"name\":\"黃金葛桌上盆栽\",\"price\":280,\"description\":\"適合室內明亮散射光，附簡明照護說明。\",\"picture\":\"/uploads/vendors/10/014bb0b2f29c41a080c9231d6eac3a5d.jpg\"},{\"name\":\"陶製小獸擺飾\",\"price\":680,\"description\":\"手作陶器，表面紋理與釉色各有差異，適合作為桌上裝飾。\",\"picture\":\"/uploads/vendors/10/dcdda68b85114f599d0c500d34684e3f.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2022,
+        "ApplicationNo": "APP2610202022",
+        "MarketID": 1047,
+        "VendorID": 11,
+        "CategoryID": 1,
+        "ProductDescription": "以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A03",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5019,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"日和甜點室\",\"owner\":\"林映彤\",\"phone\":\"0900000011\",\"email\":\"brand11@example.com\",\"description\":\"以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。\",\"web\":null,\"logo\":\"/uploads/vendors/11/c722216895df4572afcca29b579a2089.jpg\",\"photos\":[\"/uploads/vendors/11/f9592f9dbb594bd9894b1d85c3923e10.jpg\",\"/uploads/vendors/11/7a921ae7178c42b6b81983cc780ac66b.jpg\",\"/uploads/vendors/11/4d9b58f263944d98971a911e779436dd.jpg\"],\"products\":[{\"name\":\"草莓大福\",\"price\":80,\"description\":\"新鮮草莓搭配柔軟麻糬，當日製作；建議冷藏並於當日食用。\",\"picture\":\"/uploads/vendors/11/a45b486452bc46f7bbc3ed12b44fbb5c.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-11\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"11/demo-application-2022-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2023,
+        "ApplicationNo": "APP2610202023",
+        "MarketID": 1047,
+        "VendorID": 13,
+        "CategoryID": 9,
+        "ProductDescription": "以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A04",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5020,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"月石飾物\",\"owner\":\"吳美雅\",\"phone\":\"0900000013\",\"email\":\"brand13@example.com\",\"description\":\"以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。\",\"web\":null,\"logo\":\"/uploads/vendors/13/2d7a9c16962740b59fc48907e1c1d275.jpg\",\"photos\":[\"/uploads/vendors/13/5e3091da97e54e369825aa6781e29d5e.jpg\",\"/uploads/vendors/13/c83728a8ebdd4129b169491377153d26.jpg\",\"/uploads/vendors/13/8da9a8f9bede4a719231903fafe11df4.jpg\"],\"products\":[{\"name\":\"天然石配色手鍊\",\"price\":480,\"description\":\"依不同天然石搭配色彩，可現場調整尺寸並提供保養說明。\",\"picture\":\"/uploads/vendors/13/137e9593485e469ea4a02bcfd2588a21.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2024,
+        "ApplicationNo": "APP2610202024",
+        "MarketID": 1047,
+        "VendorID": 14,
+        "CategoryID": 10,
+        "ProductDescription": "從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": "A05",
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5021,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"紙上散步\",\"owner\":\"周以晴\",\"phone\":\"0900000014\",\"email\":\"brand14@example.com\",\"description\":\"從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。\",\"web\":null,\"logo\":\"/uploads/vendors/14/0617f480311049ef8326bd4a2fa3c201.jpg\",\"photos\":[\"/uploads/vendors/14/0f998b568ce546cdaf37d8cb8d6897bf.jpg\",\"/uploads/vendors/14/ce986eb4e2e14516a93f7399abee83ea.jpg\",\"/uploads/vendors/14/acde44f210f74e71b03f3babfae30898.jpg\"],\"products\":[{\"name\":\"水豚日常插畫貼紙\",\"price\":50,\"description\":\"以水豚為主角的紙品設計，適合手帳、卡片與禮物包裝。\",\"picture\":\"/uploads/vendors/14/3e591baf94cd4169a5d4756688601883.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2025,
+        "ApplicationNo": "APP2610202025",
+        "MarketID": 1048,
+        "VendorID": 12,
+        "CategoryID": 2,
+        "ProductDescription": "專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。",
+        "NeedElectricity": true,
+        "ElectricityNote": "使用磨豆機與咖啡設備，預估總功率 1000W，需一般插座。",
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5022,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"山霧手沖\",\"owner\":\"許承霖\",\"phone\":\"0900000012\",\"email\":\"brand12@example.com\",\"description\":\"專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。\",\"web\":null,\"logo\":\"/uploads/vendors/12/41d7d042efc44e4c8349c98237bcbeea.jpg\",\"photos\":[\"/uploads/vendors/12/64677dc824b8443ca2373a7844242561.jpg\",\"/uploads/vendors/12/86e29f9252d64819b88630580fd85507.jpg\",\"/uploads/vendors/12/ebcd1cb136e445398039d13b99a40381.jpg\"],\"products\":[{\"name\":\"鮮奶拿鐵\",\"price\":110,\"description\":\"濃縮咖啡與鮮奶調製，口感滑順，含乳製品。\",\"picture\":\"/uploads/vendors/12/7b0fd01054d34014b1a6c86f61e696c8.jpg\"},{\"name\":\"山霧美式咖啡\",\"price\":80,\"description\":\"現場沖煮的經典黑咖啡，可選冰飲或熱飲。\",\"picture\":\"/uploads/vendors/12/838bb2f0db924f46bf42d9c5c6bf9412.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-12\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"咖啡茶飲與軟性飲料\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"12/demo-application-2025-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2026,
+        "ApplicationNo": "APP2610202026",
+        "MarketID": 1048,
+        "VendorID": 7,
+        "CategoryID": 10,
+        "ProductDescription": "以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "本場同類型品牌已達配置上限，謝謝參與，歡迎報名其他場次。",
+        "ReviewStatus": 2,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": null,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"棉花熊插畫工作室\",\"owner\":\"陳予安\",\"phone\":\"0900000007\",\"email\":\"brand7@example.com\",\"description\":\"以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。\",\"web\":null,\"logo\":\"/uploads/vendors/7/c31494612f084ababa110872bbc4bfd8.jpg\",\"photos\":[\"/uploads/vendors/7/90d5890ea98e4f6bb9b2d4d8fcf33430.jpg\",\"/uploads/vendors/7/11a3ac762bb44e8a8d039cb9ab233a91.jpg\",\"/uploads/vendors/7/f3a7bf88d03f4b35a4e7b047dc66509f.jpg\"],\"products\":[{\"name\":\"海邊散步插畫明信片\",\"price\":60,\"description\":\"棉花熊旅行系列紙品，適合收藏、寄送與裝飾手帳。\",\"picture\":\"/uploads/vendors/7/8e419bdaa7b34fe6b05107fd458763ca.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      },
+      {
+        "VendorApplicationID": 2027,
+        "ApplicationNo": "APP2610202027",
+        "MarketID": 1049,
+        "VendorID": 11,
+        "CategoryID": 1,
+        "ProductDescription": "以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5023,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"日和甜點室\",\"owner\":\"林映彤\",\"phone\":\"0900000011\",\"email\":\"brand11@example.com\",\"description\":\"以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。\",\"web\":null,\"logo\":\"/uploads/vendors/11/c722216895df4572afcca29b579a2089.jpg\",\"photos\":[\"/uploads/vendors/11/f9592f9dbb594bd9894b1d85c3923e10.jpg\",\"/uploads/vendors/11/7a921ae7178c42b6b81983cc780ac66b.jpg\",\"/uploads/vendors/11/4d9b58f263944d98971a911e779436dd.jpg\"],\"products\":[{\"name\":\"草莓大福\",\"price\":80,\"description\":\"新鮮草莓搭配柔軟麻糬，當日製作；建議冷藏並於當日食用。\",\"picture\":\"/uploads/vendors/11/a45b486452bc46f7bbc3ed12b44fbb5c.jpg\"}],\"documents\":[{\"documentTypeId\":1,\"name\":\"食品業者登錄\",\"description\":\"食品業者登錄字號（食品販售依法必須登錄）\",\"needNumber\":true,\"needExpiry\":false,\"isRequired\":true,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"uploaded\",\"documentNo\":\"DEMO-FOOD-11\",\"expiryDate\":null,\"uploadedTime\":\"2026-10-20T08:00:00\",\"fileName\":\"食品業者登錄_展示範本.pdf\",\"fileType\":\"pdf\",\"fileUrl\":null},{\"documentTypeId\":2,\"name\":\"健康檢查證明\",\"description\":\"公立醫院體檢表，通常包含胸部 X 光、A 型肝炎檢查\",\"needNumber\":false,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null},{\"documentTypeId\":3,\"name\":\"產品責任險投保證明\",\"description\":\"產品責任保險的保單\",\"needNumber\":true,\"needExpiry\":true,\"isRequired\":false,\"categories\":[\"手作甜點與烘焙\"],\"status\":\"missing\",\"documentNo\":null,\"expiryDate\":null,\"uploadedTime\":null,\"fileName\":null,\"fileType\":null,\"fileUrl\":null}],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{\"1\":\"11/demo-application-2027-document-1.pdf\"}}"
+      },
+      {
+        "VendorApplicationID": 2028,
+        "ApplicationNo": "APP2610202028",
+        "MarketID": 1049,
+        "VendorID": 14,
+        "CategoryID": 10,
+        "ProductDescription": "從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。",
+        "NeedElectricity": false,
+        "ElectricityNote": null,
+        "SpecialRequest": null,
+        "BoothNumber": null,
+        "ReviewNote": "品牌內容與招募類別相符，資料齊全。",
+        "ReviewStatus": 1,
+        "ReviewTime": "2026-10-20T10:00:00",
+        "IsRead": true,
+        "PaymentID": 5024,
+        "CreatedTime": "2026-10-20T09:00:00",
+        "UpdatedTime": "2026-10-20T10:00:00",
+        "SubmittedSnapshot": "{\"brand\":\"紙上散步\",\"owner\":\"周以晴\",\"phone\":\"0900000014\",\"email\":\"brand14@example.com\",\"description\":\"從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。\",\"web\":null,\"logo\":\"/uploads/vendors/14/0617f480311049ef8326bd4a2fa3c201.jpg\",\"photos\":[\"/uploads/vendors/14/0f998b568ce546cdaf37d8cb8d6897bf.jpg\",\"/uploads/vendors/14/ce986eb4e2e14516a93f7399abee83ea.jpg\",\"/uploads/vendors/14/acde44f210f74e71b03f3babfae30898.jpg\"],\"products\":[{\"name\":\"水豚日常插畫貼紙\",\"price\":50,\"description\":\"以水豚為主角的紙品設計，適合手帳、卡片與禮物包裝。\",\"picture\":\"/uploads/vendors/14/3e591baf94cd4169a5d4756688601883.jpg\"}],\"documents\":[],\"snapshotTime\":\"2026-10-20T09:00:00\",\"backfilled\":false,\"fileKeys\":{}}"
+      }
+    ],
+    "VendorCategories": [
+      {
+        "VendorID": 7,
+        "CategoryID": 10,
+        "CreatedTime": "2026-10-07T13:22:28.167"
+      },
+      {
+        "VendorID": 9,
+        "CategoryID": 2,
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "VendorID": 10,
+        "CategoryID": 13,
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "VendorID": 10,
+        "CategoryID": 14,
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "VendorID": 10,
+        "CategoryID": 23,
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "VendorID": 11,
+        "CategoryID": 1,
+        "CreatedTime": "2026-10-19T21:53:43.247"
+      },
+      {
+        "VendorID": 12,
+        "CategoryID": 2,
+        "CreatedTime": "2026-10-19T22:02:08.230"
+      },
+      {
+        "VendorID": 13,
+        "CategoryID": 9,
+        "CreatedTime": "2026-10-19T22:11:21.870"
+      },
+      {
+        "VendorID": 14,
+        "CategoryID": 10,
+        "CreatedTime": "2026-10-19T22:14:56.543"
+      }
+    ],
+    "VendorDocuments": [
+      {
+        "VendorDocumentID": 2009,
+        "VendorID": 9,
+        "DocumentType": "食品業者登錄",
+        "DocumentName": "食品業者登錄_展示範本.pdf",
+        "DocumentPicture": "9/demo-food-registration.pdf",
+        "ExpiryDate": null,
+        "VerificationStatus": 0,
+        "StaffID": null,
+        "CreatedTime": "2026-10-20T08:00:00",
+        "DocumentTypeID": 1,
+        "DocumentNo": "DEMO-FOOD-9"
+      },
+      {
+        "VendorDocumentID": 2011,
+        "VendorID": 11,
+        "DocumentType": "食品業者登錄",
+        "DocumentName": "食品業者登錄_展示範本.pdf",
+        "DocumentPicture": "11/demo-food-registration.pdf",
+        "ExpiryDate": null,
+        "VerificationStatus": 0,
+        "StaffID": null,
+        "CreatedTime": "2026-10-20T08:00:00",
+        "DocumentTypeID": 1,
+        "DocumentNo": "DEMO-FOOD-11"
+      },
+      {
+        "VendorDocumentID": 2012,
+        "VendorID": 12,
+        "DocumentType": "食品業者登錄",
+        "DocumentName": "食品業者登錄_展示範本.pdf",
+        "DocumentPicture": "12/demo-food-registration.pdf",
+        "ExpiryDate": null,
+        "VerificationStatus": 0,
+        "StaffID": null,
+        "CreatedTime": "2026-10-20T08:00:00",
+        "DocumentTypeID": 1,
+        "DocumentNo": "DEMO-FOOD-12"
+      }
+    ],
+    "VendorEvents": [
+      {
+        "VendorEventID": 2001,
+        "VendorID": 9,
+        "Title": "信義週末咖啡快閃",
+        "EventDate": "2026-11-08",
+        "StartTime": "11:00:00",
+        "EndTime": "17:00:00",
+        "City": "臺北市",
+        "District": "信義區",
+        "Address": "合作選物店前庭",
+        "Note": "平台外合作行程，實際安排以品牌公告為準。",
+        "IsNotified": true,
+        "IsCancelled": false,
+        "CancelReason": null,
+        "CancelledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "UpdatedTime": null
+      },
+      {
+        "VendorEventID": 2002,
+        "VendorID": 10,
+        "Title": "木木手作體驗日",
+        "EventDate": "2026-11-07",
+        "StartTime": "11:00:00",
+        "EndTime": "17:00:00",
+        "City": "臺中市",
+        "District": "西區",
+        "Address": "合作工作室",
+        "Note": "平台外合作行程，實際安排以品牌公告為準。",
+        "IsNotified": true,
+        "IsCancelled": false,
+        "CancelReason": null,
+        "CancelledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "UpdatedTime": null
+      },
+      {
+        "VendorEventID": 2003,
+        "VendorID": 14,
+        "Title": "紙品交流小聚",
+        "EventDate": "2026-11-01",
+        "StartTime": "11:00:00",
+        "EndTime": "17:00:00",
+        "City": "臺南市",
+        "District": "中西區",
+        "Address": "合作書店",
+        "Note": "平台外合作行程，實際安排以品牌公告為準。",
+        "IsNotified": true,
+        "IsCancelled": false,
+        "CancelReason": null,
+        "CancelledTime": null,
+        "CreatedTime": "2026-10-22T09:00:00",
+        "UpdatedTime": null
+      },
+      {
+        "VendorEventID": 2004,
+        "VendorID": 12,
+        "Title": "山霧咖啡試飲會",
+        "EventDate": "2026-11-07",
+        "StartTime": "11:00:00",
+        "EndTime": "17:00:00",
+        "City": "高雄市",
+        "District": "鹽埕區",
+        "Address": "合作咖啡空間",
+        "Note": "平台外合作行程，實際安排以品牌公告為準。",
+        "IsNotified": true,
+        "IsCancelled": true,
+        "CancelReason": "合作場地臨時整修，另行公告新日期。",
+        "CancelledTime": "2026-10-23T10:00:00",
+        "CreatedTime": "2026-10-22T09:00:00",
+        "UpdatedTime": null
+      }
+    ],
+    "VendorImages": [
+      {
+        "VendorImageID": 43,
+        "VendorID": 7,
+        "ImageUrl": "/uploads/vendors/7/90d5890ea98e4f6bb9b2d4d8fcf33430.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-07T13:22:28.167"
+      },
+      {
+        "VendorImageID": 44,
+        "VendorID": 7,
+        "ImageUrl": "/uploads/vendors/7/11a3ac762bb44e8a8d039cb9ab233a91.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-07T13:22:28.167"
+      },
+      {
+        "VendorImageID": 45,
+        "VendorID": 7,
+        "ImageUrl": "/uploads/vendors/7/f3a7bf88d03f4b35a4e7b047dc66509f.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-07T13:22:28.167"
+      },
+      {
+        "VendorImageID": 46,
+        "VendorID": 9,
+        "ImageUrl": "/uploads/vendors/9/6533c974242541de96c4fd69e65dc092.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "VendorImageID": 47,
+        "VendorID": 9,
+        "ImageUrl": "/uploads/vendors/9/d25933e7b26744e1a0395b966a5b049c.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "VendorImageID": 48,
+        "VendorID": 9,
+        "ImageUrl": "/uploads/vendors/9/84acfb3a899a4394a8718cb2fb947c46.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "VendorImageID": 7,
+        "VendorID": 10,
+        "ImageUrl": "/uploads/vendors/10/44ea4f8ee96a4dd28db8a0491e995618.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "VendorImageID": 8,
+        "VendorID": 10,
+        "ImageUrl": "/uploads/vendors/10/431351306d644d8781cc64d7acd8b64e.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "VendorImageID": 9,
+        "VendorID": 10,
+        "ImageUrl": "/uploads/vendors/10/175c8fd4b2af43b3a7c9c4d914faf1de.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "VendorImageID": 22,
+        "VendorID": 11,
+        "ImageUrl": "/uploads/vendors/11/f9592f9dbb594bd9894b1d85c3923e10.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T21:53:43.247"
+      },
+      {
+        "VendorImageID": 23,
+        "VendorID": 11,
+        "ImageUrl": "/uploads/vendors/11/7a921ae7178c42b6b81983cc780ac66b.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-19T21:53:43.247"
+      },
+      {
+        "VendorImageID": 24,
+        "VendorID": 11,
+        "ImageUrl": "/uploads/vendors/11/4d9b58f263944d98971a911e779436dd.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-19T21:53:43.247"
+      },
+      {
+        "VendorImageID": 25,
+        "VendorID": 12,
+        "ImageUrl": "/uploads/vendors/12/64677dc824b8443ca2373a7844242561.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T22:02:08.230"
+      },
+      {
+        "VendorImageID": 26,
+        "VendorID": 12,
+        "ImageUrl": "/uploads/vendors/12/86e29f9252d64819b88630580fd85507.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-19T22:02:08.230"
+      },
+      {
+        "VendorImageID": 27,
+        "VendorID": 12,
+        "ImageUrl": "/uploads/vendors/12/ebcd1cb136e445398039d13b99a40381.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-19T22:02:08.230"
+      },
+      {
+        "VendorImageID": 31,
+        "VendorID": 13,
+        "ImageUrl": "/uploads/vendors/13/5e3091da97e54e369825aa6781e29d5e.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T22:11:21.870"
+      },
+      {
+        "VendorImageID": 32,
+        "VendorID": 13,
+        "ImageUrl": "/uploads/vendors/13/c83728a8ebdd4129b169491377153d26.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-19T22:11:21.870"
+      },
+      {
+        "VendorImageID": 33,
+        "VendorID": 13,
+        "ImageUrl": "/uploads/vendors/13/8da9a8f9bede4a719231903fafe11df4.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-19T22:11:21.870"
+      },
+      {
+        "VendorImageID": 34,
+        "VendorID": 14,
+        "ImageUrl": "/uploads/vendors/14/0f998b568ce546cdaf37d8cb8d6897bf.jpg",
+        "SortOrder": 1,
+        "CreatedTime": "2026-10-19T22:14:56.543"
+      },
+      {
+        "VendorImageID": 35,
+        "VendorID": 14,
+        "ImageUrl": "/uploads/vendors/14/ce986eb4e2e14516a93f7399abee83ea.jpg",
+        "SortOrder": 2,
+        "CreatedTime": "2026-10-19T22:14:56.543"
+      },
+      {
+        "VendorImageID": 36,
+        "VendorID": 14,
+        "ImageUrl": "/uploads/vendors/14/acde44f210f74e71b03f3babfae30898.jpg",
+        "SortOrder": 3,
+        "CreatedTime": "2026-10-19T22:14:56.543"
+      }
+    ],
+    "VendorMarketAbsences": [
+      {
+        "VendorID": 14,
+        "MarketID": 1041,
+        "Reason": "品牌因個人行程調整，本場臨時取消出攤，已通知主辦方與追蹤會員。",
+        "CreatedTime": "2026-10-23T18:00:00"
+      }
+    ],
+    "VendorMarketFavorites": [
+      {
+        "VendorID": 9,
+        "MarketID": 1038,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 9,
+        "MarketID": 1040,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 9,
+        "MarketID": 1046,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 10,
+        "MarketID": 1038,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 10,
+        "MarketID": 1040,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 11,
+        "MarketID": 1038,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 11,
+        "MarketID": 1041,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 12,
+        "MarketID": 1038,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 12,
+        "MarketID": 1045,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 13,
+        "MarketID": 1040,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 13,
+        "MarketID": 1046,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 14,
+        "MarketID": 1046,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 7,
+        "MarketID": 1040,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 7,
+        "MarketID": 1046,
+        "CreatedTime": "2026-10-21T17:00:00"
+      }
+    ],
+    "VendorOrganizerFollows": [
+      {
+        "VendorID": 7,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 7,
+        "OrganizerID": 9,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 9,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 9,
+        "OrganizerID": 9,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 10,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 10,
+        "OrganizerID": 10,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 11,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 11,
+        "OrganizerID": 9,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 12,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 12,
+        "OrganizerID": 10,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 13,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 13,
+        "OrganizerID": 9,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 14,
+        "OrganizerID": 8,
+        "CreatedTime": "2026-10-21T17:00:00"
+      },
+      {
+        "VendorID": 14,
+        "OrganizerID": 10,
+        "CreatedTime": "2026-10-21T17:00:00"
+      }
+    ],
+    "VendorProducts": [
+      {
+        "ProductID": 23,
+        "VendorID": 7,
+        "ProductName": "海邊散步插畫明信片",
+        "UnitPrice": 60,
+        "ProductPicture": "/uploads/vendors/7/8e419bdaa7b34fe6b05107fd458763ca.jpg",
+        "ProductDescription": "棉花熊旅行系列紙品，適合收藏、寄送與裝飾手帳。",
+        "CreatedTime": "2026-10-07T13:22:28.167"
+      },
+      {
+        "ProductID": 11,
+        "VendorID": 9,
+        "ProductName": "經典美式咖啡",
+        "UnitPrice": 90,
+        "ProductPicture": "/uploads/vendors/9/518d0a6fb19340ae8a0cf9d741d17e8d.jpg",
+        "ProductDescription": "現磨義式濃縮搭配熱水，保留乾淨的咖啡香氣。",
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "ProductID": 12,
+        "VendorID": 9,
+        "ProductName": "卡布奇諾",
+        "UnitPrice": 120,
+        "ProductPicture": "/uploads/vendors/9/7bfd1a44265b4ae2a707e000782c519a.jpg",
+        "ProductDescription": "義式濃縮與鮮奶、綿密奶泡搭配，現點現做。",
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "ProductID": 13,
+        "VendorID": 9,
+        "ProductName": "奶蓋咖啡",
+        "UnitPrice": 130,
+        "ProductPicture": "/uploads/vendors/9/ec33128759724600a1510ff9822967dd.jpg",
+        "ProductDescription": "冷萃咖啡搭配微鹹奶蓋，含乳製品，請依個人飲食需求選購。",
+        "CreatedTime": "2026-10-19T16:15:29.933"
+      },
+      {
+        "ProductID": 14,
+        "VendorID": 10,
+        "ProductName": "手作帆布提袋",
+        "UnitPrice": 380,
+        "ProductPicture": "/uploads/vendors/10/beffee3b1e364d4eb3369b656c12bdf5.jpg",
+        "ProductDescription": "厚實帆布製作的日常提袋，可收納書本與隨身用品。",
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "ProductID": 15,
+        "VendorID": 10,
+        "ProductName": "黃金葛桌上盆栽",
+        "UnitPrice": 280,
+        "ProductPicture": "/uploads/vendors/10/014bb0b2f29c41a080c9231d6eac3a5d.jpg",
+        "ProductDescription": "適合室內明亮散射光，附簡明照護說明。",
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "ProductID": 16,
+        "VendorID": 10,
+        "ProductName": "陶製小獸擺飾",
+        "UnitPrice": 680,
+        "ProductPicture": "/uploads/vendors/10/dcdda68b85114f599d0c500d34684e3f.jpg",
+        "ProductDescription": "手作陶器，表面紋理與釉色各有差異，適合作為桌上裝飾。",
+        "CreatedTime": "2026-10-19T16:27:50.437"
+      },
+      {
+        "ProductID": 17,
+        "VendorID": 11,
+        "ProductName": "草莓大福",
+        "UnitPrice": 80,
+        "ProductPicture": "/uploads/vendors/11/a45b486452bc46f7bbc3ed12b44fbb5c.jpg",
+        "ProductDescription": "新鮮草莓搭配柔軟麻糬，當日製作；建議冷藏並於當日食用。",
+        "CreatedTime": "2026-10-19T21:53:43.247"
+      },
+      {
+        "ProductID": 18,
+        "VendorID": 12,
+        "ProductName": "鮮奶拿鐵",
+        "UnitPrice": 110,
+        "ProductPicture": "/uploads/vendors/12/7b0fd01054d34014b1a6c86f61e696c8.jpg",
+        "ProductDescription": "濃縮咖啡與鮮奶調製，口感滑順，含乳製品。",
+        "CreatedTime": "2026-10-19T22:02:08.230"
+      },
+      {
+        "ProductID": 19,
+        "VendorID": 12,
+        "ProductName": "山霧美式咖啡",
+        "UnitPrice": 80,
+        "ProductPicture": "/uploads/vendors/12/838bb2f0db924f46bf42d9c5c6bf9412.jpg",
+        "ProductDescription": "現場沖煮的經典黑咖啡，可選冰飲或熱飲。",
+        "CreatedTime": "2026-10-19T22:02:08.230"
+      },
+      {
+        "ProductID": 20,
+        "VendorID": 13,
+        "ProductName": "天然石配色手鍊",
+        "UnitPrice": 480,
+        "ProductPicture": "/uploads/vendors/13/137e9593485e469ea4a02bcfd2588a21.jpg",
+        "ProductDescription": "依不同天然石搭配色彩，可現場調整尺寸並提供保養說明。",
+        "CreatedTime": "2026-10-19T22:11:21.870"
+      },
+      {
+        "ProductID": 21,
+        "VendorID": 14,
+        "ProductName": "水豚日常插畫貼紙",
+        "UnitPrice": 50,
+        "ProductPicture": "/uploads/vendors/14/3e591baf94cd4169a5d4756688601883.jpg",
+        "ProductDescription": "以水豚為主角的紙品設計，適合手帳、卡片與禮物包裝。",
+        "CreatedTime": "2026-10-19T22:14:56.543"
+      }
+    ],
+    "VendorRecords": [
+      {
+        "VendorRecordID": 2001,
+        "VendorID": 9,
+        "MarketID": 1047,
+        "AttendanceStatus": 1,
+        "ViolationRecord": null,
+        "VendorRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "VendorRecordID": 2002,
+        "VendorID": 10,
+        "MarketID": 1047,
+        "AttendanceStatus": 1,
+        "ViolationRecord": null,
+        "VendorRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "VendorRecordID": 2003,
+        "VendorID": 11,
+        "MarketID": 1047,
+        "AttendanceStatus": 1,
+        "ViolationRecord": null,
+        "VendorRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "VendorRecordID": 2004,
+        "VendorID": 13,
+        "MarketID": 1047,
+        "AttendanceStatus": 1,
+        "ViolationRecord": null,
+        "VendorRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      },
+      {
+        "VendorRecordID": 2005,
+        "VendorID": 14,
+        "MarketID": 1047,
+        "AttendanceStatus": 1,
+        "ViolationRecord": null,
+        "VendorRating": 5,
+        "IsBlackListed": false,
+        "BlackListedReason": null,
+        "CreatedTime": "2026-10-24T07:00:00"
+      }
+    ],
+    "Vendors": [
+      {
+        "VendorID": 7,
+        "AccountID": 36,
+        "RoleID": 6,
+        "VendorName": "棉花熊插畫工作室",
+        "ContactName": "陳予安",
+        "ContactPhone": "0900000007",
+        "Email": "brand7@example.com",
+        "Description": "以柔和色彩描繪旅行與日常，提供插畫明信片、貼紙及紙品。紙品採少量印製，歡迎現場挑選喜歡的圖案。",
+        "LogoImage": "/uploads/vendors/7/c31494612f084ababa110872bbc4bfd8.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-07T13:22:28.167",
+        "CategoryID": 10
+      },
+      {
+        "VendorID": 9,
+        "AccountID": 39,
+        "RoleID": 6,
+        "VendorName": "浪花咖啡",
+        "ContactName": "林子恆",
+        "ContactPhone": "0900000009",
+        "Email": "brand9@example.com",
+        "Description": "以現磨咖啡陪伴週末散步，提供美式、拿鐵與手沖單品。歡迎自備杯，品嚐不同產區的風味。",
+        "LogoImage": "/uploads/vendors/9/87602cda1b884560bd92aee1c6564b2a.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T16:15:29.933",
+        "CategoryID": 2
+      },
+      {
+        "VendorID": 10,
+        "AccountID": 40,
+        "RoleID": 6,
+        "VendorName": "木木手作",
+        "ContactName": "陳柏言",
+        "ContactPhone": "0900000010",
+        "Email": "brand10@example.com",
+        "Description": "以帆布、陶器與小型植栽打造日常用品。重視材質與耐用性，現場分享作品保養及植栽照護方式。",
+        "LogoImage": "/uploads/vendors/10/918b7a7d6b094f4bb767b4194cf076ef.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T16:27:50.437",
+        "CategoryID": 13
+      },
+      {
+        "VendorID": 11,
+        "AccountID": 44,
+        "RoleID": 6,
+        "VendorName": "日和甜點室",
+        "ContactName": "林映彤",
+        "ContactPhone": "0900000011",
+        "Email": "brand11@example.com",
+        "Description": "以當季水果製作草莓大福與手作甜點，少量備料、當日供應。現場提供保存方式與過敏原說明。",
+        "LogoImage": "/uploads/vendors/11/c722216895df4572afcca29b579a2089.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T21:53:43.247",
+        "CategoryID": 1
+      },
+      {
+        "VendorID": 12,
+        "AccountID": 45,
+        "RoleID": 6,
+        "VendorName": "山霧手沖",
+        "ContactName": "許承霖",
+        "ContactPhone": "0900000012",
+        "Email": "brand12@example.com",
+        "Description": "專注咖啡豆烘焙與現場沖煮，提供美式咖啡與鮮奶拿鐵。以清楚的風味介紹陪你找到喜歡的咖啡。",
+        "LogoImage": "/uploads/vendors/12/41d7d042efc44e4c8349c98237bcbeea.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T22:02:08.230",
+        "CategoryID": 2
+      },
+      {
+        "VendorID": 13,
+        "AccountID": 46,
+        "RoleID": 6,
+        "VendorName": "月石飾物",
+        "ContactName": "吳美雅",
+        "ContactPhone": "0900000013",
+        "Email": "brand13@example.com",
+        "Description": "以天然石與金屬配件製作手鍊及飾物，依材質搭配色彩。提供尺寸調整、材質說明與日常保養建議。",
+        "LogoImage": "/uploads/vendors/13/2d7a9c16962740b59fc48907e1c1d275.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T22:11:21.870",
+        "CategoryID": 9
+      },
+      {
+        "VendorID": 14,
+        "AccountID": 47,
+        "RoleID": 6,
+        "VendorName": "紙上散步",
+        "ContactName": "周以晴",
+        "ContactPhone": "0900000014",
+        "Email": "brand14@example.com",
+        "Description": "從動物與日常小事發想插畫紙品，提供水豚主題貼紙與明信片。希望讓手帳與每一封問候多一點溫度。",
+        "LogoImage": "/uploads/vendors/14/0617f480311049ef8326bd4a2fa3c201.jpg",
+        "VendorWeb": null,
+        "TaxID": null,
+        "CreatedTime": "2026-10-19T22:14:56.543",
+        "CategoryID": 10
+      }
+    ]
+  },
+  "AssetPaths": [
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\9\\demo-food-registration.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\11\\demo-food-registration.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\12\\demo-food-registration.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1038-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1039-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1040-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1041-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1042-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1043-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1044-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1045-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1046-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1047-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1048-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\wwwroot\\uploads\\demo\\market-1049-booths.svg",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\11\\demo-application-2001-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\12\\demo-application-2002-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\11\\demo-application-2009-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\9\\demo-application-2011-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\12\\demo-application-2012-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\9\\demo-application-2017-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\11\\demo-application-2018-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\9\\demo-application-2020-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\11\\demo-application-2022-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\12\\demo-application-2025-document-1.pdf",
+    "C:\\Users\\USER\\Desktop\\期末後台\\prjMarketPie\\App_Data\\vendor-documents\\11\\demo-application-2027-document-1.pdf"
+  ],
+  "Summary": {
+    "AccountSuspensions": 1,
+    "CategoryRequiredDocuments": 22,
+    "ListingCreditUsages": 11,
+    "ListingPlanPurchases": 4,
+    "ListingPlans": 4,
+    "LogInLogs": 0,
+    "MarketAnnouncements": 5,
+    "MarketBooths": 175,
+    "MarketCategories": 61,
+    "MarketChangeRequests": 1,
+    "MarketImages": 12,
+    "MarketPromotions": 3,
+    "Markets": 12,
+    "MarketSchedules": 18,
+    "MemberBrandFollows": 8,
+    "MemberMarketFavorites": 7,
+    "Members": 4,
+    "Notifications": 29,
+    "OrganizerRecords": 5,
+    "Organizers": 4,
+    "Payments": 27,
+    "PromotionPlans": 4,
+    "Staffs": 3,
+    "SupportTickets": 5,
+    "SystemAnnouncements": 3,
+    "VendorAnnouncements": 3,
+    "VendorApplications": 28,
+    "VendorCategories": 9,
+    "VendorDocuments": 3,
+    "VendorEvents": 4,
+    "VendorImages": 21,
+    "VendorMarketAbsences": 1,
+    "VendorMarketFavorites": 14,
+    "VendorOrganizerFollows": 14,
+    "VendorProducts": 12,
+    "VendorRecords": 5,
+    "Vendors": 7
+  }
+}

@@ -1,0 +1,252 @@
+
+@model prjMarketPie.ViewModels.ListingPlan.CListingPlanDetailsViewModel
+
+@{
+    ViewData["Title"] = "查看刊登方案";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminListingPlanDetails.css"
+      asp-append-version="true" />
+
+<div class="listing-plan-details-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="listing-plan-details-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "查看刊登方案",
+                Subtitle: "查看市集刊登方案的詳細資料與建立、修改紀錄"
+            )
+        )
+
+    </div>
+
+    @* ========================================
+       方案詳細資料卡片
+    ======================================== *@
+
+    <section class="listing-plan-details-card">
+
+        @* 卡片標題及右上狀態 *@
+
+        <div class="listing-plan-details-card-header">
+
+            <div class="listing-plan-details-section-heading">
+
+                <span class="listing-plan-details-section-mark"></span>
+
+                <h2>市集刊登方案詳細資料</h2>
+
+            </div>
+
+            @if (Model.IsActive)
+            {
+                <span class="listing-plan-details-status status-active">
+
+                    <span class="listing-plan-details-status-dot"></span>
+
+                    啟用
+
+                </span>
+            }
+            else
+            {
+                <span class="listing-plan-details-status status-inactive">
+
+                    <span class="listing-plan-details-status-dot"></span>
+
+                    停用
+
+                </span>
+            }
+
+        </div>
+
+        <div class="listing-plan-details-card-body">
+
+            @* ========================================
+               第一行：四個主要欄位
+            ======================================== *@
+
+            <dl class="listing-plan-details-main-grid">
+
+                @* 方案名稱 *@
+
+                <div class="listing-plan-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PlanName)
+                    </dt>
+
+                    <dd class="listing-plan-details-plan-name">
+                        @Html.DisplayFor(model => model.PlanName)
+                    </dd>
+
+                </div>
+
+                @* 方案價格 *@
+
+                <div class="listing-plan-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Price)
+                    </dt>
+
+                    <dd class="listing-plan-details-price">
+                        @Model.Price.ToString("C0")
+                    </dd>
+
+                </div>
+
+                @* 刊登額度 *@
+
+                <div class="listing-plan-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ListingQuota)
+                    </dt>
+
+                    <dd>
+
+                        <span class="listing-plan-details-number">
+                            @Html.DisplayFor(model => model.ListingQuota)
+                        </span>
+
+                        <span class="listing-plan-details-unit">
+                            場
+                        </span>
+
+                    </dd>
+
+                </div>
+
+                @* 有效月數 *@
+
+                <div class="listing-plan-details-info-item">
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ValidMonths)
+                    </dt>
+
+                    <dd>
+
+                        <span class="listing-plan-details-number">
+                            @Html.DisplayFor(model => model.ValidMonths)
+                        </span>
+
+                        <span class="listing-plan-details-unit">
+                            個月
+                        </span>
+
+                    </dd>
+
+                </div>
+
+            </dl>
+
+            @* ========================================
+               方案說明：獨立一行
+            ======================================== *@
+
+            <div class="listing-plan-details-description-section">
+
+                <h3>
+                    @Html.DisplayNameFor(model => model.Description)
+                </h3>
+
+                <div class="listing-plan-details-description">
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        @Model.Description
+                    }
+                    else
+                    {
+                        <span class="listing-plan-details-empty-text">
+                            尚未填寫方案說明
+                        </span>
+                    }
+
+                </div>
+
+            </div>
+
+            @* ========================================
+               時間資訊
+               建立時間與最後修改時間各自一行
+            ======================================== *@
+
+            <div class="listing-plan-details-time-section">
+
+                <div class="listing-plan-details-time-row">
+
+                    <span class="listing-plan-details-time-label">
+
+                        <i class="bi bi-calendar-plus"></i>
+
+                        @Html.DisplayNameFor(model => model.CreatedTime)
+
+                    </span>
+
+                    <span class="listing-plan-details-time-value">
+                        @Html.DisplayFor(model => model.CreatedTime)
+                    </span>
+
+                </div>
+
+                <div class="listing-plan-details-time-row">
+
+                    <span class="listing-plan-details-time-label">
+
+                        <i class="bi bi-clock-history"></i>
+
+                        @Html.DisplayNameFor(model => model.UpdatedTime)
+
+                    </span>
+
+                    <span class="listing-plan-details-time-value">
+                        @Html.DisplayFor(model => model.UpdatedTime)
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    @* ========================================
+       底部操作按鈕
+    ======================================== *@
+
+    <div class="listing-plan-details-actions">
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.ListingPlanId"
+           class="listing-plan-details-edit-btn">
+
+            <i class="bi bi-pencil-square"></i>
+
+            編輯方案
+
+        </a>
+
+        <a asp-action="Index"
+           class="listing-plan-details-back-btn">
+
+            <i class="bi bi-arrow-left"></i>
+
+            返回方案列表
+
+        </a>
+
+    </div>
+
+</div>

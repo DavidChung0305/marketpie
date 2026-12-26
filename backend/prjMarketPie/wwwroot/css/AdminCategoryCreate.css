@@ -1,0 +1,474 @@
+﻿
+/* ========================================
+   市集派 - 後台新增分類
+   AdminCategoryCreate.css
+
+   Light / Dark
+======================================== */
+
+/* ========================================
+   淺色模式變數
+======================================== */
+
+.category-create-page {
+    --create-orange: #AA5234;
+    --create-orange-dark: #8F4128;
+    --create-brown: #392F29;
+    --create-muted: #675B50;
+    --create-border: #E8DED2;
+    --create-card: #FFFDFB;
+    --create-input: #FFFCF8;
+    --create-input-border: #BDA18B;
+    --create-input-text: #392F29;
+    --create-placeholder: #78695D;
+    --create-label: #514036;
+    --create-focus: rgba(170, 82, 52, .20);
+    --create-button-text: #FFFFFF;
+    --create-readonly: #FFF9F2;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--create-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .category-create-page *,
+    .category-create-page *::before,
+    .category-create-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式變數
+======================================== */
+
+[data-bs-theme="dark"] .category-create-page {
+    --create-orange: #E3B582;
+    --create-orange-dark: #F0C99E;
+    --create-brown: #F7F1E8;
+    --create-muted: #E1D6C9;
+    --create-border: #71685E;
+    --create-card: #49453F;
+    --create-input: #625A50;
+    --create-input-border: #B59B81;
+    --create-input-text: #FFF8EE;
+    --create-placeholder: #E4D5C5;
+    --create-label: #F0E4D6;
+    --create-focus: rgba(227, 181, 130, .25);
+    --create-button-text: #302F2B;
+    --create-readonly: #565047;
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.category-create-page .category-create-page-header {
+    margin-bottom: 26px;
+}
+
+    .category-create-page .category-create-page-header .mp-page-header {
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   表單
+======================================== */
+
+.category-create-page .category-create-form {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   共用卡片
+======================================== */
+
+.category-create-page .category-create-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    background: var(--create-card);
+    border: 1px solid var(--create-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .category-create-page .category-create-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+======================================== */
+
+.category-create-page .category-create-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--create-border);
+}
+
+.category-create-page .category-create-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.category-create-page .category-create-section-mark {
+    width: 5px;
+    height: 20px;
+    flex: 0 0 5px;
+    border-radius: 6px;
+    background: var(--create-orange);
+}
+
+.category-create-page .category-create-section-heading h2 {
+    margin: 0;
+    color: var(--create-brown);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+/* ========================================
+   卡片內容
+======================================== */
+
+.category-create-page .category-create-card-body {
+    padding: 26px 28px;
+}
+
+/* ========================================
+   分類基本資料
+======================================== */
+
+.category-create-page .category-create-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+}
+
+.category-create-page .category-create-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.category-create-page .category-create-label {
+    margin: 0;
+    color: var(--create-label);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ========================================
+   輸入欄位
+======================================== */
+
+.category-create-page .category-create-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 13px;
+    background: var(--create-input);
+    border: 1.5px solid var(--create-input-border);
+    border-radius: 10px;
+    color: var(--create-input-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+    .category-create-page .category-create-control::placeholder {
+        color: var(--create-placeholder);
+        opacity: 1;
+    }
+
+    .category-create-page .category-create-control:focus {
+        background: var(--create-input);
+        border-color: var(--create-orange);
+        color: var(--create-input-text);
+        box-shadow: 0 0 0 3px var(--create-focus);
+    }
+
+/* ========================================
+   分類描述
+======================================== */
+
+.category-create-page .category-create-textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.75;
+}
+
+/* ========================================
+   啟用狀態
+======================================== */
+
+.category-create-page .category-create-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 48px;
+}
+
+.category-create-page .category-create-status-text {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.category-create-page .category-create-status-title {
+    color: var(--create-brown);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.category-create-page .category-create-status-description {
+    color: var(--create-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.65;
+}
+
+/* ========================================
+   啟用開關
+======================================== */
+
+.category-create-page .category-create-switch-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.category-create-page .category-create-switch.form-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 30px;
+    min-height: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.category-create-page .category-create-switch-input.form-check-input {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    position: relative;
+    float: none;
+    width: 50px;
+    height: 28px;
+    min-width: 50px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #AAA096;
+    border-radius: 30px;
+    background-color: #AAA096;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='white'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 21px 21px;
+    background-position: 3px center;
+    opacity: 1;
+    visibility: visible;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color .2s, background-position .2s, border-color .2s;
+}
+
+    .category-create-page .category-create-switch-input.form-check-input:checked {
+        background-color: #AA5234;
+        border-color: #AA5234;
+        background-position: calc(100% - 3px) center;
+    }
+
+    .category-create-page .category-create-switch-input.form-check-input:focus {
+        box-shadow: 0 0 0 3px var(--create-focus);
+    }
+
+    .category-create-page .category-create-switch-input.form-check-input:focus-visible {
+        outline: 2px solid var(--create-orange);
+        outline-offset: 3px;
+    }
+
+/* ========================================
+   深色模式：啟用開關
+======================================== */
+
+[data-bs-theme="dark"] .category-create-page .category-create-switch-input.form-check-input {
+    background-color: #A79B8F;
+    border-color: #C2B3A5;
+}
+
+    [data-bs-theme="dark"] .category-create-page .category-create-switch-input.form-check-input:checked {
+        background-color: #E3B582;
+        border-color: #F0C99E;
+    }
+
+/* ========================================
+   驗證訊息
+======================================== */
+
+.category-create-page .category-create-validation {
+    margin-bottom: 20px;
+    color: #B84B43;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .category-create-page .category-create-validation:empty {
+        display: none;
+    }
+
+.category-create-page .category-create-field-error {
+    color: #C34F47;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+    .category-create-page .category-create-field-error:empty {
+        display: none;
+    }
+
+[data-bs-theme="dark"] .category-create-page .category-create-validation,
+[data-bs-theme="dark"] .category-create-page .category-create-field-error {
+    color: #FFB8AE;
+}
+
+/* ========================================
+   底部操作按鈕
+======================================== */
+
+.category-create-page .category-create-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+    padding-bottom: 12px;
+}
+
+.category-create-page .category-create-btn-back,
+.category-create-page .category-create-btn-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* 返回列表 */
+
+.category-create-page .category-create-btn-back {
+    background: var(--create-input);
+    border: 1px solid var(--create-input-border);
+    color: var(--create-input-text);
+}
+
+    .category-create-page .category-create-btn-back:hover {
+        background: var(--create-readonly);
+        color: var(--create-brown);
+    }
+
+/* 送出並新增 */
+
+.category-create-page .category-create-btn-save {
+    background: var(--create-orange);
+    border: 1px solid var(--create-orange);
+    color: var(--create-button-text);
+}
+
+    .category-create-page .category-create-btn-save:hover {
+        background: var(--create-orange-dark);
+        border-color: var(--create-orange-dark);
+        color: var(--create-button-text);
+    }
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .category-create-page {
+        padding: 8px 8px 20px;
+    }
+
+        .category-create-page .category-create-card-body {
+            padding: 22px 20px;
+        }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 600px) {
+
+    .category-create-page {
+        padding: 8px 0 20px;
+    }
+
+        .category-create-page .category-create-card {
+            border-radius: 14px;
+        }
+
+        .category-create-page .category-create-card-header {
+            padding: 18px 16px;
+        }
+
+        .category-create-page .category-create-card-body {
+            padding: 20px 16px;
+        }
+
+        .category-create-page .category-create-grid {
+            gap: 18px;
+        }
+
+        .category-create-page .category-create-section-heading h2 {
+            font-size: 16px;
+        }
+
+        .category-create-page .category-create-status-row {
+            gap: 14px;
+        }
+
+        .category-create-page .category-create-actions {
+            gap: 10px;
+        }
+
+        .category-create-page .category-create-btn-back,
+        .category-create-page .category-create-btn-save {
+            flex: 1;
+            padding: 10px 14px;
+        }
+}

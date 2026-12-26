@@ -1,0 +1,395 @@
+
+@model IEnumerable<prjMarketPie.Models.CMarketWrap>
+
+@{
+    ViewData["Title"] = "市集管理";
+
+    var markets = Model?.ToList()
+        ?? new List<prjMarketPie.Models.CMarketWrap>();
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminMarketIndex.css"
+      asp-append-version="true" />
+
+<div class="market-page">
+
+    <!-- 頁面標題 -->
+    <div class="market-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "市集管理",
+                Subtitle: "管理市集刊登、審核狀態與活動資訊"
+            )
+        )
+
+        <div class="market-total">
+            <span>查詢結果</span>
+            <strong>@markets.Count</strong>
+            <span>筆</span>
+        </div>
+
+    </div>
+
+    <!-- 搜尋區 -->
+    <section class="market-card market-search-card">
+
+        <a class="market-search-toggle collapsed"
+           data-bs-toggle="collapse"
+           href="#searchArea"
+           role="button"
+           aria-expanded="false"
+           aria-controls="searchArea">
+
+            <span class="section-heading">
+                <span class="section-mark"></span>
+                <span class="section-title">篩選條件</span>
+            </span>
+
+            <span class="market-collapse-icon">
+                <i class="bi bi-chevron-down"></i>
+            </span>
+
+        </a>
+
+        <div class="collapse" id="searchArea">
+
+            <div class="market-search-content">
+
+                <form asp-action="Index" method="get">
+
+                    <div class="market-search-grid">
+
+                        <!-- 關鍵字 -->
+                        <div class="market-search-field market-keyword-field">
+
+                            <label for="txtKeyword">
+                                關鍵字搜尋
+                            </label>
+
+                            <input id="txtKeyword"
+                                   type="text"
+                                   name="txtKeyword"
+                                   value="@ViewBag.keyword"
+                                   placeholder="市集名稱／主辦單位名稱" />
+
+                        </div>
+
+                        <!-- 城市 -->
+                        <div class="market-search-field">
+
+                            <label for="selectCity">
+                                城市
+                            </label>
+
+                            <select id="selectCity"
+                                    name="selectCity"
+                                    asp-items="@(new SelectList(
+                                        new[]
+                                        {
+                                            "基隆市", "臺北市", "新北市", "桃園市",
+                                            "新竹市", "新竹縣", "苗栗縣", "臺中市",
+                                            "彰化縣", "南投縣", "雲林縣",
+                                            "嘉義市", "嘉義縣", "臺南市",
+                                            "高雄市", "屏東縣", "宜蘭縣",
+                                            "花蓮縣", "臺東縣"
+                                        },
+                                        ViewBag.city
+                                    ))">
+                                <option value="">全部城市</option>
+                            </select>
+
+                        </div>
+
+                        <!-- 審核狀態 -->
+                        <div class="market-search-field">
+
+                            <label for="selectReviewStatus">
+                                審核狀態
+                            </label>
+
+                            <select id="selectReviewStatus"
+                                    name="selectReviewStatus"
+                                    asp-items="@(new SelectList(
+                                        new[]
+                                        {
+                                            new { Value = "1", Text = "待審核" },
+                                            new { Value = "2", Text = "退回修改" },
+                                            new { Value = "3", Text = "審核通過" },
+                                            new { Value = "4", Text = "審核不通過" }
+                                        },
+                                        "Value",
+                                        "Text",
+                                        ViewBag.reviewStatus?.ToString()
+                                    ))">
+                                <option value="">全部</option>
+                            </select>
+
+                        </div>
+
+                        <!-- 活動狀態 -->
+                        <div class="market-search-field">
+
+                            <label for="selectStatus">
+                                活動狀態
+                            </label>
+
+                            <select id="selectStatus"
+                                    name="selectStatus"
+                                    asp-items="@(new SelectList(
+                                        new[]
+                                        {
+                                            new { Value = "0", Text = "尚未上架" },
+                                            new { Value = "1", Text = "已上架" },
+                                            new { Value = "2", Text = "已下架" },
+                                            new { Value = "3", Text = "已過期" },
+                                            new { Value = "4", Text = "強制下架" }
+                                        },
+                                        "Value",
+                                        "Text",
+                                        ViewBag.status?.ToString()
+                                    ))">
+                                <option value="">全部</option>
+                            </select>
+
+                        </div>
+
+                        <!-- 開始日期 -->
+                        <div class="market-search-field">
+
+                            <label for="searchStartDate">
+                                開始日期
+                            </label>
+
+                            <input id="searchStartDate"
+                                   type="date"
+                                   name="searchStartDate"
+                                   value="@ViewBag.searchStartDate?.ToString("yyyy-MM-dd")" />
+
+                        </div>
+
+                        <!-- 結束日期 -->
+                        <div class="market-search-field">
+
+                            <label for="searchEndDate">
+                                結束日期
+                            </label>
+
+                            <input id="searchEndDate"
+                                   type="date"
+                                   name="searchEndDate"
+                                   value="@ViewBag.searchEndDate?.ToString("yyyy-MM-dd")" />
+
+                        </div>
+
+                    </div>
+
+                    <!-- 日期錯誤訊息 -->
+                    @if (!string.IsNullOrWhiteSpace(
+                        Convert.ToString(ViewBag.DateError)))
+                    {
+                        <div class="market-validation">
+                            @ViewBag.DateError
+                        </div>
+                    }
+
+                    <!-- 搜尋按鈕 -->
+                    <div class="market-search-actions">
+
+                        <a asp-controller="AdminMarket"
+                           asp-action="Index"
+                           class="market-btn-reset">
+                            清除查詢
+                        </a>
+
+                        <button type="submit"
+                                class="market-btn-search">
+                            查詢市集
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 市集清單 -->
+    <section class="market-card market-list-card">
+
+        <div class="market-list-heading">
+
+            <div class="section-heading">
+                <span class="section-mark"></span>
+                <h2>市集清單</h2>
+            </div>
+
+            <span class="market-list-count">
+                共 @markets.Count 筆資料
+            </span>
+
+        </div>
+
+        <div class="market-table-scroll">
+
+            <table class="market-table">
+
+                <thead>
+                    <tr>
+                        <th class="index-cell">
+                            序
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.MarketNo)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.MarketName)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.OrganizerName)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.StartDate)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.EndDate)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.City)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.Status)
+                        </th>
+
+                        <th>
+                            @Html.DisplayNameFor(model => model.ReviewStatus)
+                        </th>
+
+                        <th>
+                            操作
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @{
+                        int count = 0;
+
+                        foreach (var item in markets)
+                        {
+                            count++;
+
+                            // 市集活動狀態顏色
+                            var statusClass = item.StatusText switch
+                            {
+                                "尚未上架" => "status-unpublished",
+                                "已上架" => "status-published",
+                                "已下架" => "status-unlisted",
+                                "已過期" => "status-expired",
+                                "強制下架" => "status-forced",
+                                _ => "status-default"
+                            };
+
+                            // 市集審核狀態顏色
+                            var reviewClass = item.ReviewStatusText switch
+                            {
+                                "待審核" => "review-pending",
+                                "退回修改" => "review-returned",
+                                "審核通過" => "review-approved",
+                                "審核不通過" => "review-rejected",
+                                _ => "review-default"
+                            };
+
+                            <tr class="market-clickable-row"
+                                style="cursor:pointer"
+                                onclick="location.href='@Url.Action("Details", new { id = item.MarketId })'">
+
+                                <!-- 序 -->
+                                <td class="index-cell">
+                                    @count
+                                </td>
+
+                                <!-- 市集編號 -->
+                                <td class="market-number-cell">
+                                    @Html.DisplayFor(model => item.MarketNo)
+                                </td>
+
+                                <!-- 市集名稱 -->
+                                <td class="market-name-cell">
+                                    @Html.DisplayFor(model => item.MarketName)
+                                </td>
+
+                                <!-- 主辦單位 -->
+                                <td class="market-organizer-cell">
+                                    @Html.DisplayFor(model => item.OrganizerName)
+                                </td>
+
+                                <!-- 開始日期 -->
+                                <td class="market-date-cell">
+                                    @item.StartDate?.ToString("yyyy/MM/dd")
+                                </td>
+
+                                <!-- 結束日期 -->
+                                <td class="market-date-cell">
+                                    @item.EndDate?.ToString("yyyy/MM/dd")
+                                </td>
+
+                                <!-- 城市 -->
+                                <td class="market-city-cell">
+                                    @Html.DisplayFor(model => item.City)
+                                </td>
+
+                                <!-- 活動狀態 -->
+                                <td class="market-status-cell">
+                                    <span class="market-status-tag @statusClass">
+                                        <span class="market-status-dot"></span>
+                                        @item.StatusText
+                                    </span>
+                                </td>
+
+                                <!-- 審核狀態 -->
+                                <td class="market-review-cell">
+                                    <span class="market-review-tag @reviewClass">
+                                        <span class="market-status-dot"></span>
+                                        @item.ReviewStatusText
+                                    </span>
+                                </td>
+
+                                <!-- 操作 -->
+                                <td class="market-action-cell"
+                                    onclick="event.stopPropagation()">
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.MarketId"
+                                       class="market-btn-view">
+                                        查看
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>

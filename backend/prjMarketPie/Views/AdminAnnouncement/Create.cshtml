@@ -1,0 +1,377 @@
+﻿
+@model prjMarketPie.DTO.AdminAnnouncementCreateVM
+
+@{
+    ViewData["Title"] = "新增首頁跑馬燈公告";
+
+    var marketOptions = ViewBag.MarketOptions
+        as List<prjMarketPie.DTO.SelectOptionDTO> ?? new();
+
+    var brandOptions = ViewBag.BrandOptions
+        as List<prjMarketPie.DTO.SelectOptionDTO> ?? new();
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminAnnouncementCreate.css"
+      asp-append-version="true" />
+
+<div class="announcement-create-page">
+
+    <!-- 頁面標題 -->
+    <div class="announcement-create-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "新增首頁跑馬燈公告",
+                Subtitle: "設定公告內容、點擊跳轉目的地及輪播排程。"
+            )
+        )
+
+    </div>
+
+    <!-- 新增表單 -->
+    <form asp-action="Create"
+          method="post"
+          class="announcement-create-form">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="announcement-create-validation"></div>
+
+        <!-- 實際提交的跳轉目標 ID -->
+        <input type="hidden"
+               asp-for="TargetId"
+               id="realTargetId" />
+
+        <!-- ============================
+             公告基本資料
+             ============================ -->
+        <section class="announcement-create-card">
+
+            <div class="announcement-create-card-header">
+
+                <div class="announcement-create-section-heading">
+                    <span class="announcement-create-section-mark"></span>
+                    <h2>公告基本資料</h2>
+                </div>
+
+            </div>
+
+            <div class="announcement-create-card-body">
+
+                <div class="announcement-create-grid">
+
+                    <div class="announcement-create-field announcement-create-full">
+
+                        <label asp-for="Content"
+                               class="announcement-create-label">
+                            公告內容
+                            <span class="announcement-required">*</span>
+                        </label>
+
+                        <input asp-for="Content"
+                               class="form-control announcement-create-control"
+                               placeholder="例：📢 歡慶市集派上線！週末限定特展登場" />
+
+                        <span asp-validation-for="Content"
+                              class="announcement-create-field-error"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             跳轉設定
+             ============================ -->
+        <section class="announcement-create-card">
+
+            <div class="announcement-create-card-header">
+
+                <div class="announcement-create-section-heading">
+                    <span class="announcement-create-section-mark"></span>
+                    <h2>跳轉設定</h2>
+                </div>
+
+            </div>
+
+            <div class="announcement-create-card-body">
+
+                <div class="announcement-create-grid">
+
+                    <!-- 點擊跳轉類型 -->
+                    <div class="announcement-create-field">
+
+                        <label asp-for="TargetType"
+                               class="announcement-create-label">
+                            點擊跳轉類型
+                        </label>
+
+                        <select asp-for="TargetType"
+                                id="targetTypeSelect"
+                                class="form-select announcement-create-control">
+
+                            <option value="None">純文字展示（無跳轉）</option>
+                            <option value="Market">跳轉至特定市集</option>
+                            <option value="Brand">跳轉至特定攤商品牌</option>
+
+                        </select>
+
+                        <span asp-validation-for="TargetType"
+                              class="announcement-create-field-error"></span>
+
+                    </div>
+
+                    <!-- 選擇市集 -->
+                    <div class="announcement-create-field"
+                         id="marketSelectGroup"
+                         style="display:none;">
+
+                        <label class="announcement-create-label">
+                            選擇市集
+                        </label>
+
+                        <select class="form-select announcement-create-control target-select"
+                                data-type="Market">
+
+                            <option value="">-- 請選擇市集 --</option>
+
+                            @foreach (var m in marketOptions)
+                            {
+                                <option value="@m.Id">
+                                    [@m.Id] @m.Name
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <!-- 選擇攤商品牌 -->
+                    <div class="announcement-create-field"
+                         id="brandSelectGroup"
+                         style="display:none;">
+
+                        <label class="announcement-create-label">
+                            選擇攤商品牌
+                        </label>
+
+                        <select class="form-select announcement-create-control target-select"
+                                data-type="Brand">
+
+                            <option value="">-- 請選擇攤商品牌 --</option>
+
+                            @foreach (var b in brandOptions)
+                            {
+                                <option value="@b.Id">
+                                    [@b.Id] @b.Name
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             輪播排程
+             ============================ -->
+        <section class="announcement-create-card">
+
+            <div class="announcement-create-card-header">
+
+                <div class="announcement-create-section-heading">
+                    <span class="announcement-create-section-mark"></span>
+                    <h2>輪播排程</h2>
+                </div>
+
+            </div>
+
+            <div class="announcement-create-card-body">
+
+                <div class="announcement-create-grid">
+
+                    <!-- 開始輪播時間 -->
+                    <div class="announcement-create-field">
+
+                        <label asp-for="StartDate"
+                               class="announcement-create-label">
+                            開始輪播時間（空白代表立即）
+                        </label>
+
+                        <input asp-for="StartDate"
+                               type="datetime-local"
+                               class="form-control announcement-create-control" />
+
+                        <span asp-validation-for="StartDate"
+                              class="announcement-create-field-error"></span>
+
+                    </div>
+
+                    <!-- 結束輪播時間 -->
+                    <div class="announcement-create-field">
+
+                        <label asp-for="EndDate"
+                               class="announcement-create-label">
+                            結束輪播時間（逾期自動隱藏）
+                        </label>
+
+                        <input asp-for="EndDate"
+                               type="datetime-local"
+                               class="form-control announcement-create-control" />
+
+                        <span asp-validation-for="EndDate"
+                              class="announcement-create-field-error"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             顯示設定
+             ============================ -->
+        <section class="announcement-create-card">
+
+            <div class="announcement-create-card-header">
+
+                <div class="announcement-create-section-heading">
+                    <span class="announcement-create-section-mark"></span>
+                    <h2>顯示設定</h2>
+                </div>
+
+            </div>
+
+            <div class="announcement-create-card-body">
+
+                <div class="announcement-create-grid">
+
+                    <!-- 輪播排序 -->
+                    <div class="announcement-create-field">
+
+                        <label asp-for="SortOrder"
+                               class="announcement-create-label">
+                            輪播排序權重（數字越小越優先）
+                        </label>
+
+                        <input asp-for="SortOrder"
+                               type="number"
+                               class="form-control announcement-create-control"
+                               value="0" />
+
+                        <span asp-validation-for="SortOrder"
+                              class="announcement-create-field-error"></span>
+
+                    </div>
+
+                    <!-- 啟用顯示 -->
+                    <div class="announcement-create-field">
+
+                        <label asp-for="IsActive"
+                               class="announcement-create-label">
+                            立即啟用顯示
+                        </label>
+
+                        <div class="announcement-create-active-panel">
+
+                            <div class="announcement-create-active-text">
+                                儲存後依照排程及啟用狀態顯示公告
+                            </div>
+
+                            <div class="form-check form-switch announcement-create-active-switch">
+
+                                <input asp-for="IsActive"
+                                       class="form-check-input"
+                                       type="checkbox"
+                                       aria-label="立即啟用顯示"
+                                       checked />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ============================
+             操作按鈕
+             ============================ -->
+        <div class="announcement-create-actions">
+
+            <button type="submit"
+                    class="announcement-create-btn-submit">
+
+                <i class="bi bi-check-circle"></i>
+                儲存公告
+
+            </button>
+
+            <a asp-action="Index"
+               class="announcement-create-btn-reset">
+
+                <i class="bi bi-arrow-left"></i>
+                取消返回
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        const typeSelect = document.getElementById('targetTypeSelect');
+        const marketGroup = document.getElementById('marketSelectGroup');
+        const brandGroup = document.getElementById('brandSelectGroup');
+        const realTargetId = document.getElementById('realTargetId');
+
+        function updateVisibility() {
+            const val = typeSelect.value;
+
+            marketGroup.style.display =
+                (val === 'Market') ? 'flex' : 'none';
+
+            brandGroup.style.display =
+                (val === 'Brand') ? 'flex' : 'none';
+
+            document.querySelectorAll('.target-select')
+                .forEach(s => s.value = '');
+
+            realTargetId.value = '';
+        }
+
+        typeSelect.addEventListener('change', updateVisibility);
+
+        document.querySelectorAll('.target-select').forEach(select => {
+            select.addEventListener('change', function () {
+                realTargetId.value = this.value;
+            });
+        });
+
+        updateVisibility();
+    </script>
+}

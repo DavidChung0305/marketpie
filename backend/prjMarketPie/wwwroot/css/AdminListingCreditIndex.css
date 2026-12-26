@@ -1,0 +1,666 @@
+﻿
+/* ========================================
+   市集派 - 後台主辦刊登額度管理
+   AdminListingCreditIndex.css
+
+   Light / Dark
+
+   更新：
+   1. 序號表頭及資料加粗
+   2. 主辦單位表頭置中
+   3. 縮小表格欄位間距
+   4. 深淺模式標籤統一淺底深字
+======================================== */
+
+/* ========================================
+   淺色模式變數
+======================================== */
+
+.listing-credit-page {
+    --credit-orange: #AA5234;
+    --credit-orange-dark: #8F4128;
+    --credit-brown: #392F29;
+    --credit-muted: #675B50;
+    --credit-border: #E8DED2;
+    --credit-card: #FFFDFB;
+    --credit-table-bg: #FFFDFB;
+    --credit-table-head: #FFF9F2;
+    --credit-table-hover: #FAF0E6;
+    --credit-button-text: #FFFFFF;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--credit-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .listing-credit-page *,
+    .listing-credit-page *::before,
+    .listing-credit-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式變數
+======================================== */
+
+[data-bs-theme="dark"] .listing-credit-page {
+    --credit-orange: #E3B582;
+    --credit-orange-dark: #F0C99E;
+    --credit-brown: #F7F1E8;
+    --credit-muted: #E1D6C9;
+    --credit-border: #71685E;
+    --credit-card: #49453F;
+    --credit-table-bg: #5C554D;
+    --credit-table-head: #6B6259;
+    --credit-table-hover: #686056;
+    --credit-button-text: #302F2B;
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.listing-credit-page .listing-credit-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .listing-credit-page .listing-credit-page-header .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   主卡片
+======================================== */
+
+.listing-credit-page .listing-credit-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    background: var(--credit-card);
+    border: 1px solid var(--credit-border);
+    border-radius: 18px;
+    color: var(--credit-brown);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題區
+======================================== */
+
+.listing-credit-page .listing-credit-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--credit-border);
+}
+
+/* ========================================
+   區塊標題
+======================================== */
+
+.listing-credit-page .listing-credit-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.listing-credit-page .listing-credit-section-mark {
+    width: 5px;
+    height: 20px;
+    flex: 0 0 5px;
+    border-radius: 6px;
+    background: var(--credit-orange);
+}
+
+.listing-credit-page .listing-credit-section-heading h2 {
+    margin: 0;
+    color: var(--credit-brown);
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+/* ========================================
+   資料筆數
+======================================== */
+
+.listing-credit-page .listing-credit-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 13px;
+    background: #F4DCC5;
+    border: 1px solid #CDA17E;
+    border-radius: 30px;
+    color: #944424;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* 深色模式資料筆數 */
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-count {
+    background: #705744;
+    border-color: #C8A17A;
+    color: #FFD19B;
+}
+
+/* ========================================
+   卡片內容
+======================================== */
+
+.listing-credit-page .listing-credit-card-body {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 22px;
+}
+
+/* ========================================
+   表格水平捲動
+======================================== */
+
+.listing-credit-page .listing-credit-table-responsive {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========================================
+   表格
+   縮小最小寬度
+======================================== */
+
+.listing-credit-page .listing-credit-table {
+    width: 100%;
+    min-width: 720px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    background: var(--credit-table-bg);
+    color: var(--credit-brown);
+    font-size: 13px;
+    /* 避免 Bootstrap 覆蓋表格背景 */
+
+    --bs-table-bg: var(--credit-table-bg);
+    --bs-table-color: var(--credit-brown);
+    --bs-table-border-color: var(--credit-border);
+}
+
+    /* ========================================
+   表頭
+   左右內距縮小為 5px
+======================================== */
+
+    .listing-credit-page .listing-credit-table thead,
+    .listing-credit-page .listing-credit-table thead th {
+        background: var(--credit-table-head);
+    }
+
+        .listing-credit-page .listing-credit-table thead th {
+            padding: 13px 5px;
+            border-bottom: 1px solid var(--credit-border);
+            color: var(--credit-brown);
+            font-size: 13px;
+            font-weight: 750;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+            /* 主辦單位表頭置中 */
+
+            .listing-credit-page .listing-credit-table thead th.col-organizer {
+                text-align: center;
+            }
+
+            /* 序表頭加粗 */
+
+            .listing-credit-page .listing-credit-table thead th.col-sort {
+                font-weight: 800;
+            }
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-table thead th {
+    border-bottom-color: #928071;
+}
+
+/* ========================================
+   表格資料列
+   左右內距縮小為 5px
+======================================== */
+
+.listing-credit-page .listing-credit-table tbody td {
+    padding: 13px 5px;
+    background: var(--credit-table-bg);
+    border-bottom: 1px solid var(--credit-border);
+    color: var(--credit-brown);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.6;
+    vertical-align: middle;
+    text-align: center;
+    transition: background .2s;
+}
+
+.listing-credit-page .listing-credit-table tbody tr:hover td {
+    background: var(--credit-table-hover);
+}
+
+.listing-credit-page .listing-credit-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   五欄寬度
+   合計 100%
+======================================== */
+
+.listing-credit-page .col-sort {
+    width: 8%;
+}
+
+.listing-credit-page .col-organizer {
+    width: 32%;
+}
+
+.listing-credit-page .col-credits {
+    width: 16%;
+}
+
+.listing-credit-page .col-expire {
+    width: 22%;
+}
+
+.listing-credit-page .col-action {
+    width: 22%;
+}
+
+/* ========================================
+   表格欄位對齊
+======================================== */
+
+.listing-credit-page .listing-credit-table .col-sort,
+.listing-credit-page .listing-credit-table .col-credits,
+.listing-credit-page .listing-credit-table .col-expire,
+.listing-credit-page .listing-credit-table .col-action {
+    text-align: center;
+}
+
+/* 主辦單位資料靠左 */
+
+.listing-credit-page .listing-credit-table tbody td.col-organizer {
+    text-align: left;
+}
+
+/* ========================================
+   序號
+   表頭與資料皆加粗
+======================================== */
+
+.listing-credit-page .listing-credit-table tbody td.col-sort {
+    color: var(--credit-brown);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   主辦單位名稱
+======================================== */
+
+.listing-credit-page .listing-credit-organizer-name {
+    display: inline-block;
+    color: var(--credit-brown);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   可用刊登額度標籤
+
+   深淺模式統一：
+   淺色背景＋深色文字
+======================================== */
+
+.listing-credit-page .listing-credit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 28px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ========================================
+   有可用額度：綠色
+======================================== */
+
+.listing-credit-page .credit-available {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+/* ========================================
+   額度為零：灰色
+======================================== */
+
+.listing-credit-page .credit-empty {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   深色模式額度標籤
+   沿用相同配色
+======================================== */
+
+[data-bs-theme="dark"] .listing-credit-page .credit-available {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .credit-empty {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   最近到期日
+======================================== */
+
+.listing-credit-page .listing-credit-expire-date {
+    display: inline-block;
+    color: var(--credit-brown);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ========================================
+   無可用額度標籤
+======================================== */
+
+.listing-credit-page .listing-credit-no-expire {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    background: #EAE5DF;
+    border-radius: 8px;
+    color: #5C554E;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* 深色模式維持相同標籤配色 */
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-no-expire {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   操作欄位
+======================================== */
+
+.listing-credit-page .listing-credit-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+/* ========================================
+   額度購買紀錄按鈕
+======================================== */
+
+.listing-credit-page .listing-credit-history-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px 11px;
+    border: 1px solid #CDA482;
+    border-radius: 8px;
+    background: #FFF2E5;
+    color: #95502E;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+    .listing-credit-page .listing-credit-history-btn:hover {
+        background: #F6DFCB;
+        border-color: #CDA482;
+        color: #793B20;
+    }
+
+    .listing-credit-page .listing-credit-history-btn i {
+        font-size: 13px;
+    }
+
+/* ========================================
+   深色模式額度購買紀錄按鈕
+======================================== */
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-history-btn {
+    background: #655344;
+    border-color: #B99B7D;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"] .listing-credit-page .listing-credit-history-btn:hover {
+        background: #79614D;
+        border-color: #B99B7D;
+        color: #FFF1DE;
+    }
+
+/* ========================================
+   操作按鈕鍵盤焦點
+======================================== */
+
+.listing-credit-page .listing-credit-history-btn:focus-visible {
+    outline: 3px solid rgba(170, 82, 52, .25);
+    outline-offset: 3px;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-history-btn:focus-visible {
+    outline-color: rgba(227, 181, 130, .45);
+}
+
+/* ========================================
+   深色模式表格文字
+======================================== */
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-table thead th {
+    color: #F7F1E8;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-table tbody td {
+    color: #F7F1E8;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-organizer-name {
+    color: #FFF4E7;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-expire-date {
+    color: #F0E4D6;
+}
+
+/* ========================================
+   無資料提示
+======================================== */
+
+.listing-credit-page .listing-credit-table tbody td.listing-credit-empty {
+    padding: 44px 16px;
+    text-align: center;
+    color: var(--credit-muted);
+}
+
+.listing-credit-page .listing-credit-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+    .listing-credit-page .listing-credit-empty-content i {
+        color: var(--credit-muted);
+        font-size: 27px;
+    }
+
+    .listing-credit-page .listing-credit-empty-content span {
+        color: var(--credit-muted);
+        font-size: 14px;
+        font-weight: 550;
+    }
+
+/* ========================================
+   表格水平捲軸
+======================================== */
+
+.listing-credit-page .listing-credit-table-responsive::-webkit-scrollbar {
+    height: 10px;
+}
+
+.listing-credit-page .listing-credit-table-responsive::-webkit-scrollbar-track {
+    background: #F1EBE5;
+    border-radius: 10px;
+}
+
+.listing-credit-page .listing-credit-table-responsive::-webkit-scrollbar-thumb {
+    background: #B9A99B;
+    border: 2px solid #F1EBE5;
+    border-radius: 10px;
+}
+
+[data-bs-theme="dark"] .listing-credit-page .listing-credit-table-responsive {
+    scrollbar-color: #8C7B6C #49453F;
+}
+
+    [data-bs-theme="dark"] .listing-credit-page .listing-credit-table-responsive::-webkit-scrollbar-track {
+        background: #49453F;
+    }
+
+    [data-bs-theme="dark"] .listing-credit-page .listing-credit-table-responsive::-webkit-scrollbar-thumb {
+        background: #8C7B6C;
+        border-color: #49453F;
+    }
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .listing-credit-page {
+        padding: 8px 8px 20px;
+    }
+
+        .listing-credit-page .listing-credit-card-body {
+            padding: 18px 14px;
+        }
+
+        .listing-credit-page .listing-credit-table {
+            min-width: 700px;
+        }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .listing-credit-page {
+        padding: 8px 0 20px;
+    }
+
+        .listing-credit-page .listing-credit-card {
+            border-radius: 14px;
+        }
+
+        .listing-credit-page .listing-credit-card-header {
+            padding: 18px 16px;
+        }
+
+        .listing-credit-page .listing-credit-card-body {
+            padding: 16px 10px;
+        }
+
+        .listing-credit-page .listing-credit-section-heading h2 {
+            font-size: 16px;
+        }
+
+        .listing-credit-page .listing-credit-count {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .listing-credit-page .listing-credit-table {
+            min-width: 680px;
+        }
+}
+
+/* ========================================
+   RWD - 小螢幕
+======================================== */
+
+@media (max-width: 420px) {
+
+    .listing-credit-page .listing-credit-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .listing-credit-page .listing-credit-section-heading h2 {
+        font-size: 15px;
+    }
+
+    .listing-credit-page .listing-credit-count {
+        align-self: flex-start;
+    }
+}

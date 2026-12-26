@@ -1,0 +1,535 @@
+﻿
+/* ========================================
+   市集派 - 後台首頁
+   AdminDashboard.css | Light / Dark
+   風格參考：AdminUserIndex.css
+======================================== */
+
+/* ========================================
+   基本變數：淺色模式
+======================================== */
+
+.admin-dashboard {
+    --dash-orange: #AA5234;
+    --dash-orange-dark: #8F4128;
+    --dash-brown: #392F29;
+    --dash-muted: #675B50;
+    --dash-border: #E8DED2;
+    --dash-card: #FFFDFB;
+    --dash-soft: #FFF9F2;
+    --dash-hover: #FAF0E6;
+    --dash-subtle: #F7E8D8;
+    --dash-focus: rgba(170, 82, 52, .20);
+    --dash-role-bg: #F7E8D8;
+    --dash-role-border: #D9BCA3;
+    --dash-role-text: #8F4128;
+    --dash-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    padding: 8px 12px 24px;
+    min-width: 0;
+    color: var(--dash-brown);
+    font-family: "Noto Sans TC", sans-serif;
+}
+
+/* ========================================
+   深色模式：與 AdminLayout 暖灰棕一致
+======================================== */
+
+[data-bs-theme="dark"] .admin-dashboard {
+    --dash-orange: #E3B582;
+    --dash-orange-dark: #F0C99E;
+    --dash-brown: #F7F1E8;
+    --dash-muted: #E1D6C9;
+    --dash-border: #71685E;
+    --dash-card: #49453F;
+    --dash-soft: #5C554D;
+    --dash-hover: #686056;
+    --dash-subtle: #5B4C40;
+    --dash-focus: rgba(227, 181, 130, .25);
+    --dash-role-bg: #655344;
+    --dash-role-border: #B99B7D;
+    --dash-role-text: #FFE2BC;
+    --dash-shadow: none;
+}
+
+/* ========================================
+   頁面標頭
+======================================== */
+
+.admin-dashboard .dashboard-page-header {
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+.admin-dashboard .dashboard-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--dash-orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.admin-dashboard .dashboard-page-header h1 {
+    margin: 0 0 8px;
+    color: var(--dash-brown);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.admin-dashboard .dashboard-page-header p {
+    margin: 0;
+    color: var(--dash-muted);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.8;
+}
+
+/* ========================================
+   歡迎區：共用卡片風格
+======================================== */
+
+.admin-dashboard .dashboard-welcome {
+    margin-bottom: 30px;
+    padding: 30px 32px;
+    min-width: 0;
+    background: var(--dash-card);
+    border: 1px solid var(--dash-border);
+    border-radius: 18px;
+    box-shadow: var(--dash-shadow);
+    color: var(--dash-brown);
+}
+
+.admin-dashboard .dashboard-welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+.admin-dashboard .dashboard-welcome-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+    .admin-dashboard .dashboard-welcome-text h2 {
+        margin: 0 0 10px;
+        color: var(--dash-brown);
+        font-size: 27px;
+        font-weight: 800;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-dashboard .dashboard-welcome-text p {
+        margin: 0;
+        color: var(--dash-muted);
+        font-size: 14px;
+        font-weight: 550;
+        line-height: 1.8;
+    }
+
+/* ========================================
+   身分標籤：加大並加強辨識度
+======================================== */
+
+.admin-dashboard .dashboard-role-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 10px;
+    min-height: 52px;
+    padding: 11px 20px;
+    background: var(--dash-role-bg);
+    border: 1.5px solid var(--dash-role-border);
+    border-radius: 12px;
+    color: var(--dash-role-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+    .admin-dashboard .dashboard-role-badge i {
+        color: var(--dash-orange);
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    .admin-dashboard .dashboard-role-badge span {
+        color: var(--dash-role-text);
+        font-weight: 800;
+    }
+
+/* ========================================
+   常用管理功能區
+======================================== */
+
+.admin-dashboard .dashboard-functions {
+    min-width: 0;
+}
+
+.admin-dashboard .dashboard-section-heading {
+    margin-bottom: 20px;
+}
+
+    .admin-dashboard .dashboard-section-heading h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 9px;
+        color: var(--dash-brown);
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+        /* 與 AdminUserIndex 的 section-mark 一致 */
+        .admin-dashboard .dashboard-section-heading h2::before {
+            content: "";
+            display: block;
+            flex: 0 0 5px;
+            width: 5px;
+            height: 22px;
+            border-radius: 6px;
+            background: var(--dash-orange);
+        }
+
+    .admin-dashboard .dashboard-section-heading p {
+        margin: 0;
+        color: var(--dash-muted);
+        font-size: 13px;
+        font-weight: 550;
+        line-height: 1.8;
+    }
+
+/* ========================================
+   功能卡片格線：桌面 2 欄
+======================================== */
+
+.admin-dashboard .dashboard-function-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-width: 0;
+}
+
+/* ========================================
+   功能卡片
+======================================== */
+
+.admin-dashboard .dashboard-function-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 160px;
+    padding: 24px 26px;
+    background: var(--dash-card);
+    border: 1px solid var(--dash-border);
+    border-radius: 18px;
+    box-shadow: var(--dash-shadow);
+    color: var(--dash-brown);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+    .admin-dashboard .dashboard-function-card:hover {
+        background: var(--dash-hover);
+        border-color: var(--dash-orange);
+        color: var(--dash-brown);
+        text-decoration: none;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(60, 40, 26, .09);
+    }
+
+[data-bs-theme="dark"]
+.admin-dashboard .dashboard-function-card:hover {
+    box-shadow: none;
+}
+
+.admin-dashboard .dashboard-function-card:focus-visible {
+    outline: 3px solid var(--dash-focus);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   功能卡片內容
+======================================== */
+
+.admin-dashboard .dashboard-function-content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.admin-dashboard .dashboard-function-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+    .admin-dashboard .dashboard-function-title > i {
+        flex: 0 0 auto;
+        color: var(--dash-orange);
+        font-size: 21px;
+        line-height: 1;
+    }
+
+    .admin-dashboard .dashboard-function-title h3 {
+        margin: 0;
+        color: var(--dash-brown);
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+.admin-dashboard .dashboard-function-content > p {
+    margin: 0;
+    color: var(--dash-muted);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.8;
+}
+
+/* ========================================
+   卡片右下角箭頭
+======================================== */
+
+.admin-dashboard .dashboard-function-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: flex-end;
+    margin-top: 16px;
+    color: var(--dash-orange);
+    font-size: 19px;
+    line-height: 1;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.admin-dashboard .dashboard-function-card:hover
+.dashboard-function-arrow {
+    color: var(--dash-orange-dark);
+    transform: translate(3px, -3px);
+}
+
+/* ========================================
+   無權限 / 無功能狀態
+======================================== */
+
+.admin-dashboard .dashboard-empty {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 28px;
+    background: var(--dash-card);
+    border: 1px solid var(--dash-border);
+    border-radius: 18px;
+    box-shadow: var(--dash-shadow);
+}
+
+    .admin-dashboard .dashboard-empty > i {
+        flex: 0 0 auto;
+        color: var(--dash-orange);
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .admin-dashboard .dashboard-empty > div {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .admin-dashboard .dashboard-empty h3 {
+        margin: 0 0 8px;
+        color: var(--dash-brown);
+        font-size: 16px;
+        font-weight: 750;
+        line-height: 1.5;
+    }
+
+    .admin-dashboard .dashboard-empty p {
+        margin: 0;
+        color: var(--dash-muted);
+        font-size: 13px;
+        font-weight: 550;
+        line-height: 1.8;
+    }
+
+/* ========================================
+   深色模式細節
+======================================== */
+
+[data-bs-theme="dark"]
+.admin-dashboard .dashboard-welcome,
+[data-bs-theme="dark"]
+.admin-dashboard .dashboard-function-card,
+[data-bs-theme="dark"]
+.admin-dashboard .dashboard-empty {
+    box-shadow: none;
+}
+
+/* 深色模式的身分標籤更明顯 */
+[data-bs-theme="dark"]
+.admin-dashboard .dashboard-role-badge {
+    background: #655344;
+    border-color: #B99B7D;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"]
+    .admin-dashboard .dashboard-role-badge span {
+        color: #FFE2BC;
+    }
+
+[data-bs-theme="dark"]
+.admin-dashboard .dashboard-function-card:hover {
+    background: #5C554D;
+    border-color: #E3B582;
+}
+
+/* ========================================
+   RWD：平板與小筆電
+======================================== */
+
+@media (max-width: 991px) {
+
+    .admin-dashboard {
+        padding: 8px 8px 20px;
+    }
+
+        .admin-dashboard .dashboard-welcome {
+            padding: 25px 24px;
+        }
+
+        .admin-dashboard .dashboard-welcome-text h2 {
+            font-size: 24px;
+        }
+
+        .admin-dashboard .dashboard-role-badge {
+            min-height: 48px;
+            padding: 10px 16px;
+            font-size: 15px;
+        }
+
+        .admin-dashboard .dashboard-function-grid {
+            gap: 16px;
+        }
+
+        .admin-dashboard .dashboard-function-card {
+            min-height: 150px;
+            padding: 21px;
+        }
+
+        .admin-dashboard .dashboard-function-title h3 {
+            font-size: 17px;
+        }
+}
+
+/* ========================================
+   RWD：手機
+======================================== */
+
+@media (max-width: 600px) {
+
+    .admin-dashboard {
+        padding: 8px 4px 20px;
+    }
+
+        .admin-dashboard .dashboard-page-header {
+            margin-bottom: 22px;
+        }
+
+            .admin-dashboard .dashboard-page-header h1 {
+                font-size: 25px;
+            }
+
+            .admin-dashboard .dashboard-page-header p {
+                font-size: 13px;
+            }
+
+        .admin-dashboard .dashboard-welcome {
+            margin-bottom: 26px;
+            padding: 22px 20px;
+        }
+
+        .admin-dashboard .dashboard-welcome-content {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        .admin-dashboard .dashboard-welcome-text h2 {
+            font-size: 23px;
+        }
+
+        .admin-dashboard .dashboard-welcome-text p {
+            font-size: 13px;
+        }
+
+        .admin-dashboard .dashboard-role-badge {
+            min-height: 46px;
+            padding: 9px 15px;
+            font-size: 15px;
+        }
+
+            .admin-dashboard .dashboard-role-badge i {
+                font-size: 19px;
+            }
+
+        .admin-dashboard .dashboard-section-heading {
+            margin-bottom: 17px;
+        }
+
+            .admin-dashboard .dashboard-section-heading h2 {
+                font-size: 18px;
+            }
+
+        .admin-dashboard .dashboard-function-grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .admin-dashboard .dashboard-function-card {
+            min-height: 135px;
+            padding: 20px;
+        }
+
+        .admin-dashboard .dashboard-function-title h3 {
+            font-size: 17px;
+        }
+
+        .admin-dashboard .dashboard-function-content > p {
+            font-size: 13px;
+        }
+
+        .admin-dashboard .dashboard-empty {
+            padding: 20px;
+        }
+}
+
+/* ========================================
+   減少動態效果設定
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-dashboard .dashboard-function-card,
+    .admin-dashboard .dashboard-function-arrow {
+        transition: none;
+    }
+
+        .admin-dashboard .dashboard-function-card:hover {
+            transform: none;
+        }
+
+            .admin-dashboard .dashboard-function-card:hover
+            .dashboard-function-arrow {
+                transform: none;
+            }
+}

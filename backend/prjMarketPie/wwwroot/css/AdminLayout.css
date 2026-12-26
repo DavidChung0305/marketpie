@@ -1,0 +1,614 @@
+﻿/* MarketPie 自製後台 Layout：Bootstrap 5 + Bootstrap Icons，不依賴 Mazer */
+:root, [data-bs-theme="light"] {
+    --mp-page: #f1ebe3;
+    --mp-sidebar: #fff9f2;
+    --mp-card: #ffffff;
+    --mp-input: #ffffff;
+    --mp-text: #392f29;
+    --mp-muted: #786e65;
+    --mp-line: #e8ded2;
+    --mp-accent: #aa5234;
+    --mp-accent-hover: #8f4128;
+    --mp-accent-text: #ffffff;
+    --mp-hover: #f2e4d7;
+    --mp-shadow: 0 5px 22px rgba(76, 49, 28, .075);
+    --bs-body-bg: var(--mp-page);
+    --bs-body-color: var(--mp-text);
+    --bs-border-color: var(--mp-line);
+    --bs-secondary-color: var(--mp-muted);
+    --bs-heading-color: var(--mp-text);
+    --bs-emphasis-color: var(--mp-text);
+}
+
+[data-bs-theme="dark"] {
+    --mp-page: #383632;
+    --mp-sidebar: #302f2b;
+    --mp-card: #48453f;
+    --mp-input: #555149;
+    --mp-text: #f7f1e8;
+    --mp-muted: #c9bfb2;
+    --mp-line: #625c54;
+    --mp-accent: #e3b582;
+    --mp-accent-hover: #f0c99e;
+    --mp-accent-text: #302f2b;
+    --mp-hover: #514b43;
+    --mp-shadow: none;
+    --bs-body-bg: var(--mp-page);
+    --bs-body-color: var(--mp-text);
+    --bs-border-color: var(--mp-line);
+    --bs-secondary-color: var(--mp-muted);
+    --bs-secondary-bg: var(--mp-card);
+    --bs-tertiary-bg: var(--mp-input);
+    --bs-heading-color: var(--mp-text);
+    --bs-emphasis-color: var(--mp-text);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body.mp-admin {
+    margin: 0;
+    background: var(--mp-page);
+    color: var(--mp-text);
+    font-size: 15px;
+}
+
+.mp-shell {
+    min-height: 100vh;
+}
+
+.mp-sidebar {
+    position: fixed;
+    z-index: 1030;
+    inset: 0 auto 0 0;
+    width: 260px;
+    background: var(--mp-sidebar);
+    border-right: 1px solid var(--mp-line);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.mp-sidebar-head {
+    padding: 18px 18px 10px;
+}
+
+.mp-brand {
+    color: var(--mp-text);
+    font-size: 21px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+    .mp-brand span {
+        font-size: 19px;
+    }
+
+    .mp-brand:hover {
+        color: var(--mp-accent);
+    }
+
+.mp-sidebar-close {
+    display: none;
+}
+
+.mp-theme-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 17px;
+    color: var(--mp-muted);
+}
+
+.mp-switch {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+}
+
+    .mp-switch input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+    }
+
+.mp-switch-track {
+    display: block;
+    width: 38px;
+    height: 21px;
+    border-radius: 20px;
+    background: #cbbdaf;
+    transition: background .2s;
+}
+
+    .mp-switch-track::after {
+        content: '';
+        display: block;
+        width: 15px;
+        height: 15px;
+        background: white;
+        border-radius: 50%;
+        margin: 3px;
+        transition: transform .2s;
+    }
+
+.mp-switch input:checked + .mp-switch-track {
+    background: var(--mp-accent);
+}
+
+    .mp-switch input:checked + .mp-switch-track::after {
+        transform: translateX(17px);
+    }
+
+.mp-switch input:focus-visible + .mp-switch-track {
+    outline: 3px solid var(--mp-accent);
+    outline-offset: 3px;
+}
+
+.mp-account {
+    padding: 15px 19px 12px;
+    border-bottom: 1px solid var(--mp-line);
+}
+
+.mp-account-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+/* 登入者角色：獨立暖色徽章 */
+.mp-account-role {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: calc(100% - 23px);
+    padding: 5px 12px;
+    margin: 7px 0 10px 23px;
+    border: 1px solid #dfc6ae;
+    border-radius: 8px;
+    background: #f0dfce;
+    color: #81452f;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    opacity: 1;
+}
+
+[data-bs-theme="dark"] .mp-account-role {
+    background: #55483d;
+    border-color: #79624d;
+    color: #f0c99e;
+}
+/* 登出固定獨立一行，避免與身分徽章並排 */
+.mp-account-link {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    gap: 6px;
+    clear: both;
+    margin: 14px 0 0 0;
+    color: var(--mp-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mp-account-role + .mp-account-link {
+    margin-top: 14px;
+}
+
+.mp-account-link:hover {
+    color: var(--mp-accent);
+}
+
+.mp-nav {
+    padding: 12px 11px 24px;
+}
+
+.mp-nav-group {
+    margin-bottom: 6px;
+}
+
+.mp-group-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    background: transparent;
+    color: var(--mp-accent);
+    border-radius: 8px;
+    padding: 10px 11px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+    .mp-group-button:hover, .mp-group-button:focus-visible {
+        background: var(--mp-hover);
+    }
+
+    .mp-group-button i {
+        font-size: 12px;
+        transition: transform .2s;
+    }
+
+    .mp-group-button[aria-expanded="false"] i {
+        transform: rotate(-90deg);
+    }
+
+.mp-group-list {
+    list-style: none;
+    padding: 2px 0 5px;
+    margin: 0;
+}
+
+    .mp-group-list[hidden] {
+        display: none !important;
+    }
+
+    .mp-group-list li {
+        margin: 2px 0;
+    }
+
+.mp-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 11px;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.4;
+    border-radius: 8px;
+    color: var(--mp-text);
+    text-decoration: none;
+}
+
+    .mp-nav-link i {
+        font-size: 16px;
+        width: 19px;
+        flex: 0 0 19px;
+        color: var(--mp-muted);
+    }
+
+    .mp-nav-link:hover {
+        color: var(--mp-text);
+        background: var(--mp-hover);
+    }
+
+    .mp-nav-link.is-active, .mp-nav-link.is-active:hover {
+        background: var(--mp-accent);
+        color: var(--mp-accent-text);
+        font-weight: 650;
+    }
+
+        .mp-nav-link.is-active i {
+            color: var(--mp-accent-text);
+        }
+
+.mp-main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 0;
+}
+
+.mp-mobile-header {
+    display: none;
+}
+
+.mp-page-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1;
+}
+
+    .mp-page-content > :first-child {
+        margin-top: 0;
+    }
+
+    .mp-page-content .page-heading {
+        margin-bottom: 16px;
+    }
+
+        .mp-page-content .page-heading h1, .mp-page-content .page-heading h2,
+        .mp-page-content .page-heading h3 {
+            color: var(--mp-text);
+        }
+
+    .mp-page-content > h1, .mp-page-content > h2, .mp-page-content > h3 {
+        color: var(--mp-text);
+    }
+
+.mp-footer {
+    padding: 22px 0 14px;
+    font-size: 13px;
+    color: var(--mp-muted);
+}
+/* 寬表格只在自己的容器內捲動，不裁掉欄位 */
+.mp-page-content .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.mp-page-content img, .mp-page-content video {
+    max-width: 100%;
+}
+/* 共用 Bootstrap 元件 */
+.mp-admin .card, .mp-admin .modal-content, .mp-admin .dropdown-menu,
+.mp-admin .offcanvas, .mp-admin .list-group-item {
+    background-color: var(--mp-card);
+    color: var(--mp-text);
+    border-color: var(--mp-line);
+}
+
+.mp-admin .card {
+    box-shadow: var(--mp-shadow);
+}
+
+.mp-admin .card-header, .mp-admin .card-footer, .mp-admin .modal-header, .mp-admin .modal-footer {
+    border-color: var(--mp-line);
+}
+
+.mp-admin .table {
+    --bs-table-bg: var(--mp-card);
+    --bs-table-color: var(--mp-text);
+    --bs-table-border-color: var(--mp-line);
+    --bs-table-hover-bg: var(--mp-hover);
+    --bs-table-hover-color: var(--mp-text);
+}
+
+.mp-admin .form-control, .mp-admin .form-select {
+    background-color: var(--mp-input);
+    color: var(--mp-text);
+    border-color: var(--mp-line);
+}
+
+    .mp-admin .form-control::placeholder {
+        color: var(--mp-muted);
+    }
+
+    .mp-admin .form-control:focus, .mp-admin .form-select:focus {
+        border-color: var(--mp-accent);
+        box-shadow: 0 0 0 .2rem rgba(184, 126, 78, .18);
+    }
+
+.mp-admin .btn-primary {
+    --bs-btn-bg: var(--mp-accent);
+    --bs-btn-border-color: var(--mp-accent);
+    --bs-btn-color: var(--mp-accent-text);
+    --bs-btn-hover-bg: var(--mp-accent-hover);
+    --bs-btn-hover-border-color: var(--mp-accent-hover);
+    --bs-btn-hover-color: var(--mp-accent-text);
+    --bs-btn-active-bg: var(--mp-accent-hover);
+    --bs-btn-active-border-color: var(--mp-accent-hover);
+    --bs-btn-active-color: var(--mp-accent-text);
+}
+
+.mp-admin .text-muted {
+    color: var(--mp-muted) !important;
+}
+
+.mp-admin .dropdown-item {
+    color: var(--mp-text);
+}
+
+    .mp-admin .dropdown-item:hover {
+        background: var(--mp-hover);
+    }
+
+.mp-admin .page-link {
+    background: var(--mp-card);
+    color: var(--mp-text);
+    border-color: var(--mp-line);
+}
+
+.mp-admin .page-item.active .page-link {
+    background: var(--mp-accent);
+    color: var(--mp-accent-text);
+    border-color: var(--mp-accent);
+}
+
+.mp-admin .form-check-input:checked {
+    background-color: var(--mp-accent);
+    border-color: var(--mp-accent);
+}
+
+.mp-admin .form-check-input:focus {
+    border-color: var(--mp-accent);
+    box-shadow: 0 0 0 .2rem rgba(184, 126, 78, .18);
+}
+/* 手機：可開合的側邊欄 */
+.mp-backdrop[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 1199.98px) {
+    .mp-sidebar {
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+    }
+
+        .mp-sidebar.mp-sidebar-open {
+            transform: translateX(0);
+        }
+
+    .mp-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.45);
+        z-index: 1025;
+    }
+
+    .mp-sidebar-close {
+        display: inline-flex;
+        float: right;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: transparent;
+        color: var(--mp-text);
+        padding: 5px;
+    }
+
+    .mp-main {
+        margin-left: 0;
+        width: 100%;
+        padding: 0 16px;
+    }
+
+    .mp-mobile-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 55px;
+        margin-bottom: 12px;
+        color: var(--mp-text);
+        font-weight: 650;
+    }
+
+    .mp-menu-button {
+        border: 0;
+        background: transparent;
+        color: var(--mp-text);
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .mp-main {
+        padding: 0 12px;
+    }
+}
+
+/* ===== 2026-10：新版視覺層次與標題修正 ===== */
+/* 淺色主背景、側欄、卡片使用三個明確層次 */
+.mp-sidebar {
+    box-shadow: 2px 0 14px rgba(54, 39, 26, .045);
+}
+
+.mp-nav-group + .mp-nav-group {
+    border-top: 1px solid var(--mp-line);
+    padding-top: 6px;
+}
+
+.mp-group-button {
+    letter-spacing: .015em;
+}
+
+.mp-page-content .card {
+    border: 1px solid var(--mp-line);
+    border-radius: 14px;
+}
+
+.mp-admin .form-control, .mp-admin .form-select {
+    color-scheme: inherit;
+}
+/* Bootstrap 5.3 heading 變數與常見頁首容器 */
+.mp-admin {
+    --bs-heading-color: var(--mp-text);
+    --bs-emphasis-color: var(--mp-text);
+}
+
+.mp-page-content .page-heading,
+.mp-page-content .page-header,
+.mp-page-content .content-header,
+.mp-page-content .section-heading {
+    color: var(--mp-text);
+}
+
+    .mp-page-content .page-heading :is(h1,h2,h3,h4,h5,h6),
+    .mp-page-content .page-header :is(h1,h2,h3,h4,h5,h6),
+    .mp-page-content .content-header :is(h1,h2,h3,h4,h5,h6),
+    .mp-page-content .section-heading :is(h1,h2,h3,h4,h5,h6),
+    .mp-page-content > :is(h1,h2,h3,h4) {
+        color: var(--mp-text);
+    }
+
+    .mp-page-content .page-heading :is(p,.subtitle,.text-secondary),
+    .mp-page-content .page-header :is(p,.subtitle,.text-secondary),
+    .mp-page-content .content-header :is(p,.subtitle,.text-secondary) {
+        color: var(--mp-muted) !important;
+    }
+/* 避免改掉白色卡片中的深色文字：等權限矩陣頁面 CSS 到齊再精準處理 */
+/* 瀏覽器原生控制項跟著主題，且主題在 head 的 CSS 載入前已設定 */
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-bs-theme="light"] {
+    color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mp-sidebar, .mp-switch-track, .mp-switch-track::after {
+        transition: none;
+    }
+}
+
+/* ===== 後台共用頁面標題 ===== */
+
+.mp-page-header {
+    margin-bottom: 26px;
+    font-family: "Noto Sans TC", sans-serif;
+}
+
+.mp-page-eyebrow {
+    color: #A65335;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.mp-page-title {
+    color: #392F29;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 8px;
+}
+
+.mp-page-subtitle {
+    color: #655B51;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 深色模式 */
+
+[data-bs-theme="dark"] .mp-page-eyebrow {
+    color: #E3B582;
+}
+
+[data-bs-theme="dark"] .mp-page-title {
+    color: #F7F1E8;
+}
+
+[data-bs-theme="dark"] .mp-page-subtitle {
+    color: #D8CFC4;
+}
+
+@media (max-width: 600px) {
+    .mp-page-title {
+        font-size: 24px;
+    }
+}

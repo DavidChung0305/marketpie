@@ -1,0 +1,412 @@
+
+@model IEnumerable<prjMarketPie.ViewModels.CStaffListViewModel>
+
+@using prjMarketPie.Services
+@using prjMarketPie.Models
+
+@inject CCurrentPersonService CurrentPersonService
+@inject CRolePermissionService PermissionService
+
+@{
+    ViewData["Title"] = "平台人員管理";
+
+    var staffList = Model?.ToList()
+        ?? new List<prjMarketPie.ViewModels.CStaffListViewModel>();
+
+    string dateType = ViewBag.DateType as string ?? "入職日";
+
+    // 取得目前登入的後台帳號 ID
+    int? accountId = CurrentPersonService.GetAccountId(
+        CEnums.LoginType.Admin);
+
+    // 從資料庫取得最新登入者資料，避免 Session 身分未同步
+    var currentPerson = accountId.HasValue
+        ? CurrentPersonService.GetLoginPerson(accountId.Value)
+        : null;
+
+    int? roleId = currentPerson?.RoleId;
+
+    // 是否為最高管理者
+    bool isSuperAdmin =
+        roleId == (int)CEnums.Role.最高管理者;
+
+    // 新增平台人員權限
+    bool canCreate = roleId.HasValue &&
+        PermissionService.HasPermission(roleId.Value, "A0001C");
+
+    // 修改平台人員權限
+    // 目前業務規則：只有最高管理者可以管理其他員工
+    bool canEdit = isSuperAdmin &&
+        roleId.HasValue &&
+        PermissionService.HasPermission(roleId.Value, "A0001U");
+
+    // 目前登入者的 StaffId，用於判斷是否為本人
+    int? currentStaffId = accountId.HasValue
+        ? CurrentPersonService.GetLoginStaffId()
+        : null;
+
+    // 修改成功訊息
+    string? successMessage =
+        TempData["StaffUpdateSuccess"] as string;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminStaffIndex.css"
+      asp-append-version="true" />
+
+<div class="staff-page">
+
+    <!-- 修改成功提示 -->
+    @if (!string.IsNullOrWhiteSpace(successMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @successMessage
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="關閉">
+            </button>
+
+        </div>
+    }
+
+    <!-- 頁首 -->
+    <div class="staff-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "平台人員管理",
+                Subtitle: "查詢平台人員基本資料，管理人員身分與帳號狀態"
+            )
+        )
+
+        <div class="staff-header-actions">
+
+            @if (canCreate)
+            {
+                <a asp-action="Create"
+                   class="staff-btn staff-btn-primary staff-create-btn">
+
+                    <span aria-hidden="true">＋</span>
+                    新增平台人員
+
+                </a>
+            }
+
+            <div class="staff-total"
+                 aria-label="查詢結果筆數">
+
+                <span>查詢結果</span>
+                <strong>@staffList.Count</strong>
+                <span>筆</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 搜尋條件 -->
+    <section class="staff-card staff-search-card"
+             aria-labelledby="staffSearchHeading">
+
+        <div class="staff-section-heading">
+
+            <span class="staff-section-mark"
+                  aria-hidden="true"></span>
+
+            <h2 id="staffSearchHeading">
+                搜尋條件
+            </h2>
+
+        </div>
+
+        <form asp-action="Index" method="get">
+
+            <div class="staff-search-grid">
+
+                <!-- 關鍵字 -->
+                <div class="staff-field">
+
+                    <label for="staffKeyword">
+                        關鍵字搜尋
+                    </label>
+
+                    <input id="staffKeyword"
+                           type="text"
+                           name="keyword"
+                           value="@ViewBag.Keyword"
+                           placeholder="請輸入姓名或 Email"
+                           class="form-control" />
+
+                </div>
+
+                <!-- 日期類型 -->
+                <div class="staff-field">
+
+                    <label for="staffDateType">
+                        日期類型
+                    </label>
+
+                    <select id="staffDateType"
+                            name="dateType"
+                            class="form-select">
+
+                        @if (dateType == "生日")
+                        {
+                            <option value="入職日">
+                                入職日
+                            </option>
+
+                            <option value="生日" selected>
+                                生日
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="入職日" selected>
+                                入職日
+                            </option>
+
+                            <option value="生日">
+                                生日
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <!-- 開始日期 -->
+                <div class="staff-field">
+
+                    <label for="staffStartDate">
+                        開始日期
+                    </label>
+
+                    <input id="staffStartDate"
+                           type="date"
+                           name="startDate"
+                           value="@(ViewBag.StartDate?.ToString("yyyy-MM-dd"))"
+                           class="form-control" />
+
+                </div>
+
+                <!-- 結束日期 -->
+                <div class="staff-field">
+
+                    <label for="staffEndDate">
+                        結束日期
+                    </label>
+
+                    <input id="staffEndDate"
+                           type="date"
+                           name="endDate"
+                           value="@(ViewBag.EndDate?.ToString("yyyy-MM-dd"))"
+                           class="form-control" />
+
+                </div>
+
+            </div>
+
+            <!-- 搜尋按鈕 -->
+            <div class="staff-search-actions">
+
+                <a asp-action="Index"
+                   class="staff-btn staff-btn-secondary">
+                    清除查詢
+                </a>
+
+                <button type="submit"
+                        class="staff-btn staff-btn-primary">
+                    查詢
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- 平台人員清單 -->
+    <section class="staff-card staff-list-card"
+             aria-labelledby="staffListHeading">
+
+        <div class="staff-list-heading">
+
+            <div class="staff-section-heading">
+
+                <span class="staff-section-mark"
+                      aria-hidden="true"></span>
+
+                <h2 id="staffListHeading">
+                    平台人員清單
+                </h2>
+
+            </div>
+
+            <span class="staff-list-count">
+                共 @staffList.Count 筆資料
+            </span>
+
+        </div>
+
+        <div class="staff-table-scroll">
+
+            <table class="staff-table table">
+
+                <thead>
+                    <tr>
+                        <th scope="col">序</th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.RoleName)
+                        </th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.AccountEmail)
+                        </th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.StaffName)
+                        </th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.Phone)
+                        </th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.Birth)
+                        </th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.StatusName)
+                        </th>
+
+                        <th scope="col">
+                            @Html.DisplayNameFor(model => model.CreatedTime)
+                        </th>
+
+                        <th scope="col">
+                            操作
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (staffList.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="9"
+                                class="staff-empty-state">
+
+                                <strong>
+                                    沒有符合條件的平台人員
+                                </strong>
+
+                                <p>
+                                    請調整搜尋條件後再試一次。
+                                </p>
+
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int count = 0;
+
+                        foreach (var item in staffList)
+                        {
+                            count++;
+
+                            // 判斷目前這筆是否為登入者本人
+                            bool isSelf =
+                                currentStaffId.HasValue &&
+                                currentStaffId.Value == item.StaffId;
+
+                            <tr>
+
+                                <!-- 序號 -->
+                                <td class="staff-index-cell">
+                                    @count
+                                </td>
+
+                                <!-- 身分 -->
+                                <td>
+                                    <span class="staff-role-tag"
+                                          data-role="@item.RoleName">
+                                        @item.RoleName
+                                    </span>
+                                </td>
+
+                                <!-- Email -->
+                                <td class="staff-email-cell">
+                                    @item.AccountEmail
+                                </td>
+
+                                <!-- 姓名 -->
+                                <td class="staff-name-cell">
+                                    @item.StaffName
+                                </td>
+
+                                <!-- 電話 -->
+                                <td>
+                                    @item.Phone
+                                </td>
+
+                                <!-- 生日 -->
+                                <td>
+                                    @Html.DisplayFor(_ => item.Birth)
+                                </td>
+
+                                <!-- 帳號狀態 -->
+                                <td>
+                                    <span class="staff-status-tag"
+                                          data-status="@item.StatusName">
+                                        @item.StatusName
+                                    </span>
+                                </td>
+
+                                <!-- 建立日期 -->
+                                <td class="staff-date-cell">
+                                    @item.CreatedTime.ToString("yyyy-MM-dd")
+                                </td>
+
+                                <!-- 操作 -->
+                                <td>
+
+                                    @if (canEdit)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.StaffId"
+                                           class="staff-btn-edit">
+
+                                            @(isSelf ? "查看" : "修改")
+
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>—</span>
+                                    }
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>

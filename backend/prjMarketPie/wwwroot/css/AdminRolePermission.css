@@ -1,0 +1,571 @@
+﻿
+/* ========================================
+   身分權限管理 - 專用樣式
+======================================== */
+
+.role-permission-page {
+    --rp-primary: #A94F30;
+    --rp-primary-hover: #8F4026;
+    --rp-background: #FFFDF7;
+    --rp-border: #E8D8C8;
+    --rp-text: #302C27;
+    --rp-muted: #655B51;
+    --rp-light: #F5EEE7;
+    color: var(--rp-text);
+    font-family: "Noto Sans TC", sans-serif;
+    padding: 8px 12px 24px;
+    min-width: 0;
+}
+
+    /* 頁面主標題由 AdminLayout.css 的 .mp-page-* 共用樣式負責。
+   此頁只保留矩陣、頁籤與權限狀態樣式。 */
+
+    .role-permission-page .rp-tabs {
+        display: flex;
+        gap: 8px;
+        margin-top: 0;
+        border-bottom: 1px solid var(--rp-border);
+    }
+
+    .role-permission-page .rp-tab {
+        padding: 12px 24px;
+        border: 1px solid var(--rp-border);
+        border-bottom: none;
+        border-radius: 8px 8px 0 0;
+        background: #DCC8B6;
+        color: #554438;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+        .role-permission-page .rp-tab.active {
+            background: var(--rp-primary);
+            border-color: var(--rp-primary);
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .role-permission-page .rp-tab:not(.active):hover {
+            background: #CEB39D;
+        }
+
+    /* ========================================
+   權限矩陣卡片
+======================================== */
+
+    .role-permission-page .rp-card {
+        background: var(--rp-background);
+        border: 1px solid var(--rp-border);
+        border-radius: 12px;
+        padding: 24px;
+        margin-top: 24px;
+        min-width: 0;
+    }
+
+    /* 卡片標題與操作按鈕 */
+
+    .role-permission-page .rp-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--rp-border);
+    }
+
+    .role-permission-page .rp-card-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--rp-text);
+        margin: 0 0 6px;
+    }
+
+    .role-permission-page .rp-card-description {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+        color: var(--rp-muted);
+        margin: 0;
+    }
+
+    /* ========================================
+   操作按鈕
+======================================== */
+
+    .role-permission-page .rp-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .role-permission-page .rp-btn-primary,
+    .role-permission-page .rp-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    /* 修改、儲存按鈕 */
+
+    .role-permission-page .rp-btn-primary {
+        background: var(--rp-primary);
+        border: 1px solid var(--rp-primary);
+        color: #FFFFFF;
+    }
+
+        .role-permission-page .rp-btn-primary:hover {
+            background: var(--rp-primary-hover);
+            color: #FFFFFF;
+        }
+
+    /* 取消按鈕 */
+
+    .role-permission-page .rp-btn-secondary {
+        background: var(--rp-light);
+        border: 1px solid var(--rp-border);
+        color: var(--rp-text);
+    }
+
+        .role-permission-page .rp-btn-secondary:hover {
+            background: #EBDDCF;
+        }
+
+    /* ========================================
+   表格容器
+======================================== */
+
+    .role-permission-page .rp-table-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ========================================
+   權限矩陣表格
+======================================== */
+
+    .role-permission-page .rp-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        /* 所有 th、td 共用樣式 */
+
+        .role-permission-page .rp-table th,
+        .role-permission-page .rp-table td {
+            padding: 14px;
+            border-bottom: 1px solid var(--rp-border);
+            vertical-align: middle;
+        }
+
+        /* 所有表頭置中 */
+
+        .role-permission-page .rp-table thead th {
+            background: var(--rp-light);
+            color: var(--rp-text);
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* 資料列滑鼠移入 */
+
+        .role-permission-page .rp-table tbody tr:hover td {
+            background: #FFFAF5;
+        }
+
+    /* ========================================
+   第一欄：功能權限
+======================================== */
+
+    .role-permission-page .rp-permission-column {
+        min-width: 180px;
+    }
+
+    /* 第一欄內容靠左 */
+
+    .role-permission-page .rp-table tbody td:first-child {
+        text-align: left;
+    }
+
+    /* 權限代碼與名稱上下排列、靠左 */
+
+    .role-permission-page .rp-permission-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        gap: 5px;
+    }
+
+    .role-permission-page .rp-permission-code {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--rp-muted);
+        letter-spacing: 0.3px;
+    }
+
+    .role-permission-page .rp-permission-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--rp-text);
+    }
+
+    /* ========================================
+   第二欄：權限說明
+======================================== */
+
+    .role-permission-page .rp-description-column {
+        min-width: 220px;
+    }
+
+    /* 第二欄內容靠左 */
+
+    .role-permission-page .rp-table tbody td:nth-child(2) {
+        text-align: left;
+    }
+
+    .role-permission-page .rp-description-cell {
+        color: #554B42;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    /* ========================================
+   第三欄以後：身分權限
+======================================== */
+
+    /* 身分名稱與狀態按鈕置中 */
+
+    .role-permission-page .rp-table th:nth-child(n+3),
+    .role-permission-page .rp-table td:nth-child(n+3) {
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .role-permission-page .rp-status-cell {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    /* ========================================
+   權限狀態按鈕
+======================================== */
+
+    .role-permission-page .permission-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 76px;
+        min-height: 36px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+        /* 已啟用：綠色 */
+
+        .role-permission-page .permission-btn[data-current="true"] {
+            background: #E2F0E6;
+            color: #41785B;
+        }
+
+        /* 未啟用：灰色 */
+
+        .role-permission-page .permission-btn[data-current="false"] {
+            background: #F0EAE4;
+            color: #8C8177;
+        }
+
+        /* 待啟用：黃色 */
+
+        .role-permission-page
+        .permission-btn[data-original="false"][data-current="true"] {
+            background: #FFF0D7;
+            color: #A76C21;
+        }
+
+        /* 待停用：紅色 */
+
+        .role-permission-page
+        .permission-btn[data-original="true"][data-current="false"] {
+            background: #FBE3DF;
+            color: #A94F30;
+        }
+
+        /* 唯讀狀態 */
+
+        .role-permission-page .permission-btn:disabled {
+            opacity: 1;
+            cursor: default;
+        }
+
+        /* 編輯狀態 */
+
+        .role-permission-page .permission-btn:not(:disabled) {
+            cursor: pointer;
+        }
+
+            .role-permission-page .permission-btn:not(:disabled):hover {
+                filter: brightness(0.96);
+            }
+
+/* ========================================
+   手機版
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* 卡片 */
+
+    .role-permission-page .rp-card {
+        padding: 16px;
+    }
+
+    /* 卡片標題與操作按鈕改上下排列 */
+
+    .role-permission-page .rp-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .role-permission-page .rp-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    /* 頁籤縮小 */
+
+    .role-permission-page .rp-tab {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    /* 表格水平捲動 */
+
+    .role-permission-page .rp-table-container {
+        overflow-x: auto;
+    }
+
+    .role-permission-page .rp-table {
+        width: max-content;
+        min-width: 850px;
+    }
+
+        /* ====================================
+       固定第一欄：功能權限
+    ==================================== */
+
+        .role-permission-page .rp-table th:first-child,
+        .role-permission-page .rp-table td:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            width: 145px;
+            min-width: 145px;
+            max-width: 145px;
+            background: var(--rp-background);
+        }
+
+        /* ====================================
+       固定第二欄：權限說明
+    ==================================== */
+
+        .role-permission-page .rp-table th:nth-child(2),
+        .role-permission-page .rp-table td:nth-child(2) {
+            position: sticky;
+            left: 145px;
+            z-index: 2;
+            width: 165px;
+            min-width: 165px;
+            max-width: 165px;
+            background: var(--rp-background);
+            white-space: normal;
+            overflow-wrap: anywhere;
+            border-right: 2px solid var(--rp-border);
+        }
+
+        /* 固定欄位的表頭保持米色 */
+
+        .role-permission-page .rp-table thead th:first-child,
+        .role-permission-page .rp-table thead th:nth-child(2) {
+            background: var(--rp-light);
+            z-index: 3;
+        }
+
+        /* 固定欄位滑鼠移入時仍有底色 */
+
+        .role-permission-page .rp-table tbody tr:hover td:first-child,
+        .role-permission-page .rp-table tbody tr:hover td:nth-child(2) {
+            background: #FFFAF5;
+        }
+
+        /* 右側身分欄位 */
+
+        .role-permission-page .rp-table th:nth-child(n+3),
+        .role-permission-page .rp-table td:nth-child(n+3) {
+            min-width: 110px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* 第一、二欄內容維持靠左 */
+
+        .role-permission-page .rp-table tbody td:first-child,
+        .role-permission-page .rp-table tbody td:nth-child(2) {
+            text-align: left;
+        }
+
+    .role-permission-page .rp-permission-info {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
+
+
+/* ========================================
+   主題整合：與新版 _AdminLayout 的深淺模式同步
+   深色模式使用暖灰棕矩陣卡片，確保表格可讀性。
+   ======================================== */
+
+/* 頁籤：與暖灰棕主背景形成層次 */
+[data-bs-theme="dark"] .role-permission-page .rp-tabs {
+    border-bottom-color: #756B61;
+}
+
+[data-bs-theme="dark"] .role-permission-page .rp-tab:not(.active) {
+    background: #4A4640;
+    border-color: #756B61;
+    color: #E9DFD4;
+}
+
+    [data-bs-theme="dark"] .role-permission-page .rp-tab:not(.active):hover {
+        background: #766658;
+    }
+
+[data-bs-theme="dark"] .role-permission-page .rp-tab.active {
+    background: #AD5938;
+    border-color: #AD5938;
+    color: #FFFFFF;
+}
+
+/* 深色矩陣：暖灰棕卡片與表格，降低大片奶油白的亮度 */
+[data-bs-theme="dark"] .role-permission-page .rp-card {
+    --rp-background: #49453F;
+    --rp-text: #F7F1E8;
+    --rp-muted: #E0D5C8;
+    --rp-light: #60584F;
+    --rp-border: #70675D;
+    background: var(--rp-background);
+    color: var(--rp-text);
+    border-color: var(--rp-border);
+}
+
+[data-bs-theme="dark"] .role-permission-page .rp-card-title,
+[data-bs-theme="dark"] .role-permission-page .rp-permission-name,
+[data-bs-theme="dark"] .role-permission-page .rp-table thead th {
+    color: #F7F1E8;
+}
+
+[data-bs-theme="dark"] .role-permission-page .rp-card-description,
+[data-bs-theme="dark"] .role-permission-page .rp-permission-code {
+    color: #E0D5C8;
+    font-weight: 600;
+}
+
+/* 權限說明：提高字重、大小和對比；明確覆蓋 td 的顏色 */
+[data-bs-theme="dark"] .role-permission-page .rp-table tbody td.rp-description-cell {
+    color: #F0E7DC;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.65;
+}
+
+[data-bs-theme="dark"] .role-permission-page .rp-table,
+[data-bs-theme="dark"] .role-permission-page .rp-table tbody td {
+    background-color: #514C45;
+    color: #F7F1E8;
+    border-color: #70675D;
+}
+
+    [data-bs-theme="dark"] .role-permission-page .rp-table thead th {
+        background-color: #60584F;
+        color: #F7F1E8;
+        border-color: #70675D;
+    }
+
+    [data-bs-theme="dark"] .role-permission-page .rp-table tbody tr:hover td {
+        background-color: #5E574E;
+    }
+
+/* 讓狀態按鈕的語意配色不受 Bootstrap .btn 預設深色覆蓋 */
+[data-bs-theme="dark"] .role-permission-page .permission-btn[data-current="true"] {
+    background: #E2F0E6;
+    color: #41785B;
+}
+
+[data-bs-theme="dark"] .role-permission-page .permission-btn[data-current="false"] {
+    background: #F0EAE4;
+    color: #8C8177;
+}
+
+[data-bs-theme="dark"] .role-permission-page .permission-btn[data-original="false"][data-current="true"] {
+    background: #FFF0D7;
+    color: #A76C21;
+}
+
+[data-bs-theme="dark"] .role-permission-page .permission-btn[data-original="true"][data-current="false"] {
+    background: #FBE3DF;
+    color: #A94F30;
+}
+
+/* 預防矩陣最小寬度把整個頁面撐出水平捲軸 */
+.role-permission-page,
+.role-permission-page .rp-card,
+.role-permission-page .rp-table-container {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* 手機版 sticky 欄位與深色表格保持一致 */
+@media (max-width: 768px) {
+    [data-bs-theme="dark"] .role-permission-page .rp-table tbody td:first-child,
+    [data-bs-theme="dark"] .role-permission-page .rp-table tbody td:nth-child(2) {
+        background-color: #514C45;
+    }
+
+    [data-bs-theme="dark"] .role-permission-page .rp-table tbody tr:hover td:first-child,
+    [data-bs-theme="dark"] .role-permission-page .rp-table tbody tr:hover td:nth-child(2) {
+        background-color: #5E574E;
+    }
+}
+
+/* 頁面窄螢幕時保留一致的外距與標題大小 */
+@media (max-width: 768px) {
+    .role-permission-page {
+        padding: 8px 0 20px;
+    }
+}

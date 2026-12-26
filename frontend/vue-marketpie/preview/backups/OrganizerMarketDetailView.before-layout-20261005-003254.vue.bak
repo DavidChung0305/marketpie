@@ -1,0 +1,464 @@
+<script setup>
+import { computed, ref } from "vue";
+import { useRoute } from "vue-router";
+
+const route = useRoute();
+
+const marketId = Number(route.params.id);
+
+// 假資料，之後改成 Market API
+const market = ref({
+    marketId,
+    marketNo: "MKT20260001",
+    marketName: "秋日散步市集",
+
+    // 基本資料
+    posterUrl: "/test-images/market-demo.jpg",
+    description: "在秋日午後一起散步、吃點心、逛手作，享受舒服悠閒的市集時光。",
+    contactEmail: "market@example.com",
+
+    // 活動資訊
+    startDate: "2026-10-10",
+    endDate: "2026-10-11",
+
+    schedules: [
+        {
+            scheduleDate: "2026-10-10",
+            startTime: "13:00",
+            endTime: "20:00",
+        },
+        {
+            scheduleDate: "2026-10-11",
+            startTime: "11:00",
+            endTime: "18:00",
+        },
+    ],
+
+    city: "高雄市",
+    district: "鹽埕區",
+    address: "大勇路 1 號",
+
+    // 招募資訊
+    categories: [
+        { categoryId: 1, categoryName: "手作設計" },
+        { categoryId: 2, categoryName: "甜點飲品" },
+    ],
+
+    applicationStartDate: "2026-09-01",
+    applicationEndDate: "2026-10-05",
+
+    boothFee: 800,
+    boothLimit: 30,
+    boothWidth: 3,
+    boothDepth: 3,
+
+    recruitmentRequirements:
+        "歡迎手作、甜點、生活選物等品牌報名，請提供完整品牌介紹與商品照片。",
+
+    // 攤位配置圖
+    boothLayoutUrl: "/test-images/booth-layout-demo.jpg",
+
+    // 狀態
+    reviewStatus: 3,
+    reviewNote: "資料確認完整，審核通過。",
+    status: 1,
+
+    // 系統資訊
+    createdTime: "2026-08-20 14:32",
+    updatedTime: "2026-09-03 10:18",
+    reviewedTime: "2026-09-04 16:45",
+});
+
+const reviewStatusMap = {
+    0: "草稿",
+    1: "待審核",
+    2: "退回修改",
+    3: "審核通過",
+    4: "審核不通過",
+};
+
+const statusMap = {
+    0: "尚未上架",
+    1: "已上架",
+    2: "已下架",
+    3: "已過期",
+    4: "強制下架",
+};
+
+const statusClassMap = {
+    0: "bg-[#f0efe6] text-[#8c8777]",
+    1: "bg-[#edf1e7] text-[#626952]",
+    2: "bg-[#eee9e2] text-[#756b60]",
+    3: "bg-[#f2f1ed] text-[#99958b]",
+    4: "bg-[#f8e7e3] text-[#a94f3d]",
+};
+
+// 審核通過後才顯示市集上架狀態
+const showMarketStatus = computed(() => {
+    return market.value.reviewStatus === 3;
+});
+
+// 可編輯：退回修改，或審核通過且未過期/未強制下架
+const canEdit = computed(() => {
+    if (market.value.reviewStatus === 2) {
+        return true;
+    }
+
+    if (market.value.reviewStatus !== 3) {
+        return false;
+    }
+
+    return market.value.status !== 3 && market.value.status !== 4;
+});
+
+// 假上架 / 下架，之後換 API
+function publishMarket() {
+    market.value.status = 1;
+}
+
+function unpublishMarket() {
+    market.value.status = 2;
+}
+</script>
+
+<template>
+    <section class="m-4 sm:m-6">
+
+        <!-- 返回 -->
+        <RouterLink :to="{ name: 'organizer-markets' }" class="text-[13px] text-[#756f62] hover:text-[var(--orange)]">
+            ← 返回我的市集
+        </RouterLink>
+
+        <!-- 標題 -->
+        <div class="mt-5 flex flex-wrap items-start justify-between gap-4">
+            <div>
+                <p class="text-[12px] text-[#908878]">
+                    {{ market.marketNo }}
+                </p>
+
+                <h1 class="mt-1 text-2xl font-semibold">
+                    {{ market.marketName }}
+                </h1>
+
+                <!-- 狀態 -->
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <span class="rounded-full bg-[#f3e8d8] px-2.5 py-1
+                   text-[11px] text-[#8b684d]">
+                        {{ reviewStatusMap[market.reviewStatus] }}
+                    </span>
+
+                    <span v-if="showMarketStatus" class="rounded-full px-2.5 py-1 text-[11px]"
+                        :class="statusClassMap[market.status]">
+                        {{ statusMap[market.status] }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- 主要操作 -->
+            <div class="flex flex-wrap gap-2">
+
+                <RouterLink v-if="market.reviewStatus === 3 && market.status === 1" :to="{
+                    name: 'market',
+                    params: { id: market.marketId }
+                }" target="_blank" class="rounded-md border border-[#d8d0be]
+                 bg-[#fffdf8] px-4 py-2
+                 text-[13px] text-[#625d53]">
+                    查看公開頁面 ↗
+                </RouterLink>
+
+                <RouterLink v-if="canEdit" :to="{
+                    name: 'organizer-market-edit',
+                    params: { id: market.marketId }
+                }" class="rounded-md border border-[#d8d0be]
+                 bg-[#fffdf8] px-4 py-2
+                 text-[13px] text-[#625d53]">
+                    編輯市集
+                </RouterLink>
+
+                <button v-if="
+                    market.reviewStatus === 3 &&
+                    (market.status === 0 || market.status === 2)
+                " type="button" class="rounded-md bg-[var(--orange)] px-4 py-2
+                 text-[13px] font-medium text-white" @click="publishMarket">
+                    {{ market.status === 2 ? "重新上架" : "上架市集" }}
+                </button>
+
+                <button v-if="market.reviewStatus === 3 && market.status === 1" type="button" class="rounded-md border border-[#d8d0be]
+                 bg-[#fffdf8] px-4 py-2
+                 text-[13px] text-[#756f62]" @click="unpublishMarket">
+                    下架市集
+                </button>
+
+            </div>
+        </div>
+
+        <!-- 市集主要資料 -->
+        <div class="mt-6 grid gap-6 rounded-[7px]
+             border border-[#e5e0d5] bg-[#fffdf8]
+             p-4 sm:p-6 lg:grid-cols-[260px_1fr]">
+
+            <!-- 海報 -->
+            <div>
+                <img :src="market.posterUrl ||
+                    '/test-images/market-poster-placeholder.png'
+                    " :alt="`${market.marketName} 市集海報`" class="aspect-[3/4] w-full rounded-[7px] object-cover" />
+            </div>
+
+            <!-- 資料 -->
+            <div class="min-w-0">
+
+                <h2 class="text-lg font-semibold">
+                    市集資料
+                </h2>
+
+                <div class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                    <div>
+                        <p class="text-[12px] text-[#908878]">
+                            市集名稱
+                        </p>
+
+                        <p class="mt-1 text-[14px]">
+                            {{ market.marketName }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-[12px] text-[#908878]">聯絡信箱</p>
+                        <p class="mt-1 break-all text-[14px]">
+                            {{ market.contactEmail }}
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- 市集介紹 -->
+                <div class="mt-6 border-t border-[#eeeadf] pt-5">
+                    <p class="text-[12px] text-[#908878]">
+                        市集介紹
+                    </p>
+
+                    <p class="mt-2 whitespace-pre-line text-[14px] leading-7">
+                        {{ market.description }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 活動資訊 -->
+        <div class="mt-6 rounded-[7px] border border-[#e5e0d5]
+         bg-[#fffdf8] p-4 sm:p-6">
+            <h2 class="text-lg font-semibold">
+                活動資訊
+            </h2>
+
+            <div class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">活動日期</p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.startDate }} ～ {{ market.endDate }}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">活動地點</p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.city }} {{ market.district }}
+                    </p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <p class="text-[12px] text-[#908878]">詳細地址</p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.address }}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mt-5 border-t border-[#eeeadf] pt-5">
+                <p class="text-[12px] text-[#908878]">
+                    每日活動時間
+                </p>
+
+                <div class="mt-2 space-y-2">
+                    <div v-for="schedule in market.schedules" :key="schedule.scheduleDate"
+                        class="flex flex-wrap gap-x-6 gap-y-1 text-[14px]">
+                        <span>{{ schedule.scheduleDate }}</span>
+
+                        <span>
+                            {{ schedule.startTime }} ～ {{ schedule.endTime }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 招募資訊 -->
+        <div class="mt-6 rounded-[7px] border border-[#e5e0d5]
+         bg-[#fffdf8] p-4 sm:p-6">
+            <h2 class="text-lg font-semibold">
+                招募與攤位資訊
+            </h2>
+
+            <div class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+
+                <div class="sm:col-span-2">
+                    <p class="text-[12px] text-[#908878]">招募類別</p>
+
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        <span v-for="category in market.categories" :key="category.categoryId" class="rounded-full bg-[#f3e8d8] px-2.5 py-1
+                 text-[12px] text-[#8b684d]">
+                            {{ category.categoryName }}
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">招募日期</p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.applicationStartDate }}
+                        ～
+                        {{ market.applicationEndDate }}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">攤位費</p>
+                    <p class="mt-1 text-[14px]">
+                        NT$ {{ market.boothFee }}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">攤位名額</p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.boothLimit }} 攤
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">攤位大小</p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.boothWidth }} × {{ market.boothDepth }} 公尺
+                    </p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <p class="text-[12px] text-[#908878]">招募條件</p>
+                    <p class="mt-2 whitespace-pre-line text-[14px] leading-7">
+                        {{ market.recruitmentRequirements }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 攤位配置圖 -->
+        <div class="mt-6 rounded-[7px] border border-[#e5e0d5]
+         bg-[#fffdf8] p-4 sm:p-6">
+            <h2 class="text-lg font-semibold">
+                攤位配置圖
+            </h2>
+
+            <div v-if="market.boothLayoutUrl" class="mt-4">
+                <img :src="market.boothLayoutUrl" alt="市集攤位配置圖" class="max-h-[500px] max-w-full rounded-[7px]
+             border border-[#e5e0d5] object-contain" />
+            </div>
+
+            <p v-else class="mt-4 text-[13px] text-[#908878]">
+                尚未上傳攤位配置圖
+            </p>
+        </div>
+
+
+
+
+        <!-- 審核資訊 -->
+        <div v-if="market.reviewStatus !== 0" class="mt-6 rounded-[7px]
+             border border-[#e5e0d5] bg-[#fffdf8]
+             p-4 sm:p-6">
+            <h2 class="text-lg font-semibold">
+                審核資訊
+            </h2>
+
+            <div class="mt-4">
+                <p class="text-[12px] text-[#908878]">
+                    審核狀態
+                </p>
+
+                <p class="mt-1 text-[14px]">
+                    {{ reviewStatusMap[market.reviewStatus] }}
+                </p>
+            </div>
+
+            <div v-if="
+                market.reviewStatus === 2 ||
+                market.reviewStatus === 3 ||
+                market.reviewStatus === 4
+            " class="mt-4">
+                <p class="text-[12px] text-[#908878]">
+                    平台審核意見
+                </p>
+
+                <p class="mt-1 whitespace-pre-line text-[14px] leading-6">
+                    {{ market.reviewNote || "平台未提供審核意見。" }}
+                </p>
+            </div>
+
+            <!-- 最後審核時間 -->
+            <div v-if="market.reviewedTime" class="mt-4">
+                <p class="text-[12px] text-[#908878]">
+                    審核時間
+                </p>
+
+                <p class="mt-1 text-[14px]">
+                    {{ market.reviewedTime }}
+                </p>
+            </div>
+        </div>
+
+        <!-- 系統資訊 -->
+        <div class="mt-6 rounded-[7px] border border-[#e5e0d5]
+         bg-[#fffdf8] p-4 sm:p-6">
+            <h2 class="text-lg font-semibold">
+                系統資訊
+            </h2>
+
+            <div class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-3">
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">
+                        市集編號
+                    </p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.marketNo }}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">
+                        建立時間
+                    </p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.createdTime }}
+                    </p>
+                </div>
+
+                <div>
+                    <p class="text-[12px] text-[#908878]">
+                        最後更新時間
+                    </p>
+                    <p class="mt-1 text-[14px]">
+                        {{ market.updatedTime || "尚無更新紀錄" }}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+    </section>
+</template>
+<style scoped></style>

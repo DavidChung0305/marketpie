@@ -1,0 +1,513 @@
+﻿
+/* ========================================
+   市集派 - 後台修改付款紀錄
+   AdminPaymentEdit.css | Light / Dark
+======================================== */
+
+/* ========================================
+   淺色模式
+======================================== */
+
+.payment-edit-page {
+    --edit-primary: #AA5234;
+    --edit-primary-hover: #8F4128;
+    --edit-text: #392F29;
+    --edit-muted: #675B50;
+    --edit-border: #E8DED2;
+    --edit-card: #FFFDFB;
+    --edit-surface: #FAF5EE;
+    --edit-input-bg: #FFFCF8;
+    --edit-input-border: #BDA18B;
+    --edit-input-text: #392F29;
+    --edit-placeholder: #78695D;
+    --edit-button-text: #FFFFFF;
+    --edit-focus: rgba(170, 82, 52, .20);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--edit-text);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .payment-edit-page *,
+    .payment-edit-page *::before,
+    .payment-edit-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式
+======================================== */
+
+[data-bs-theme="dark"] .payment-edit-page {
+    --edit-primary: #E3B582;
+    --edit-primary-hover: #F0C99E;
+    --edit-text: #F7F1E8;
+    --edit-muted: #E1D6C9;
+    --edit-border: #71685E;
+    --edit-card: #49453F;
+    --edit-surface: #5C554D;
+    --edit-input-bg: #625A50;
+    --edit-input-border: #B59B81;
+    --edit-input-text: #FFF8EE;
+    --edit-placeholder: #E4D5C5;
+    --edit-button-text: #302F2B;
+    --edit-focus: rgba(227, 181, 130, .25);
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.payment-edit-page .payment-edit-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .payment-edit-page .payment-edit-page-header .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   表單
+======================================== */
+
+.payment-edit-page .payment-edit-form {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* ========================================
+   共用卡片
+======================================== */
+
+.payment-edit-page .payment-edit-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    background: var(--edit-card);
+    border: 1px solid var(--edit-border);
+    border-radius: 18px;
+    color: var(--edit-text);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .payment-edit-page .payment-edit-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+======================================== */
+
+.payment-edit-page .payment-edit-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--edit-border);
+}
+
+/* ========================================
+   區塊標題
+======================================== */
+
+.payment-edit-page .payment-edit-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.payment-edit-page .payment-edit-section-mark {
+    width: 5px;
+    height: 21px;
+    flex: 0 0 5px;
+    background: var(--edit-primary);
+    border-radius: 6px;
+}
+
+.payment-edit-page .payment-edit-section-heading h2 {
+    margin: 0;
+    color: var(--edit-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ========================================
+   卡片內容
+======================================== */
+
+.payment-edit-page .payment-edit-card-body {
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+}
+
+/* ========================================
+   驗證摘要
+======================================== */
+
+.payment-edit-page .payment-edit-validation-summary {
+    margin-bottom: 18px;
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+    .payment-edit-page
+    .payment-edit-validation-summary.validation-summary-valid {
+        display: none;
+    }
+
+    .payment-edit-page .payment-edit-validation-summary ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+[data-bs-theme="dark"]
+.payment-edit-page .payment-edit-validation-summary {
+    color: #FFAAA0;
+}
+
+/* ========================================
+   表單 Grid 共用
+======================================== */
+
+.payment-edit-page .payment-edit-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: 18px;
+}
+
+/* ========================================
+   兩欄
+   付款單號 / 金額
+   付款時間 / 建立時間
+======================================== */
+
+.payment-edit-page .payment-edit-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ========================================
+   三欄
+   付款類型 / 付款方式 / 付款狀態
+======================================== */
+
+.payment-edit-page .payment-edit-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--edit-border);
+}
+
+/* ========================================
+   表單欄位
+======================================== */
+
+.payment-edit-page .payment-edit-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* ========================================
+   欄位標題
+======================================== */
+
+.payment-edit-page .payment-edit-label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--edit-text);
+    font-size: 14px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+/* ========================================
+   Input / Select
+======================================== */
+
+.payment-edit-page .payment-edit-input,
+.payment-edit-page .payment-edit-select {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    height: 45px;
+    padding: 10px 13px;
+    background-color: var(--edit-input-bg);
+    border: 1.5px solid var(--edit-input-border);
+    border-radius: 10px;
+    color: var(--edit-input-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    outline: none;
+    color-scheme: light;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+/* ========================================
+   深色模式 Input / Select
+======================================== */
+
+[data-bs-theme="dark"] .payment-edit-page .payment-edit-input,
+[data-bs-theme="dark"] .payment-edit-page .payment-edit-select {
+    color-scheme: dark;
+}
+
+/* ========================================
+   Placeholder
+======================================== */
+
+.payment-edit-page .payment-edit-input::placeholder {
+    color: var(--edit-placeholder);
+    opacity: 1;
+}
+
+/* ========================================
+   Focus
+======================================== */
+
+.payment-edit-page .payment-edit-input:focus,
+.payment-edit-page .payment-edit-select:focus {
+    background-color: var(--edit-input-bg);
+    border-color: var(--edit-primary);
+    color: var(--edit-input-text);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--edit-focus);
+}
+
+/* ========================================
+   下拉選單
+======================================== */
+
+.payment-edit-page .payment-edit-select {
+    padding-right: 38px;
+    cursor: pointer;
+}
+
+/* ========================================
+   價格輸入群組
+======================================== */
+
+.payment-edit-page .payment-edit-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+}
+
+.payment-edit-page .payment-edit-input-prefix {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--edit-muted);
+    font-size: 13px;
+    font-weight: 750;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.payment-edit-page .payment-edit-input.has-prefix {
+    padding-left: 49px;
+}
+
+/* ========================================
+   驗證訊息
+======================================== */
+
+.payment-edit-page .payment-edit-error {
+    display: block;
+    min-height: 20px;
+    margin-top: 6px;
+    color: #B84237;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+[data-bs-theme="dark"] .payment-edit-page .payment-edit-error {
+    color: #FFAAA0;
+}
+
+.payment-edit-page .payment-edit-input.input-validation-error,
+.payment-edit-page .payment-edit-select.input-validation-error {
+    border-color: #D77C73;
+}
+
+/* ========================================
+   交易序號
+======================================== */
+
+.payment-edit-page .payment-edit-transaction-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--edit-border);
+}
+
+/* ========================================
+   底部按鈕區
+======================================== */
+
+.payment-edit-page .payment-edit-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ========================================
+   按鈕共用樣式
+======================================== */
+
+.payment-edit-page .payment-edit-save-btn,
+.payment-edit-page .payment-edit-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* ========================================
+   儲存變更
+======================================== */
+
+.payment-edit-page .payment-edit-save-btn {
+    background: var(--edit-primary);
+    border: 1px solid var(--edit-primary);
+    color: var(--edit-button-text);
+}
+
+    .payment-edit-page .payment-edit-save-btn:hover {
+        background: var(--edit-primary-hover);
+        border-color: var(--edit-primary-hover);
+        color: var(--edit-button-text);
+    }
+
+/* ========================================
+   返回列表
+======================================== */
+
+.payment-edit-page .payment-edit-back-btn {
+    background: var(--edit-card);
+    border: 1px solid var(--edit-border);
+    color: var(--edit-text);
+}
+
+    .payment-edit-page .payment-edit-back-btn:hover {
+        background: var(--edit-surface);
+        border-color: var(--edit-primary);
+        color: var(--edit-primary);
+    }
+
+    /* ========================================
+   鍵盤焦點
+======================================== */
+
+    .payment-edit-page .payment-edit-save-btn:focus-visible,
+    .payment-edit-page .payment-edit-back-btn:focus-visible {
+        outline: 3px solid var(--edit-focus);
+        outline-offset: 3px;
+    }
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .payment-edit-page {
+        padding: 8px 8px 20px;
+    }
+
+        .payment-edit-page .payment-edit-card-body {
+            padding: 24px;
+        }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .payment-edit-page {
+        padding: 8px 0 20px;
+    }
+
+        .payment-edit-page .payment-edit-card {
+            border-radius: 14px;
+        }
+
+        .payment-edit-page .payment-edit-card-header {
+            padding: 18px 16px;
+        }
+
+        .payment-edit-page .payment-edit-card-body {
+            padding: 18px 16px;
+        }
+
+        .payment-edit-page .payment-edit-grid-two {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .payment-edit-page .payment-edit-grid-three {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        .payment-edit-page .payment-edit-section-heading h2 {
+            font-size: 15px;
+        }
+}
+
+/* ========================================
+   RWD - 小螢幕
+======================================== */
+
+@media (max-width: 420px) {
+
+    .payment-edit-page .payment-edit-actions {
+        gap: 10px;
+    }
+
+    .payment-edit-page .payment-edit-save-btn,
+    .payment-edit-page .payment-edit-back-btn {
+        flex: 1 1 auto;
+    }
+}

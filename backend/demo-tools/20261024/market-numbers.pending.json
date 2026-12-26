@@ -1,0 +1,63 @@
+{
+    "Database":  "marketpiedb",
+    "AllocatedAt":  "2026-10-24T23:21:28.5373234+08:00",
+    "Sequence":  "dbo.SeqMarketNo",
+    "Numbers":  {
+                    "1038":  "MKT00000078",
+                    "1039":  "MKT00000079",
+                    "1040":  "MKT00000080",
+                    "1041":  "MKT00000081",
+                    "1042":  "MKT00000082",
+                    "1043":  "MKT00000084",
+                    "1044":  "MKT00000085",
+                    "1045":  "MKT00000086",
+                    "1046":  "MKT00000087",
+                    "1047":  "MKT00000088",
+                    "1048":  "MKT00000089",
+                    "1049":  "MKT00000090"
+                },
+    "OriginalMarketIDs":  [
+                              1038,
+                              1039,
+                              1040,
+                              1041,
+                              1042
+                          ],
+    "IssuedThisRun":  [
+                          {
+                              "MarketID":  1043,
+                              "MarketNo":  "MKT00000084",
+                              "Serial":  84
+                          },
+                          {
+                              "MarketID":  1044,
+                              "MarketNo":  "MKT00000085",
+                              "Serial":  85
+                          },
+                          {
+                              "MarketID":  1045,
+                              "MarketNo":  "MKT00000086",
+                              "Serial":  86
+                          },
+                          {
+                              "MarketID":  1046,
+                              "MarketNo":  "MKT00000087",
+                              "Serial":  87
+                          },
+                          {
+                              "MarketID":  1047,
+                              "MarketNo":  "MKT00000088",
+                              "Serial":  88
+                          },
+                          {
+                              "MarketID":  1048,
+                              "MarketNo":  "MKT00000089",
+                              "Serial":  89
+                          },
+                          {
+                              "MarketID":  1049,
+                              "MarketNo":  "MKT00000090",
+                              "Serial":  90
+                          }
+                      ]
+}

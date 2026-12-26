@@ -1,0 +1,877 @@
+﻿
+/* ========================================
+   市集派 - 後台分類一覽表
+   AdminCategoryIndex.css
+
+   Light / Dark
+
+   參考 AdminMarketIndex.css
+
+   標籤統一：
+   深淺模式皆使用淺底深字
+======================================== */
+
+/* ========================================
+   淺色模式變數
+======================================== */
+
+.category-page {
+    --cat-orange: #AA5234;
+    --cat-orange-dark: #8F4128;
+    --cat-brown: #392F29;
+    --cat-muted: #675B50;
+    --cat-border: #E8DED2;
+    --cat-card: #FFFDFB;
+    --cat-table-bg: #FFFDFB;
+    --cat-table-head: #FFF9F2;
+    --cat-table-hover: #FAF0E6;
+    --cat-input: #FFFCF8;
+    --cat-input-border: #BDA18B;
+    --cat-input-text: #392F29;
+    --cat-placeholder: #78695D;
+    --cat-focus: rgba(170, 82, 52, .20);
+    --cat-button-text: #FFFFFF;
+    --cat-soft: #FFF9F2;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--cat-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .category-page *,
+    .category-page *::before,
+    .category-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式變數
+   與 AdminMarketIndex.css 一致
+======================================== */
+
+[data-bs-theme="dark"] .category-page {
+    --cat-orange: #E3B582;
+    --cat-orange-dark: #F0C99E;
+    --cat-brown: #F7F1E8;
+    --cat-muted: #E1D6C9;
+    --cat-border: #71685E;
+    --cat-card: #49453F;
+    --cat-table-bg: #5C554D;
+    --cat-table-head: #6B6259;
+    --cat-table-hover: #686056;
+    --cat-input: #625A50;
+    --cat-input-border: #B59B81;
+    --cat-input-text: #FFF8EE;
+    --cat-placeholder: #E4D5C5;
+    --cat-focus: rgba(227, 181, 130, .25);
+    --cat-button-text: #302F2B;
+    --cat-soft: #5C554D;
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.category-page .category-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .category-page .category-page-header .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   新增分類按鈕
+======================================== */
+
+.category-page .category-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid var(--cat-orange);
+    border-radius: 10px;
+    background: var(--cat-orange);
+    color: var(--cat-button-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, border-color .2s;
+}
+
+    .category-page .category-create-btn:hover {
+        background: var(--cat-orange-dark);
+        border-color: var(--cat-orange-dark);
+        color: var(--cat-button-text);
+    }
+
+    .category-page .category-create-btn:focus-visible {
+        outline: 3px solid var(--cat-focus);
+        outline-offset: 3px;
+    }
+
+/* ========================================
+   共用卡片
+======================================== */
+
+.category-page .category-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-bottom: 24px;
+    background: var(--cat-card);
+    border: 1px solid var(--cat-border);
+    border-radius: 18px;
+    color: var(--cat-brown);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"] .category-page .category-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+======================================== */
+
+.category-page .category-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--cat-border);
+}
+
+.category-page .category-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.category-page .category-section-mark {
+    width: 5px;
+    height: 20px;
+    flex: 0 0 5px;
+    border-radius: 6px;
+    background: var(--cat-orange);
+}
+
+.category-page .category-section-heading h2 {
+    margin: 0;
+    color: var(--cat-brown);
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+/* ========================================
+   卡片內容
+======================================== */
+
+.category-page .category-card-body {
+    padding: 24px 26px;
+}
+
+/* ========================================
+   資料筆數標籤
+======================================== */
+
+.category-page .category-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border: 1px solid #CDA17E;
+    border-radius: 30px;
+    background: #F4DCC5;
+    color: #944424;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* 深色模式資料筆數 */
+
+[data-bs-theme="dark"] .category-page .category-count {
+    background: #705744;
+    border-color: #C8A17A;
+    color: #FFD19B;
+}
+
+/* ========================================
+   查詢表單
+======================================== */
+
+.category-page .category-search-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+}
+
+.category-page .category-search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1 1 340px;
+    max-width: 520px;
+    min-width: 0;
+}
+
+/* ========================================
+   查詢欄位標籤
+======================================== */
+
+.category-page .category-label {
+    margin: 0;
+    color: var(--cat-brown);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ========================================
+   查詢輸入框
+======================================== */
+
+.category-page .category-control {
+    width: 100%;
+    min-width: 0;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--cat-input-border);
+    border-radius: 10px;
+    background: var(--cat-input);
+    color: var(--cat-input-text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 550;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    color-scheme: light;
+}
+
+    .category-page .category-control::placeholder {
+        color: var(--cat-placeholder);
+        opacity: 1;
+    }
+
+    .category-page .category-control:focus {
+        border-color: var(--cat-orange);
+        background: var(--cat-input);
+        color: var(--cat-input-text);
+        box-shadow: 0 0 0 3px var(--cat-focus);
+    }
+
+[data-bs-theme="dark"] .category-page .category-control {
+    color-scheme: dark;
+}
+
+/* ========================================
+   查詢、清除按鈕
+======================================== */
+
+.category-page .category-search-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.category-page .category-search-btn,
+.category-page .category-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 45px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* 查詢按鈕 */
+
+.category-page .category-search-btn {
+    border: 1px solid var(--cat-orange);
+    background: var(--cat-orange);
+    color: var(--cat-button-text);
+}
+
+    .category-page .category-search-btn:hover {
+        background: var(--cat-orange-dark);
+        border-color: var(--cat-orange-dark);
+        color: var(--cat-button-text);
+    }
+
+/* 清除按鈕 */
+
+.category-page .category-clear-btn {
+    border: 1px solid var(--cat-input-border);
+    background: var(--cat-input);
+    color: var(--cat-input-text);
+}
+
+    .category-page .category-clear-btn:hover {
+        background: var(--cat-soft);
+        color: var(--cat-brown);
+    }
+
+    /* ========================================
+   查詢按鈕鍵盤焦點
+======================================== */
+
+    .category-page .category-search-btn:focus-visible,
+    .category-page .category-clear-btn:focus-visible {
+        outline: 3px solid var(--cat-focus);
+        outline-offset: 3px;
+    }
+
+/* ========================================
+   表格捲動區
+======================================== */
+
+.category-page .category-table-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ========================================
+   表格
+======================================== */
+
+.category-page .category-table {
+    width: 100%;
+    min-width: 1000px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--cat-table-bg);
+    color: var(--cat-brown);
+    font-size: 14px;
+    --bs-table-bg: var(--cat-table-bg);
+    --bs-table-color: var(--cat-brown);
+    --bs-table-border-color: var(--cat-border);
+}
+
+    /* ========================================
+   表頭
+======================================== */
+
+    .category-page .category-table thead,
+    .category-page .category-table thead th {
+        background: var(--cat-table-head);
+    }
+
+        .category-page .category-table thead th {
+            padding: 15px 10px;
+            border-top: 1px solid var(--cat-border);
+            border-bottom: 1px solid var(--cat-border);
+            color: var(--cat-brown);
+            font-size: 13px;
+            font-weight: 750;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+            .category-page .category-table thead th:first-child {
+                border-left: 1px solid var(--cat-border);
+                border-radius: 10px 0 0 0;
+            }
+
+            .category-page .category-table thead th:last-child {
+                border-right: 1px solid var(--cat-border);
+                border-radius: 0 10px 0 0;
+            }
+
+[data-bs-theme="dark"] .category-page .category-table thead th {
+    border-bottom-color: #928071;
+}
+
+/* ========================================
+   表格內容
+======================================== */
+
+.category-page .category-table tbody td {
+    padding: 16px 10px;
+    background: var(--cat-table-bg);
+    border-bottom: 1px solid var(--cat-border);
+    color: var(--cat-brown);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    vertical-align: middle;
+    text-align: center;
+    transition: background .2s;
+}
+
+.category-page .category-table tbody tr:hover td {
+    background: var(--cat-table-hover);
+}
+
+.category-page .category-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   七欄寬度
+   合計 100%
+======================================== */
+
+.category-page .col-sort {
+    width: 6%;
+}
+
+.category-page .col-name {
+    width: 16%;
+}
+
+.category-page .col-description {
+    width: 25%;
+}
+
+.category-page .col-status {
+    width: 10%;
+}
+
+.category-page .col-created {
+    width: 17%;
+}
+
+.category-page .col-staff {
+    width: 12%;
+}
+
+.category-page .col-action {
+    width: 14%;
+}
+
+/* ========================================
+   表格欄位對齊
+======================================== */
+
+.category-page .category-table .col-sort,
+.category-page .category-table .col-status,
+.category-page .category-table .col-created,
+.category-page .category-table .col-staff,
+.category-page .category-table .col-action {
+    text-align: center;
+}
+
+.category-page .category-table tbody td.col-name,
+.category-page .category-table tbody td.col-description {
+    text-align: left;
+}
+
+/* ========================================
+   序號
+======================================== */
+
+.category-page .category-table thead th.col-sort {
+    color: var(--cat-brown);
+    font-weight: 800;
+    text-align: center;
+}
+
+/* 序號資料 */
+
+.category-page .category-table tbody td.col-sort {
+    color: var(--cat-brown);
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   分類名稱
+======================================== */
+
+.category-page .category-name {
+    color: var(--cat-brown);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+[data-bs-theme="dark"] .category-page .category-name {
+    color: #FFF4E7;
+    font-weight: 650;
+}
+
+/* ========================================
+   分類描述
+======================================== */
+
+.category-page .category-description {
+    display: block;
+    color: var(--cat-muted);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+[data-bs-theme="dark"] .category-page .category-description {
+    color: #E5D9CC;
+    font-weight: 550;
+}
+
+/* ========================================
+   狀態標籤共用樣式
+
+   參考 AdminMarketIndex.css
+======================================== */
+
+.category-page .category-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ========================================
+   狀態標籤圓點
+======================================== */
+
+.category-page .category-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ========================================
+   啟用：綠色
+
+   淺色／深色模式一致
+======================================== */
+
+.category-page .category-status-active {
+    background: #DCF1E3;
+    color: #236C45;
+}
+
+/* ========================================
+   停用：灰色
+
+   淺色／深色模式一致
+======================================== */
+
+.category-page .category-status-inactive {
+    background: #EAE5DF;
+    color: #5C554E;
+}
+
+/* ========================================
+   深色模式狀態標籤
+
+   不改成深底淺字
+   完全沿用淺色模式配色
+======================================== */
+
+[data-bs-theme="dark"] .category-page .category-status-active {
+    background: #DCF1E3;
+    color: #236C45;
+    border: none;
+}
+
+[data-bs-theme="dark"] .category-page .category-status-inactive {
+    background: #EAE5DF;
+    color: #5C554E;
+    border: none;
+}
+
+/* ========================================
+   操作按鈕
+======================================== */
+
+.category-page .category-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.category-page .category-edit-btn,
+.category-page .category-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 35px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* ========================================
+   修改按鈕
+======================================== */
+
+.category-page .category-edit-btn {
+    border: 1px solid var(--cat-orange);
+    background: var(--cat-orange);
+    color: var(--cat-button-text);
+}
+
+    .category-page .category-edit-btn:hover {
+        background: var(--cat-orange-dark);
+        border-color: var(--cat-orange-dark);
+        color: var(--cat-button-text);
+    }
+
+/* ========================================
+   刪除按鈕
+======================================== */
+
+.category-page .category-delete-btn {
+    border: 1px solid #E5B6AF;
+    background: #FFF9F8;
+    color: #B75F56;
+}
+
+    .category-page .category-delete-btn:hover {
+        background: #B75F56;
+        border-color: #B75F56;
+        color: #FFFFFF;
+    }
+
+/* ========================================
+   深色模式：修改按鈕
+======================================== */
+
+[data-bs-theme="dark"] .category-page .category-edit-btn {
+    background: #F0C99E;
+    border-color: #E3B582;
+    color: #493020;
+    font-weight: 750;
+}
+
+    [data-bs-theme="dark"] .category-page .category-edit-btn:hover {
+        background: #FFE0B9;
+        border-color: #FFE0B9;
+        color: #39291F;
+    }
+
+/* ========================================
+   深色模式：刪除按鈕
+======================================== */
+
+[data-bs-theme="dark"] .category-page .category-delete-btn {
+    background: #F4D4CE;
+    border-color: #E6B3AA;
+    color: #8C3E35;
+    font-weight: 750;
+}
+
+    [data-bs-theme="dark"] .category-page .category-delete-btn:hover {
+        background: #FFE2DC;
+        border-color: #FFE2DC;
+        color: #742D26;
+    }
+
+/* ========================================
+   操作按鈕鍵盤焦點
+======================================== */
+
+.category-page .category-edit-btn:focus-visible,
+.category-page .category-delete-btn:focus-visible {
+    outline: 3px solid var(--cat-focus);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   無資料提示
+======================================== */
+
+.category-page .category-table tbody td.category-empty {
+    padding: 42px 16px;
+    text-align: center;
+    color: var(--cat-muted);
+}
+
+.category-page .category-empty i {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--cat-muted);
+    font-size: 26px;
+}
+
+.category-page .category-empty span {
+    display: block;
+    color: var(--cat-muted);
+    font-size: 14px;
+    font-weight: 550;
+}
+
+/* ========================================
+   表格水平捲軸
+======================================== */
+
+.category-page .category-table-responsive::-webkit-scrollbar {
+    height: 10px;
+}
+
+.category-page .category-table-responsive::-webkit-scrollbar-track {
+    background: #F1EBE5;
+    border-radius: 10px;
+}
+
+.category-page .category-table-responsive::-webkit-scrollbar-thumb {
+    background: #B9A99B;
+    border: 2px solid #F1EBE5;
+    border-radius: 10px;
+}
+
+[data-bs-theme="dark"] .category-page .category-table-responsive {
+    scrollbar-color: #8C7B6C #49453F;
+}
+
+    [data-bs-theme="dark"] .category-page .category-table-responsive::-webkit-scrollbar-track {
+        background: #49453F;
+    }
+
+    [data-bs-theme="dark"] .category-page .category-table-responsive::-webkit-scrollbar-thumb {
+        background: #8C7B6C;
+        border-color: #49453F;
+    }
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .category-page {
+        padding: 8px 8px 20px;
+    }
+
+        .category-page .category-card-body {
+            padding: 20px 16px;
+        }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .category-page {
+        padding: 8px 0 20px;
+    }
+
+        .category-page .category-page-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 15px;
+        }
+
+        .category-page .category-create-btn {
+            align-self: flex-start;
+        }
+
+        .category-page .category-card {
+            border-radius: 14px;
+        }
+
+        .category-page .category-card-header {
+            padding: 18px 16px;
+        }
+
+        .category-page .category-card-body {
+            padding: 18px 12px;
+        }
+
+        .category-page .category-search-form {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .category-page .category-search-field {
+            flex: none;
+            width: 100%;
+            max-width: none;
+        }
+
+        .category-page .category-search-actions {
+            width: 100%;
+        }
+
+        .category-page .category-search-btn,
+        .category-page .category-clear-btn {
+            flex: 1;
+        }
+
+        .category-page .category-table {
+            min-width: 950px;
+        }
+}
+
+/* ========================================
+   RWD - 小螢幕
+======================================== */
+
+@media (max-width: 420px) {
+
+    .category-page .category-card-header {
+        gap: 10px;
+    }
+
+    .category-page .category-count {
+        font-size: 11px;
+        padding: 6px 9px;
+    }
+
+    .category-page .category-section-heading h2 {
+        font-size: 15px;
+    }
+}

@@ -1,0 +1,389 @@
+@model IEnumerable<prjMarketPie.ViewModels.CRolePermissionViewModel>
+
+@{
+    ViewData["Title"] = "身分權限管理";
+    var currentRoleId = (int?)ViewBag.CurrentRoleId;
+    var permissionGroups = Model.GroupBy(x => new
+    {
+        x.PermissionId,
+        x.PermissionCode,
+        x.PermissionName,
+        x.Description
+    });
+
+    var userMatrix =
+        ViewBag.UserMatrix as List<prjMarketPie.ViewModels.CRolePermissionViewModel>
+        ?? new List<prjMarketPie.ViewModels.CRolePermissionViewModel>();
+
+    var userPermissionGroups = userMatrix.GroupBy(x => new
+    {
+        x.PermissionId,
+        x.PermissionCode,
+        x.PermissionName,
+        x.Description
+    });
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminRolePermission.css"
+      asp-append-version="true" />
+
+<!-- 深淺模式由 _AdminLayout 統一管理 -->
+<div class="role-permission-page" data-page="role-permission">
+
+    @Html.AntiForgeryToken()
+
+    <!-- 後台共用頁面標題 -->
+    @await Html.PartialAsync(
+        "_AdminPageHeader",
+        (
+            Title: "身分權限管理",
+            Subtitle: "設定不同身分可以使用的功能與權限"
+        )
+    )
+
+    <!-- 下方保留原本的 Admin / User 頁籤及權限矩陣 -->
+    <!-- Admin / User 頁籤 -->
+    <div class="rp-tabs">
+        <button type="button"
+                id="tabAdmin"
+                class="rp-tab active">
+            Admin | 平台人員
+        </button>
+        <button type="button"
+                id="tabUser"
+                class="rp-tab">
+            User | 前台使用者
+        </button>
+    </div>
+    <!-- 權限矩陣卡片 -->
+    <div class="rp-card">
+        <!-- 卡片標題與操作按鈕 -->
+        <div class="rp-card-header">
+            <div class="rp-card-heading">
+                <h3 id="permissionPanelTitle"
+                    class="rp-card-title">
+                    平台人員權限
+                </h3>
+                <p id="permissionPanelDescription"
+                   class="rp-card-description">
+                    管理平台人員可使用的功能與權限
+                </p>
+            </div>
+            <!-- Admin / User 共用操作按鈕 -->
+            @if (ViewBag.CanEditPermission == true)
+            {
+                <div class="rp-actions">
+                    <button type="button"
+                            id="btnEditPermission"
+                            class="rp-btn-primary">
+                        修改權限
+                    </button>
+                    <button type="button"
+                            id="btnSavePermission"
+                            class="rp-btn-primary"
+                            style="display:none;">
+                        儲存變更
+                    </button>
+                    <button type="button"
+                            id="btnCancelPermission"
+                            class="rp-btn-secondary"
+                            style="display:none;">
+                        取消變更
+                    </button>
+                </div>
+            }
+
+        </div>
+        <!-- 表格水平捲動容器 -->
+        <div class="rp-table-container">
+            <!-- 平台人員權限矩陣 -->
+            <div id="adminPermissionPanel">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th class="rp-permission-column">
+                                功能權限
+                            </th>
+                            <th class="rp-description-column">
+                                權限說明
+                            </th>
+                            <th>最高管理者</th>
+                            <th>管理者</th>
+                            <th>客服</th>
+                            <th>一般員工</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var p in permissionGroups)
+                        {
+                            <tr>
+                                <!-- 權限代碼在上，名稱在下 -->
+                                <td>
+                                    <div class="rp-permission-info">
+                                        <span class="rp-permission-code">
+                                            @p.Key.PermissionCode
+                                        </span>
+                                        <span class="rp-permission-name">
+                                            @p.Key.PermissionName
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="rp-description-cell">
+                                    @p.Key.Description
+                                </td>
+                                @foreach (var r in p.OrderBy(x => x.RoleId))
+                                {
+                                    <td class="rp-status-cell">
+                                        <button type="button"
+                                                class="btn permission-btn"
+                                                data-permission-id="@r.PermissionId"
+                                                data-role-id="@r.RoleId"
+                                                data-original="@r.IsActive.ToString().ToLower()"
+                                                data-current="@r.IsActive.ToString().ToLower()"
+                                                disabled>
+                                            @(r.IsActive ? "已啟用" : "未啟用")
+                                        </button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <!-- 前台使用者權限矩陣 -->
+            <div id="userPermissionPanel"
+                 style="display:none;">
+                <table class="rp-table">
+                    <thead>
+                        <tr>
+                            <th class="rp-permission-column">
+                                功能權限
+                            </th>
+                            <th class="rp-description-column">
+                                權限說明
+                            </th>
+                            <th>主辦方</th>
+                            <th>攤商</th>
+                            <th>一般會員</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var p in userPermissionGroups)
+                        {
+                            <tr>
+                                <!-- 權限代碼在上，名稱在下 -->
+                                <td>
+                                    <div class="rp-permission-info">
+                                        <span class="rp-permission-code">
+                                            @p.Key.PermissionCode
+                                        </span>
+
+                                        <span class="rp-permission-name">
+                                            @p.Key.PermissionName
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="rp-description-cell">
+                                    @p.Key.Description
+                                </td>
+                                @foreach (var r in p.OrderBy(x => x.RoleId))
+                                {
+                                    <td class="rp-status-cell">
+                                        <button type="button"
+                                                class="btn permission-btn"
+                                                data-permission-id="@r.PermissionId"
+                                                data-role-id="@r.RoleId"
+                                                data-original="@r.IsActive.ToString().ToLower()"
+                                                data-current="@r.IsActive.ToString().ToLower()"
+                                                disabled>
+                                            @(r.IsActive ? "已啟用" : "未啟用")
+                                        </button>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script>
+        // 目前顯示的矩陣
+        let currentPanel = "#adminPermissionPanel";
+        // 取得目前矩陣的所有權限按鈕
+        function getCurrentButtons() {
+            return $(currentPanel).find(".permission-btn");
+        }
+        // 檢查指定權限有沒有未儲存的變更
+        function checkHasChanges(panel = currentPanel) {
+            let hasChanges = false;
+            $(panel).find(".permission-btn").each(function () {
+                const original = $(this).attr("data-original");
+                const current = $(this).attr("data-current");
+                if (original !== current) {
+                    hasChanges = true;
+                    // 若有找到一個不同就不用再繼續找
+                    return false;
+                }
+            });
+            return hasChanges;
+        }
+        // 切換頁籤
+        function switchTab(panel) {
+            if (panel === currentPanel) return;
+            // 若正在編輯，詢問是否取消變更
+            const isEditing = $("#btnSavePermission").is(":visible");
+            if (isEditing) {
+                if (checkHasChanges()) {
+                    if (!confirm("目前尚有未儲存的變更，切換頁面將取消變更，確定要切換嗎?")) {
+                        return;
+                    }
+                }
+                // 恢復原本的權限狀態
+                getCurrentButtons().each(function () {
+                    const original = $(this).attr("data-original");
+                    $(this).attr("data-current", original);
+                    $(this).text(original === "true" ? "已啟用" : "未啟用");
+                    $(this).prop("disabled", true);
+                });
+                resetEditButtons();
+            }
+            currentPanel = panel;
+            $("#adminPermissionPanel").toggle(panel === "#adminPermissionPanel");
+            $("#userPermissionPanel").toggle(panel === "#userPermissionPanel");
+            $("#tabAdmin").toggleClass("active", panel === "#adminPermissionPanel");
+            $("#tabUser").toggleClass("active", panel === "#userPermissionPanel");
+            // 切換卡片標題
+            const isAdmin = panel === "#adminPermissionPanel";
+            $("#permissionPanelTitle").text(
+                isAdmin ? "平台人員權限" : "前台使用者權限"
+            );
+            $("#permissionPanelDescription").text(
+                isAdmin ? "管理平台人員可使用的功能與權限" : "管理主辦方、攤商及一般會員可使用的功能與權限"
+            )
+        }
+        // 恢復操作按鈕
+        function resetEditButtons() {
+            $("#btnSavePermission, #btnCancelPermission").hide();
+            $("#btnEditPermission").show();
+        }
+        $("#tabAdmin").click(function () {
+            switchTab("#adminPermissionPanel")
+        });
+        $("#tabUser").click(function () {
+            switchTab("#userPermissionPanel")
+        });
+        // 點擊'權限變更'
+        const currentRoleId = @(currentRoleId ?? 0);
+        const ROLE_TOP_ADMIN = @((int)prjMarketPie.Models.CEnums.Role.最高管理者);
+        const ROLE_ADMIN = @((int)prjMarketPie.Models.CEnums.Role.管理者);
+        function canModifyRole(targetRoleId) {
+            if (currentRoleId === ROLE_TOP_ADMIN) {
+                return targetRoleId !== ROLE_TOP_ADMIN;
+            }
+            if (currentRoleId === ROLE_ADMIN) {
+                return targetRoleId !== ROLE_TOP_ADMIN && targetRoleId !== ROLE_ADMIN;
+            }
+            return false;
+        }
+        $("#btnEditPermission").click(function () {
+            getCurrentButtons().each(function () {
+                const targetRoleId = Number($(this).attr("data-role-id"));
+                $(this).prop("disabled", !canModifyRole(targetRoleId));
+            });
+            // 隱藏'修改權限'按鈕
+            $(this).hide();
+            // 顯示'儲存變更'和'取消變更'按鈕
+            $("#btnSavePermission, #btnCancelPermission").show();
+        });
+        // 點擊權限的狀態
+        $(".permission-btn").click(function () {
+            const original = $(this).attr("data-original");
+            const current = $(this).attr("data-current");
+            const newCurrent = current === "true" ? "false" : "true";
+            $(this).attr("data-current", newCurrent);
+            // 切換目前狀態
+            if (newCurrent === original) {
+                $(this).text(newCurrent === "true" ? "已啟用" : "未啟用");
+            } else {
+                $(this).text(newCurrent === "true" ? "待啟用" : "待停用");
+            }
+        });
+        // 點擊'儲存變更'
+        $("#btnSavePermission").on("click", async function () {
+            const changedPermissions = [];
+            getCurrentButtons().each(function () {
+                const original = $(this).attr("data-original");
+                const current = $(this).attr("data-current");
+                // 狀態真的有改變才會加入陣列
+                if (original !== current) {
+                    changedPermissions.push({
+                        permissionId: Number($(this).attr("data-permission-id")),
+                        roleId: Number($(this).attr("data-role-id")),
+                        isActive: current === "true"
+                    });
+                }
+            });
+            if (changedPermissions.length === 0) {
+                alert("目前沒有變更的權限");
+                return;
+            }
+            const saveButton = $(this);
+            saveButton.prop("disabled", true);
+            try {
+                await axios.post('@Url.Action("UpdateRolePermissionMatrix", "AdminRolePermission")', changedPermissions, {
+                    headers: {
+                        RequestVerificationToken: document.querySelector('input[name="__RequestVerificationToken"]').value
+                    }
+                });
+                getCurrentButtons().each(function () {
+                    const current = $(this).attr("data-current");
+                    $(this).attr("data-original", current);
+                    $(this).text(current === "true" ? "已啟用" : "未啟用");
+                    $(this).prop("disabled", true);
+                });
+                resetEditButtons();
+                alert("權限變更成功")
+            }
+            catch (err) {
+                alert("權限變更失敗")
+                console.log(err);
+            }
+            finally {
+                saveButton.prop("disabled", false);
+            }
+        });
+        // 點擊'取消變更'
+        $("#btnCancelPermission").click(function () {
+            if (checkHasChanges()) {
+                if (!confirm("確定要取消目前尚未儲存變更的權限嗎?")) {
+                    return;
+                }
+            }
+            getCurrentButtons().each(function () {
+                const original = $(this).attr("data-original");
+                // current恢復成original
+                $(this).attr("data-current", original);
+                // 畫面文字恢復成'已啟用'或'未啟用'
+                $(this).text(original === "true" ? "已啟用" : "未啟用")
+                $(this).prop("disabled", true);
+            });
+            resetEditButtons();
+        })
+        // 離開頁面檢查
+        $(".sidebar-link").click(function (e) {
+            if (checkHasChanges("#adminPermissionPanel") || checkHasChanges("#userPermissionPanel")) {
+                const leavePage = confirm("目前有尚未儲存的變更，離開頁面變更不會儲存，確定要離開嗎?");
+                if (!leavePage) {
+                    e.preventDefault();
+                }
+            }
+        });
+    </script>
+}

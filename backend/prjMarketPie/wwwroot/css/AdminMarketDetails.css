@@ -1,0 +1,662 @@
+﻿
+/* ========================================
+   市集派 - 後台市集詳細資料
+   AdminMarketDetails.css | Light / Dark
+   參考 AdminUserIndex.css
+   ======================================== */
+
+/* ========================================
+   淺色模式
+   ======================================== */
+
+.market-details-page {
+    --details-orange: #AA5234;
+    --details-orange-dark: #8F4128;
+    --details-brown: #392F29;
+    --details-muted: #675B50;
+    --details-border: #E8DED2;
+    --details-card: #FFFDFB;
+    --details-table-bg: #FFFDFB;
+    --details-table-head: #FFF9F2;
+    --details-table-hover: #FAF0E6;
+    --details-input: #FFFCF8;
+    --details-input-border: #BDA18B;
+    --details-input-text: #392F29;
+    --details-label: #514036;
+    --details-focus: rgba(170, 82, 52, .20);
+    --details-button-text: #FFFFFF;
+    padding: 8px 12px 24px;
+    color: var(--details-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    min-width: 0;
+}
+
+/* ========================================
+   深色模式
+   ======================================== */
+
+[data-bs-theme="dark"] .market-details-page {
+    --details-orange: #E3B582;
+    --details-orange-dark: #F0C99E;
+    --details-brown: #F7F1E8;
+    --details-muted: #E1D6C9;
+    --details-border: #71685E;
+    --details-card: #49453F;
+    --details-table-bg: #5C554D;
+    --details-table-head: #6B6259;
+    --details-table-hover: #686056;
+    --details-input: #625A50;
+    --details-input-border: #B59B81;
+    --details-input-text: #FFF8EE;
+    --details-label: #F0E4D6;
+    --details-focus: rgba(227, 181, 130, .25);
+    --details-button-text: #302F2B;
+}
+
+/* ========================================
+   頁面標題
+   ======================================== */
+
+.market-details-page-header {
+    margin-bottom: 26px;
+}
+
+    .market-details-page-header .mp-page-header {
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   共用卡片
+   ======================================== */
+
+.market-details-page .market-details-card {
+    background: var(--details-card);
+    border: 1px solid var(--details-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    margin-bottom: 24px;
+    color: var(--details-brown);
+    overflow: hidden;
+    min-width: 0;
+}
+
+[data-bs-theme="dark"] .market-details-page .market-details-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+   ======================================== */
+
+.market-details-page .market-details-card-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--details-border);
+}
+
+.market-details-page .market-details-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.market-details-page .market-details-section-mark {
+    width: 5px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--details-orange);
+    flex: 0 0 5px;
+}
+
+.market-details-page .market-details-section-heading h2 {
+    margin: 0;
+    color: var(--details-brown);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+/* ========================================
+   卡片內容
+   ======================================== */
+
+.market-details-page .market-details-card-body {
+    padding: 24px 28px;
+}
+
+/* ========================================
+   詳細資料清單
+   ======================================== */
+
+.market-details-page .market-details-info-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin: 0;
+    padding: 0;
+}
+
+.market-details-page .market-details-info-item {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--details-border);
+}
+
+    .market-details-page .market-details-info-item:first-child {
+        padding-top: 4px;
+    }
+
+    .market-details-page .market-details-info-item:last-child {
+        padding-bottom: 4px;
+        border-bottom: none;
+    }
+
+    .market-details-page .market-details-info-item dt {
+        margin: 0;
+        color: var(--details-label);
+        font-size: 14px;
+        font-weight: 750;
+        line-height: 1.7;
+    }
+
+    .market-details-page .market-details-info-item dd {
+        margin: 0;
+        min-width: 0;
+        color: var(--details-brown);
+        font-size: 14px;
+        font-weight: 550;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+.market-details-page .market-details-emphasis {
+    font-size: 15px !important;
+    font-weight: 750 !important;
+}
+
+.market-details-page .market-details-multiline {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   尚未設定／空資料
+   ======================================== */
+
+.market-details-page .market-details-empty {
+    color: var(--details-muted);
+    font-size: 13px;
+    font-weight: 550;
+}
+
+/* ========================================
+   市集海報
+   ======================================== */
+
+.market-details-page .market-details-poster {
+    display: block;
+    max-width: 240px;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--details-border);
+    border-radius: 10px;
+    background: var(--details-table-head);
+    padding: 5px;
+}
+
+/* ========================================
+   攤位配置圖
+   ======================================== */
+
+.market-details-page .market-details-image-link {
+    display: inline-block;
+    max-width: 100%;
+    text-decoration: none;
+}
+
+.market-details-page .market-details-layout-image {
+    display: block;
+    max-width: 400px;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid var(--details-border);
+    border-radius: 10px;
+    background: var(--details-table-head);
+    padding: 5px;
+    transition: border-color .2s, transform .2s;
+}
+
+.market-details-page .market-details-image-link:hover
+.market-details-layout-image {
+    border-color: var(--details-orange);
+    transform: translateY(-2px);
+}
+
+.market-details-page .market-details-image-hint {
+    margin-top: 7px;
+    color: var(--details-muted);
+    font-size: 12px;
+    font-weight: 550;
+}
+
+/* ========================================
+   招募類別標籤
+   ======================================== */
+
+.market-details-page .market-details-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.market-details-page .market-details-category-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: #F7E8D8;
+    color: #89502F;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+[data-bs-theme="dark"] .market-details-page
+.market-details-category-tag {
+    background: #F7E8D8;
+    color: #89502F;
+}
+
+/* ========================================
+   活動與審核狀態標籤
+   淺底深字，深色模式也保持清楚
+   ======================================== */
+
+.market-details-page .market-details-status-tag,
+.market-details-page .market-details-booth-assigned {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.market-details-page .market-details-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 7px;
+}
+
+/* ---------- 活動狀態 ---------- */
+
+/* 尚未上架 */
+.market-details-page .status-unpublished {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* 已上架 */
+.market-details-page .status-published {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* 已下架 */
+.market-details-page .status-unlisted {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* 已過期 */
+.market-details-page .status-expired {
+    color: #53538B;
+    background: #EAE8FA;
+}
+
+/* 強制下架 */
+.market-details-page .status-forced {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* 未知狀態 */
+.market-details-page .status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ---------- 審核狀態 ---------- */
+
+/* 待審核 */
+.market-details-page .review-pending {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* 退回修改 */
+.market-details-page .review-returned {
+    color: #9B542C;
+    background: #FBE3D0;
+}
+
+/* 審核通過 */
+.market-details-page .review-approved {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* 審核不通過 */
+.market-details-page .review-rejected {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* 未知審核狀態 */
+.market-details-page .review-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* 深色模式沿用淺底深字，不需要反轉顏色 */
+
+/* ========================================
+   攤位安排狀態
+   ======================================== */
+
+.market-details-page .market-details-booth-assigned {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+.market-details-page .market-details-booth-unassigned {
+    color: var(--details-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* ========================================
+   每日活動時間／攤位明細表格
+   ======================================== */
+
+.market-details-page .market-details-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--details-border);
+    border-radius: 10px;
+}
+
+.market-details-page .market-details-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--details-table-bg);
+    color: var(--details-brown);
+    font-size: 13px;
+}
+
+    .market-details-page .market-details-table thead th {
+        padding: 13px 16px;
+        background: var(--details-table-head);
+        color: var(--details-brown);
+        font-weight: 750;
+        text-align: center;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--details-border);
+    }
+
+    .market-details-page .market-details-table tbody td {
+        padding: 13px 16px;
+        background: var(--details-table-bg);
+        color: var(--details-brown);
+        text-align: center;
+        vertical-align: middle;
+        border-bottom: 1px solid var(--details-border);
+        font-weight: 550;
+    }
+
+    .market-details-page .market-details-table tbody tr:hover td {
+        background: var(--details-table-hover);
+    }
+
+    .market-details-page .market-details-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* 每日活動時間表格 */
+
+.market-details-page .market-details-schedule-table {
+    min-width: 350px;
+}
+
+/* 攤位明細表格 */
+
+.market-details-page .market-details-booth-table {
+    min-width: 500px;
+}
+
+    .market-details-page .market-details-booth-table tbody td:nth-child(2) {
+        text-align: left;
+    }
+
+/* ========================================
+   攤位配置明細
+   ======================================== */
+
+.market-details-page .market-details-booth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.market-details-page .market-details-booth-heading {
+    min-width: 0;
+}
+
+.market-details-page .market-details-booth-summary {
+    margin: 8px 0 0 15px;
+    color: var(--details-muted);
+    font-size: 13px;
+    font-weight: 550;
+}
+
+    .market-details-page .market-details-booth-summary strong {
+        color: var(--details-orange);
+        font-weight: 800;
+    }
+
+.market-details-page .market-details-booth-body {
+    padding-top: 22px;
+}
+
+/* 展開／收合按鈕 */
+
+.market-details-page .market-details-btn-collapse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 15px;
+    min-height: 40px;
+    border: 1px solid var(--details-input-border);
+    border-radius: 10px;
+    background: var(--details-input);
+    color: var(--details-input-text);
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+    .market-details-page .market-details-btn-collapse:hover {
+        background: var(--details-table-head);
+        border-color: var(--details-orange);
+    }
+
+    .market-details-page .market-details-btn-collapse i {
+        transition: transform .2s ease;
+    }
+
+    .market-details-page .market-details-btn-collapse[aria-expanded="true"] i {
+        transform: rotate(180deg);
+    }
+
+/* ========================================
+   底部操作按鈕
+   ======================================== */
+
+.market-details-page .market-details-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+    padding-bottom: 8px;
+}
+
+.market-details-page .market-details-btn-primary,
+.market-details-page .market-details-btn-outline,
+.market-details-page .market-details-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+/* 審核 */
+
+.market-details-page .market-details-btn-primary {
+    border: 1px solid var(--details-orange);
+    background: var(--details-orange);
+    color: var(--details-button-text);
+}
+
+    .market-details-page .market-details-btn-primary:hover {
+        background: var(--details-orange-dark);
+        border-color: var(--details-orange-dark);
+        color: var(--details-button-text);
+        transform: translateY(-1px);
+    }
+
+/* 編輯 */
+
+.market-details-page .market-details-btn-outline {
+    border: 1px solid #CDA482;
+    background: #FFF2E5;
+    color: #95502E;
+}
+
+    .market-details-page .market-details-btn-outline:hover {
+        background: #F6DFCB;
+        color: #793B20;
+    }
+
+[data-bs-theme="dark"] .market-details-page .market-details-btn-outline {
+    border-color: #B99B7D;
+    background: #655344;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"] .market-details-page .market-details-btn-outline:hover {
+        background: #79614D;
+        color: #FFF1DE;
+    }
+
+/* 返回市集列表 */
+
+.market-details-page .market-details-btn-reset {
+    border: 1px solid var(--details-input-border);
+    background: var(--details-input);
+    color: var(--details-input-text);
+}
+
+    .market-details-page .market-details-btn-reset:hover {
+        background: var(--details-table-head);
+        color: var(--details-brown);
+    }
+
+/* ========================================
+   響應式
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .market-details-page {
+        padding: 8px 8px 20px;
+    }
+
+        .market-details-page .market-details-info-item {
+            grid-template-columns: 160px minmax(0, 1fr);
+        }
+}
+
+@media (max-width: 600px) {
+
+    .market-details-page .market-details-card-header {
+        padding: 18px 16px;
+    }
+
+    .market-details-page .market-details-card-body {
+        padding: 20px 16px;
+    }
+
+    .market-details-page .market-details-info-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 15px 2px;
+    }
+
+    .market-details-page .market-details-poster,
+    .market-details-page .market-details-layout-image {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .market-details-page .market-details-booth-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .market-details-page .market-details-booth-summary {
+        margin-left: 15px;
+    }
+
+    .market-details-page .market-details-btn-collapse {
+        width: 100%;
+    }
+
+    .market-details-page .market-details-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .market-details-page .market-details-btn-primary,
+    .market-details-page .market-details-btn-outline,
+    .market-details-page .market-details-btn-reset {
+        width: 100%;
+    }
+}

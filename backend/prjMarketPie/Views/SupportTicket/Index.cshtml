@@ -1,0 +1,251 @@
+﻿
+@model IEnumerable<prjMarketPie.Models.CSupportTicketWrap>
+
+@{
+    ViewData["Title"] = "客服案件管理";
+
+    var tickets = Model?.ToList()
+        ?? new List<prjMarketPie.Models.CSupportTicketWrap>();
+
+    int totalCount = tickets.Count;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminSupportTicketIndex.css"
+      asp-append-version="true" />
+
+<div class="support-ticket-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="support-ticket-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "客服案件管理",
+                Subtitle: "查看客服案件、問題分類與處理進度"
+            )
+        )
+
+    </div>
+
+    @* ========================================
+       客服案件列表
+    ======================================== *@
+
+    <section class="support-ticket-list-card">
+
+        <div class="support-ticket-list-header">
+
+            <div class="support-ticket-section-heading">
+
+                <span class="support-ticket-section-mark"></span>
+
+                <h2>客服案件列表</h2>
+
+            </div>
+
+            <span class="support-ticket-count">
+                共 @totalCount 筆
+            </span>
+
+        </div>
+
+        <div class="support-ticket-table-wrapper">
+
+            <table class="support-ticket-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="col-index">
+                            序
+                        </th>
+
+                        <th class="col-ticket-no">
+                            @Html.DisplayNameFor(model => model.TicketNo)
+                        </th>
+
+                        <th class="col-category">
+                            類別
+                        </th>
+
+                        <th class="col-subject">
+                            @Html.DisplayNameFor(model => model.Subject)
+                        </th>
+
+                        <th class="col-status">
+                            @Html.DisplayNameFor(model => model.Status)
+                        </th>
+
+                        <th class="col-date">
+                            @Html.DisplayNameFor(model => model.CreatedTime)
+                        </th>
+
+                        <th class="col-date">
+                            @Html.DisplayNameFor(model => model.UpdatedTime)
+                        </th>
+
+                        <th class="col-actions">
+                            操作
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (totalCount == 0)
+                    {
+                        <tr>
+
+                            <td colspan="8"
+                                class="support-ticket-empty">
+
+                                <div class="support-ticket-empty-content">
+
+                                    <i class="bi bi-inbox"></i>
+
+                                    <span>目前沒有客服案件</span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+                    else
+                    {
+                        int count = 0;
+
+                        foreach (var item in tickets)
+                        {
+                            count++;
+
+                            @* ========================================
+                               案件類別：僅設定 CSS 類別
+                            ======================================== *@
+
+                            string categoryClass = item.CategoryName switch
+                            {
+                                "一般問題" => "ticket-category-general",
+                                "帳號問題" => "ticket-category-account",
+                                "刊登問題" => "ticket-category-listing",
+                                "修改申請" => "ticket-category-change",
+                                "審核問題" => "ticket-category-review",
+                                "報名問題" => "ticket-category-registration",
+                                "繳費問題" => "ticket-category-payment",
+                                "檢舉用戶" => "ticket-category-report",
+                                "其他問題" => "ticket-category-other",
+                                _ => "ticket-category-default"
+                            };
+
+                            @* ========================================
+                               處理狀態：僅設定 CSS 類別
+                            ======================================== *@
+
+                            string statusClass = item.Status switch
+                            {
+                                0 => "ticket-status-unhandled",
+                                1 => "ticket-status-read",
+                                2 => "ticket-status-replied",
+                                3 => "ticket-status-closed",
+                                _ => "ticket-status-default"
+                            };
+
+                            <tr>
+
+                                @* 序號 *@
+
+                                <td class="ticket-index">
+                                    @count
+                                </td>
+
+                                @* 案件編號 *@
+
+                                <td class="ticket-no">
+                                    @item.TicketNo
+                                </td>
+
+                                @* 案件類別 *@
+
+                                <td class="ticket-category-cell">
+
+                                    <span class="ticket-category-tag @categoryClass">
+                                        @item.CategoryName
+                                    </span>
+
+                                </td>
+
+                                @* 主旨 *@
+
+                                <td class="ticket-subject">
+
+                                    <span title="@item.Subject">
+                                        @(item.Subject.Length > 20
+                                            ? item.Subject.Substring(0, 20) + "..."
+                                            : item.Subject)
+                                    </span>
+
+                                </td>
+
+                                @* 處理狀態 *@
+
+                                <td class="ticket-status-cell">
+
+                                    <span class="ticket-status-tag @statusClass">
+
+                                        <span class="ticket-status-dot"></span>
+
+                                        @item.StatusName
+
+                                    </span>
+
+                                </td>
+
+                                @* 建立時間 *@
+
+                                <td class="ticket-date">
+                                    @item.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+                                </td>
+
+                                @* 更新時間 *@
+
+                                <td class="ticket-date">
+                                    @(item.UpdatedTime?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                                </td>
+
+                                @* 操作 *@
+
+                                <td class="ticket-actions-cell">
+
+                                    <a asp-action="Reply"
+                                       asp-route-id="@item.TicketId"
+                                       class="ticket-reply-btn">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                        處理／回覆
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>

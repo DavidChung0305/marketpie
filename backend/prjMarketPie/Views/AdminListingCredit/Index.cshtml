@@ -1,0 +1,190 @@
+
+@model IEnumerable<prjMarketPie.ViewModels.ListingCredit.CListingCreditIndexViewModel>
+
+@{
+    ViewData["Title"] = "主辦刊登額度管理";
+
+    var creditList = Model?.ToList()
+        ?? new List<prjMarketPie.ViewModels.ListingCredit.CListingCreditIndexViewModel>();
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminListingCreditIndex.css"
+      asp-append-version="true" />
+
+<div class="listing-credit-page">
+
+    <!-- ============================
+         頁面標題
+         ============================ -->
+    <div class="listing-credit-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "主辦刊登額度管理",
+                Subtitle: "查看主辦單位的可用刊登額度、最近到期日與購買紀錄"
+            )
+        )
+
+    </div>
+
+    <!-- ============================
+         主辦刊登額度列表
+         ============================ -->
+    <section class="listing-credit-card">
+
+        <!-- 卡片標題 -->
+        <div class="listing-credit-card-header">
+
+            <div class="listing-credit-section-heading">
+                <span class="listing-credit-section-mark"></span>
+                <h2>主辦刊登額度列表</h2>
+            </div>
+
+            <span class="listing-credit-count">
+                共 @creditList.Count 筆資料
+            </span>
+
+        </div>
+
+        <!-- 卡片內容 -->
+        <div class="listing-credit-card-body">
+
+            <div class="listing-credit-table-responsive">
+
+                <table class="listing-credit-table">
+
+                    <thead>
+                        <tr>
+
+                            <th scope="col" class="col-sort">
+                                序
+                            </th>
+
+                            <th scope="col" class="col-organizer">
+                                @Html.DisplayNameFor(model => model.OrganizerName)
+                            </th>
+
+                            <th scope="col" class="col-credits">
+                                @Html.DisplayNameFor(model => model.AvailableCredits)
+                            </th>
+
+                            <th scope="col" class="col-expire">
+                                @Html.DisplayNameFor(model => model.NearestExpireDate)
+                            </th>
+
+                            <th scope="col" class="col-action">
+                                操作
+                            </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (creditList.Any())
+                        {
+                            int count = 0;
+
+                            foreach (var item in creditList)
+                            {
+                                count++;
+
+                                <tr>
+
+                                    <!-- 序號 -->
+                                    <td class="col-sort">
+                                        @count
+                                    </td>
+
+                                    <!-- 主辦單位名稱 -->
+                                    <td class="col-organizer">
+
+                                        <span class="listing-credit-organizer-name">
+                                            @item.OrganizerName
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 可用刊登額度 -->
+                                    <td class="col-credits">
+
+                                        <span class="listing-credit-badge @(item.AvailableCredits > 0 ? "credit-available" : "credit-empty")">
+                                            @item.AvailableCredits
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 最近到期日 -->
+                                    <td class="col-expire">
+
+                                        @if (item.NearestExpireDate.HasValue)
+                                        {
+                                            <span class="listing-credit-expire-date">
+                                                @item.NearestExpireDate.Value.ToString("yyyy/MM/dd")
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="listing-credit-no-expire">
+                                                無可用額度
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- 操作 -->
+                                    <td class="col-action">
+
+                                        <div class="listing-credit-action-group">
+
+                                            <a asp-action="PurchaseIndex"
+                                               asp-route-id="@item.OrganizerId"
+                                               class="listing-credit-history-btn">
+
+                                                <i class="bi bi-eye"></i>
+                                                額度購買紀錄
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+
+                                <td colspan="5"
+                                    class="listing-credit-empty">
+
+                                    <div class="listing-credit-empty-content">
+
+                                        <i class="bi bi-inbox"></i>
+
+                                        <span>
+                                            目前沒有主辦刊登額度資料
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

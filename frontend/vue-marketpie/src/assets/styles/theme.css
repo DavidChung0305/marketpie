@@ -1,0 +1,131 @@
+/* Loaded as text/tailwindcss by main.js; compiled by the pinned browser CDN. */
+/* Keep the existing reset instead of importing Tailwind Preflight. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme static {
+  --color-brand: #be5c35;
+  --color-brand-dark: #a64c2b;
+  --color-ink: #393c32;
+  --color-muted: #848478;
+  --color-cream: #faf8f2;
+  --color-line: #e8e3d8;
+  --color-sage: #6c775a;
+  --font-sans: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Noto Serif TC", "Microsoft JhengHei", serif;
+  --font-handwritten: Georgia, serif;
+  --font-price: Georgia, "Noto Serif TC", "Microsoft JhengHei", serif;
+}
+
+/* Preserve the inclusive breakpoints of the existing design, in cascade order. */
+@custom-variant wide (@media (min-width: 1450px));
+@custom-variant compact (@media (max-width: 1100px));
+@custom-variant tablet (@media (max-width: 850px));
+@custom-variant mobile (@media (max-width: 640px));
+
+/* Reusable primitives: update once for every page. */
+@utility wrap {
+  @apply max-w-300 w-[calc(100%_-_96px)] m-auto;
+  @media (max-width: 1100px) {
+    @apply w-[calc(100%_-_64px)];
+  }
+  @media (max-width: 640px) {
+    @apply w-[calc(100%_-_36px)];
+  }
+}
+@utility brand {
+  @apply flex items-center gap-2.5 shrink-0;
+}
+@utility eyebrow {
+  @apply text-brand text-[10px] font-semibold tracking-[2px] flex items-center gap-2.5 mb-[17px];
+}
+@utility button {
+  @apply py-3 px-5.5 inline-flex items-center justify-center gap-5 rounded-[5px] text-[13px] font-medium leading-[1.7] min-h-[47px];
+}
+@utility primary {
+  @apply bg-brand text-white [border:1px_solid_var(--orange)];
+}
+@utility secondary {
+  @apply [border:1px_solid_#d6c9b8] text-ink bg-transparent;
+}
+@utility section {
+  @apply pt-14 pb-[57px];
+  @media (min-width: 1450px) {
+    @apply pt-15.5 pb-15.5;
+  }
+  @media (max-width: 640px) {
+    @apply pt-[37px] pb-9.5;
+  }
+}
+@utility section-heading {
+  @apply flex justify-between items-end mb-[25px] gap-5;
+  @media (max-width: 640px) {
+    @apply gap-[15px] items-center mb-[21px];
+  }
+}
+@utility heading-tag {
+  @apply font-sans inline-block text-[#8a765c] bg-[#e7dece] text-[9px] py-1 px-[9px] rounded-[3px] font-normal align-middle tracking-[1px] ml-2;
+  @media (max-width: 640px) {
+    @apply text-[8px] py-[3px] px-1.5 ml-[3px];
+  }
+}
+@utility text-link {
+  @apply inline-flex items-center gap-2.5 text-[12px] text-brand p-0 leading-[1.8];
+}
+@utility market-photo {
+  @apply bg-[#ddd0b9] bg-cover bg-center;
+}
+@utility image-label {
+  @apply absolute top-3.5 left-3.5 bg-[#fffaf0ed] text-[#746851] text-[9px] py-1 px-[11px] rounded-[3px] tracking-[1px];
+}
+@utility tags {
+  @apply flex gap-[7px] flex-wrap;
+}
+@utility page-banner {
+  @apply bg-[#eee8db] [border-bottom:1px_solid_#e3dbce] relative overflow-hidden pt-13.5 pb-[43px] px-0;
+  @media (max-width: 640px) {
+    @apply pt-8.5 pb-7.5 px-0;
+  }
+}
+@utility empty {
+  @apply text-center py-17.5 px-5;
+  @media (max-width: 640px) {
+    @apply py-12.5 px-[15px];
+  }
+}
+@utility status-pill {
+  @apply bg-[#e5e9da] text-[#6e795d] rounded-[4px] text-[10px] py-[5px] px-2.5 whitespace-nowrap;
+}
+@utility price {
+  @apply font-price text-[28px] text-brand my-5.5 mx-0;
+}
+@utility full-width {
+  @apply w-full;
+}
+
+/* Shared fields and repeated collection layouts. */
+@utility form-field {
+  @apply [border:1px_solid_#ddd3c2] bg-[#fffef9] rounded-[4px] py-2.5 px-3 text-[12px] text-[#5d6152];
+}
+@utility form-label {
+  @apply flex flex-col text-[11px] gap-1.5 mb-4 flex-1 min-w-0;
+}
+@utility form-row {
+  @apply flex gap-[15px] mobile:gap-3 mobile:flex-col;
+}
+@utility demo-note {
+  @apply text-[10px] text-[#928978] leading-[1.9] my-[21px] mx-0 mobile:text-[10px];
+}
+@utility record-empty {
+  @apply bg-[#f0ece2] rounded-[5px] p-[21px] my-3 mx-0 flex items-center gap-5 text-[13px] justify-start text-[#8b8374] mobile:p-4 mobile:text-[12px] mobile:items-start mobile:flex-col mobile:gap-2.5;
+}
+@utility record {
+  @apply bg-[#f0ece2] rounded-[5px] p-[21px] my-3 mx-0 flex items-center justify-between gap-5 text-[13px] mobile:p-4 mobile:text-[12px] mobile:items-start mobile:flex-col mobile:gap-2.5;
+}
+@utility results-heading {
+  @apply flex justify-between items-center mb-5.5 text-[#858273] text-[12px] mobile:text-[11px];
+}
+@utility card-grid {
+  @apply grid grid-cols-3 gap-6 compact:gap-4.5 tablet:grid-cols-2 mobile:grid-cols-1 mobile:gap-[21px];
+}

@@ -1,0 +1,857 @@
+﻿
+/* =========================================
+   市集派後台 - 修改平台人員資訊
+   AdminStaffEdit.css
+   Light / Dark
+========================================= */
+
+/* ==============================
+   頁面基本設定
+============================== */
+
+.staff-edit-page {
+    --edit-primary: #dc7849;
+    --edit-primary-dark: #b95d34;
+    --edit-text: #42372f;
+    --edit-muted: #94877b;
+    --edit-border: #eee5dc;
+    --edit-card: #fffdfb;
+    --edit-input: #faf7f3;
+    --edit-input-border: #d8c8ba;
+    --edit-label: #7b6b5f;
+    --edit-field-text: #53463d;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--edit-text);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+    .staff-edit-page *,
+    .staff-edit-page *::before,
+    .staff-edit-page *::after {
+        box-sizing: border-box;
+    }
+
+    /* ==============================
+   頁面標題
+============================== */
+
+    .staff-edit-page .edit-page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+        .staff-edit-page .edit-page-header .mp-page-header {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 0;
+        }
+
+    .staff-edit-page .header-back-link {
+        flex-shrink: 0;
+        padding: 10px 15px;
+        border: 1px solid var(--edit-border);
+        border-radius: 10px;
+        background: #fff;
+        color: #766457;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+        .staff-edit-page .header-back-link:hover {
+            color: var(--edit-primary-dark);
+            border-color: #e9bea8;
+            background: #fff8f3;
+        }
+
+    /* ==============================
+   卡片
+============================== */
+
+    .staff-edit-page .edit-card {
+        margin-bottom: 22px;
+        padding: 28px 30px;
+        background: var(--edit-card);
+        border: 1px solid var(--edit-border);
+        border-radius: 18px;
+        box-shadow: 0 5px 22px rgba(90, 65, 45, .035);
+    }
+
+    .staff-edit-page .edit-card-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 23px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #f0e8e0;
+    }
+
+    .staff-edit-page .section-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: #f8eee5;
+        color: #b97b53;
+    }
+
+        .staff-edit-page .section-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .staff-edit-page .section-icon.orange-icon {
+            background: #fff0e7;
+            color: var(--edit-primary);
+        }
+
+    .staff-edit-page .edit-card-heading h2 {
+        margin: 0 0 5px;
+        color: #45372f;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.45;
+    }
+
+    .staff-edit-page .edit-card-heading p {
+        margin: 0;
+        color: var(--edit-muted);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    /* ==============================
+   基本資料欄位
+============================== */
+
+    .staff-edit-page .edit-fields-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 24px;
+    }
+
+    .staff-edit-page .edit-field {
+        min-width: 0;
+    }
+
+        .staff-edit-page .edit-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .staff-edit-page .edit-field label {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--edit-label);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+    .staff-edit-page .required-mark {
+        margin-left: 3px;
+        color: #dc654d;
+    }
+
+    /* ==============================
+   唯讀欄位
+============================== */
+
+    .staff-edit-page .readonly-field {
+        display: flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 11px 14px;
+        background: var(--edit-input);
+        border: 1px solid #eee8e1;
+        border-radius: 10px;
+        color: var(--edit-field-text);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+    }
+
+    /* ==============================
+   可編輯欄位
+============================== */
+
+    .staff-edit-page .edit-input {
+        display: block;
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border: 1.5px solid var(--edit-input-border);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--edit-field-text);
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+        outline: none;
+        transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+
+        .staff-edit-page .edit-input:hover {
+            border-color: #cba88e;
+        }
+
+        .staff-edit-page .edit-input:focus {
+            border-color: var(--edit-primary);
+            background: #fffdfb;
+            box-shadow: 0 0 0 3px rgba(220, 120, 73, .12);
+        }
+
+        .staff-edit-page .edit-input.input-validation-error {
+            border-color: #c95444;
+        }
+
+            .staff-edit-page .edit-input.input-validation-error:focus {
+                box-shadow: 0 0 0 3px rgba(201, 84, 68, .13);
+            }
+
+    .staff-edit-page .edit-select {
+        cursor: pointer;
+    }
+
+    .staff-edit-page .edit-date {
+        cursor: pointer;
+    }
+
+    /* ==============================
+   欄位驗證訊息
+============================== */
+
+    .staff-edit-page .field-validation-error-text {
+        display: block;
+        min-height: 18px;
+        margin-top: 6px;
+        color: #c95444;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+        .staff-edit-page .field-validation-error-text:empty {
+            min-height: 0;
+            margin-top: 0;
+        }
+
+        .staff-edit-page .field-validation-error-text.field-validation-valid {
+            display: none;
+        }
+
+    .staff-edit-page .edit-validation-summary {
+        color: #b84839;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+        .staff-edit-page
+        .edit-validation-summary.validation-summary-errors {
+            margin-bottom: 20px;
+            padding: 13px 17px;
+            background: #fff1ee;
+            border: 1px solid #f2cfc8;
+            border-radius: 10px;
+        }
+
+        .staff-edit-page .edit-validation-summary ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+    /* ==============================
+   目前帳號狀態
+============================== */
+
+    .staff-edit-page .current-status-bar {
+        padding: 17px 20px;
+        margin-bottom: 25px;
+        background: #fbf7f2;
+        border: 1px solid #f0e7de;
+        border-radius: 12px;
+    }
+
+    .staff-edit-page .current-status-content {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .staff-edit-page .status-label {
+        color: #76695f;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .staff-edit-page .status-value {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 54px;
+        padding: 5px 12px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .staff-edit-page .status-value[data-status="正常"] {
+            background: #e7f3e8;
+            color: #45804d;
+        }
+
+        .staff-edit-page .status-value[data-status="停權"] {
+            background: #fff0db;
+            color: #b97832;
+        }
+
+        .staff-edit-page .status-value[data-status="停用"] {
+            background: #ecebef;
+            color: #767580;
+        }
+
+        .staff-edit-page .status-value[data-status="封鎖"] {
+            background: #fce8e6;
+            color: #b85d55;
+        }
+
+    /* ==============================
+   狀態選擇區
+============================== */
+
+    .staff-edit-page .status-options-title {
+        margin-bottom: 13px;
+        color: #625247;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .staff-edit-page .status-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .staff-edit-page .status-option {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 100px;
+        width: 100%;
+        padding: 17px;
+        background: #fff;
+        border: 1.5px solid #eae1d8;
+        border-radius: 13px;
+        text-align: left;
+        color: inherit;
+        font-family: inherit;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+        .staff-edit-page .status-option:hover:not(:disabled) {
+            border-color: #e8ad8d;
+            background: #fffaf6;
+        }
+
+        .staff-edit-page .status-option.is-selected {
+            border-color: var(--edit-primary);
+            background: #fff6f0;
+            box-shadow: 0 0 0 2px rgba(220, 120, 73, .07);
+        }
+
+    .staff-edit-page .status-option-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+        .staff-edit-page .status-option-icon svg {
+            width: 19px;
+            height: 19px;
+        }
+
+    /* 正常 */
+    .staff-edit-page .normal-icon {
+        color: #4b9559;
+        background: #eaf5eb;
+    }
+
+    /* 停權 */
+    .staff-edit-page .suspended-icon {
+        color: #c77935;
+        background: #fff0db;
+    }
+
+    /* 停用 */
+    .staff-edit-page .inactive-icon {
+        color: #81818b;
+        background: #f0eff2;
+    }
+
+    /* 封鎖 */
+    .staff-edit-page .blocked-icon {
+        color: #b77b74;
+        background: #f7eae8;
+    }
+
+    /* ==============================
+   狀態卡片文字
+============================== */
+
+    .staff-edit-page .status-option-content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+        flex: 1;
+    }
+
+        .staff-edit-page .status-option-content strong {
+            color: #4d4037;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .staff-edit-page .status-option-content small {
+            color: #978a7f;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+    .staff-edit-page .status-radio {
+        width: 17px;
+        height: 17px;
+        border: 1.5px solid #d4c9be;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .staff-edit-page .status-option.is-selected .status-radio {
+        border: 5px solid var(--edit-primary);
+        background: #fff;
+    }
+
+    /* ==============================
+   不可修改的狀態
+============================== */
+
+    .staff-edit-page .status-option:disabled {
+        cursor: not-allowed;
+    }
+
+    .staff-edit-page .readonly-option {
+        background: #f8f7f5;
+        border-color: #ebe7e2;
+    }
+
+        .staff-edit-page .readonly-option:disabled {
+            opacity: 1;
+        }
+
+        .staff-edit-page
+        .readonly-option .status-option-content strong {
+            color: #8e8985;
+        }
+
+        .staff-edit-page
+        .readonly-option .status-option-content small {
+            color: #aaa39c;
+        }
+
+        .staff-edit-page .readonly-option .status-radio {
+            border-color: #e1ddd8;
+            background: #efedeb;
+        }
+
+    .staff-edit-page .readonly-note {
+        align-self: flex-start;
+        margin-top: 3px;
+        padding: 3px 8px;
+        border-radius: 5px;
+        background: #eeece9;
+        color: #99918a;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* ==============================
+   狀態修改提示
+============================== */
+
+    .staff-edit-page .status-change-hint {
+        margin-top: 20px;
+        padding: 13px 15px;
+        border-radius: 10px;
+        background: #f7f4f0;
+        color: #8c8177;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.7;
+    }
+
+        .staff-edit-page .status-change-hint.has-changes {
+            background: #fff2e7;
+            color: #a96039;
+        }
+
+    /* ==============================
+   操作按鈕
+============================== */
+
+    .staff-edit-page .edit-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .staff-edit-page .btn-cancel-edit,
+    .staff-edit-page .btn-save-edit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 130px;
+        min-height: 44px;
+        padding: 11px 23px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .staff-edit-page .btn-cancel-edit {
+        color: #7e6e62;
+        background: #fff;
+        border: 1px solid #e6dcd2;
+    }
+
+        .staff-edit-page .btn-cancel-edit:hover {
+            background: #f8f2ec;
+            color: #6c584a;
+        }
+
+    .staff-edit-page .btn-save-edit {
+        border: 1px solid var(--edit-primary);
+        background: var(--edit-primary);
+        color: #fff;
+        cursor: pointer;
+    }
+
+        .staff-edit-page .btn-save-edit:hover:not(:disabled) {
+            background: var(--edit-primary-dark);
+            border-color: var(--edit-primary-dark);
+        }
+
+        .staff-edit-page .btn-save-edit:disabled {
+            background: #e8d9cd;
+            border-color: #e8d9cd;
+            color: #fffaf6;
+            cursor: not-allowed;
+        }
+
+/* ==============================
+   深色模式
+============================== */
+
+[data-bs-theme="dark"] .staff-edit-page {
+    --edit-primary: #E3B582;
+    --edit-primary-dark: #F0C99E;
+    --edit-text: #F7F1E8;
+    --edit-muted: #D8CFC4;
+    --edit-border: #71685E;
+    --edit-card: #49453F;
+    --edit-input: #5C554D;
+    --edit-input-border: #B59B81;
+    --edit-label: #D8CFC4;
+    --edit-field-text: #FFF8EE;
+    color: var(--edit-text);
+}
+
+    [data-bs-theme="dark"]
+    .staff-edit-page .edit-card {
+        box-shadow: none;
+    }
+
+    [data-bs-theme="dark"]
+    .staff-edit-page .edit-card-heading {
+        border-bottom-color: var(--edit-border);
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .edit-card-heading h2,
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-options-title,
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-option-content strong {
+            color: var(--edit-text);
+        }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .edit-card-heading p,
+        [data-bs-theme="dark"]
+        .staff-edit-page .edit-field label,
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-label,
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-option-content small {
+            color: var(--edit-muted);
+        }
+
+    /* 唯讀欄位 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .readonly-field {
+        background: var(--edit-input);
+        border-color: var(--edit-border);
+        color: var(--edit-text);
+    }
+
+    /* 可編輯欄位 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .edit-input {
+        background: #625A50;
+        border-color: var(--edit-input-border);
+        color: var(--edit-field-text);
+        color-scheme: dark;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .edit-input:hover {
+            border-color: #D1AF8C;
+        }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .edit-input:focus {
+            background: #6A6055;
+            border-color: #E3B582;
+            box-shadow: 0 0 0 3px rgba(227, 181, 130, .18);
+        }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .edit-input option {
+            background: #625A50;
+            color: #FFF8EE;
+        }
+
+    /* 目前狀態 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .current-status-bar {
+        background: var(--edit-input);
+        border-color: var(--edit-border);
+        color: var(--edit-text);
+    }
+
+    /* 狀態選項 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .status-option {
+        background: var(--edit-input);
+        border-color: var(--edit-border);
+        color: var(--edit-text);
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-option:hover:not(:disabled) {
+            background: #686056;
+            border-color: #C8A17A;
+        }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-option.is-selected {
+            background: #705744;
+            border-color: #E3B582;
+            box-shadow: 0 0 0 2px rgba(227, 181, 130, .12);
+        }
+
+    /* 停用狀態的唯讀樣式 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .readonly-option,
+    [data-bs-theme="dark"]
+    .staff-edit-page .readonly-option:disabled {
+        background: #46423D;
+        border-color: #655D54;
+        opacity: 1;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .readonly-option
+        .status-option-content strong,
+        [data-bs-theme="dark"]
+        .staff-edit-page .readonly-option
+        .status-option-content small {
+            color: #BEB3A7;
+        }
+
+    [data-bs-theme="dark"]
+    .staff-edit-page .readonly-note {
+        background: #625B53;
+        color: #E0D5C8;
+    }
+
+    [data-bs-theme="dark"]
+    .staff-edit-page .status-radio {
+        border-color: #B59B81;
+    }
+
+    [data-bs-theme="dark"]
+    .staff-edit-page .status-option.is-selected .status-radio {
+        border-color: #E3B582;
+        background: #49453F;
+    }
+
+    /* 提示 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .status-change-hint {
+        background: #5C554D;
+        color: #E0D5C8;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .status-change-hint.has-changes {
+            background: #705744;
+            color: #FFE0B9;
+        }
+
+    /* 返回與取消按鈕 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .header-back-link,
+    [data-bs-theme="dark"]
+    .staff-edit-page .btn-cancel-edit {
+        background: #5C554D;
+        border-color: #8A7867;
+        color: #F7F1E8;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .header-back-link:hover,
+        [data-bs-theme="dark"]
+        .staff-edit-page .btn-cancel-edit:hover {
+            background: #705F50;
+            color: #FFF8EE;
+        }
+
+    /* 區塊圖示 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .section-icon {
+        background: #675446;
+        color: #F0C99E;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .section-icon.orange-icon {
+            background: #705744;
+            color: #FFD19B;
+        }
+
+    /* 儲存按鈕 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .btn-save-edit {
+        background: #AD5938;
+        border-color: #AD5938;
+        color: #FFFFFF;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .btn-save-edit:hover:not(:disabled) {
+            background: #C36B47;
+            border-color: #C36B47;
+        }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page .btn-save-edit:disabled {
+            background: #70675D;
+            border-color: #70675D;
+            color: #D8CFC4;
+        }
+
+    /* 驗證訊息 */
+    [data-bs-theme="dark"]
+    .staff-edit-page .field-validation-error-text,
+    [data-bs-theme="dark"]
+    .staff-edit-page .edit-validation-summary {
+        color: #FFAAA0;
+    }
+
+        [data-bs-theme="dark"]
+        .staff-edit-page
+        .edit-validation-summary.validation-summary-errors {
+            background: #654540;
+            border-color: #A56B62;
+        }
+
+    [data-bs-theme="dark"]
+    .staff-edit-page .required-mark {
+        color: #FFAAA0;
+    }
+
+/* ==============================
+   RWD
+============================== */
+
+@media (max-width: 700px) {
+
+    .staff-edit-page {
+        padding: 8px 0 20px;
+    }
+
+        .staff-edit-page .edit-page-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .staff-edit-page .edit-card {
+            padding: 20px 17px;
+            border-radius: 14px;
+        }
+
+        .staff-edit-page .edit-fields-grid {
+            grid-template-columns: 1fr;
+            gap: 17px;
+        }
+
+        .staff-edit-page .edit-field.full-width {
+            grid-column: auto;
+        }
+
+        .staff-edit-page .status-options {
+            grid-template-columns: 1fr;
+        }
+
+        .staff-edit-page .status-option {
+            min-height: 82px;
+        }
+
+        .staff-edit-page .edit-actions {
+            flex-direction: column-reverse;
+        }
+
+        .staff-edit-page .btn-cancel-edit,
+        .staff-edit-page .btn-save-edit {
+            width: 100%;
+        }
+}

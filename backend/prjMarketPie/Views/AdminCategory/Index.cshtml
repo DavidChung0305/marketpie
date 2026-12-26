@@ -1,0 +1,293 @@
+
+@model IEnumerable<prjMarketPie.Models.CCategoryWrap>
+
+@{
+    ViewData["Title"] = "分類一覽表";
+
+    var staffNames = ViewBag.StaffNames
+        as Dictionary<int, string> ?? new Dictionary<int, string>();
+
+    string? keyword = ViewBag.Keyword as string;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminCategoryIndex.css"
+      asp-append-version="true" />
+
+<div class="category-page">
+
+    <!-- ============================
+         頁面標題
+         ============================ -->
+    <div class="category-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "分類一覽表",
+                Subtitle: "管理平台分類資料、啟用狀態及分類相關資訊。"
+            )
+        )
+
+        <a asp-action="Create"
+           class="category-create-btn">
+
+            <i class="bi bi-plus-lg"></i>
+            新增分類
+
+        </a>
+
+    </div>
+
+    <!-- ============================
+         查詢區塊
+         ============================ -->
+    <section class="category-card">
+
+        <div class="category-card-header">
+
+            <div class="category-section-heading">
+                <span class="category-section-mark"></span>
+                <h2>分類查詢</h2>
+            </div>
+
+        </div>
+
+        <div class="category-card-body">
+
+            <form asp-action="Index"
+                  method="get"
+                  class="category-search-form">
+
+                <div class="category-search-field">
+
+                    <label for="categoryKeyword"
+                           class="category-label">
+                        關鍵字查詢
+                    </label>
+
+                    <input type="text"
+                           id="categoryKeyword"
+                           name="keyword"
+                           value="@keyword"
+                           class="form-control category-control"
+                           placeholder="請輸入分類名稱或分類描述" />
+
+                </div>
+
+                <div class="category-search-actions">
+
+                    <button type="submit"
+                            class="category-search-btn">
+
+                        <i class="bi bi-search"></i>
+                        查詢
+
+                    </button>
+
+                    <a asp-action="Index"
+                       class="category-clear-btn">
+
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        清除
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- ============================
+         分類列表
+         ============================ -->
+    <section class="category-card">
+
+        <div class="category-card-header">
+
+            <div class="category-section-heading">
+                <span class="category-section-mark"></span>
+                <h2>分類列表</h2>
+            </div>
+
+            <span class="category-count">
+                共 @Model.Count() 筆資料
+            </span>
+
+        </div>
+
+        <div class="category-card-body">
+
+            <div class="category-table-responsive">
+
+                <table class="category-table">
+
+                    <thead>
+                        <tr>
+                            <th class="col-sort">序</th>
+
+                            <th class="col-name">
+                                @Html.DisplayNameFor(model => model.CategoryName)
+                            </th>
+
+                            <th class="col-description">
+                                @Html.DisplayNameFor(model => model.Description)
+                            </th>
+
+                            <th class="col-status">
+                                @Html.DisplayNameFor(model => model.IsActive)
+                            </th>
+
+                            <th class="col-created">
+                                @Html.DisplayNameFor(model => model.CreatedTime)
+                            </th>
+
+                            <th class="col-staff">
+                                @Html.DisplayNameFor(model => model.CreatedStaffId)
+                            </th>
+
+                            <th class="col-action">操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="7"
+                                    class="category-empty">
+
+                                    <i class="bi bi-inbox"></i>
+                                    <span>查無符合條件的分類資料</span>
+
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int count = 0;
+
+                            foreach (var item in Model)
+                            {
+                                count++;
+
+                                string description = item.Description ?? "";
+
+                                <tr>
+
+                                    <!-- 序 -->
+                                    <td class="col-sort">
+                                        @count
+                                    </td>
+
+                                    <!-- 分類名稱 -->
+                                    <td class="col-name">
+                                        <span class="category-name">
+                                            @item.CategoryName
+                                        </span>
+                                    </td>
+
+                                    <!-- 分類描述 -->
+                                    <td class="col-description">
+
+                                        <span class="category-description"
+                                              title="@description">
+
+                                            @(description.Length > 20
+                                                ? description.Substring(0, 20) + "..."
+                                                : description)
+
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 狀態 -->
+                                    <td class="col-status">
+
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="category-status category-status-active">
+
+                                                <span class="category-status-dot"></span>
+                                                啟用
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="category-status category-status-inactive">
+
+                                                <span class="category-status-dot"></span>
+                                                停用
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- 建立日期 -->
+                                    <td class="col-created">
+
+                                        @item.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+
+                                    </td>
+
+                                    <!-- 建立人員 -->
+                                    <td class="col-staff">
+
+                                        @(item.CreatedStaffId.HasValue &&
+                                          staffNames.TryGetValue(
+                                              item.CreatedStaffId.Value,
+                                              out var staffName)
+                                            ? staffName
+                                            : "-")
+
+                                    </td>
+
+                                    <!-- 操作 -->
+                                    <td class="col-action">
+
+                                        <div class="category-action-group">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.CategoryId"
+                                               class="category-edit-btn">
+
+                                                <i class="bi bi-pencil-square"></i>
+                                                修改
+
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@item.CategoryId"
+                                               class="category-delete-btn"
+                                               onclick="return confirm('確定要刪除嗎？')">
+
+                                                <i class="bi bi-trash"></i>
+                                                刪除
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

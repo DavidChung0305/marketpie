@@ -1,0 +1,304 @@
+
+@model prjMarketPie.Models.CPromotionPlanWrap
+
+@{
+    ViewData["Title"] = "修改曝光方案";
+
+    var staffNames = ViewBag.StaffNames as Dictionary<int, string>
+        ?? new Dictionary<int, string>();
+
+    string createdStaffName =
+        Model.CreatedStaffId.HasValue &&
+        staffNames.TryGetValue(Model.CreatedStaffId.Value, out var name)
+            ? name
+            : "-";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminPromotionPlanEdit.css"
+      asp-append-version="true" />
+
+<div class="promotion-plan-edit-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="promotion-plan-edit-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "修改曝光方案",
+                Subtitle: "編輯廣告曝光方案的名稱、每日價格、描述與啟用狀態"
+            )
+        )
+
+    </div>
+
+    @* ========================================
+       編輯表單
+    ======================================== *@
+
+    <form asp-action="Edit"
+          method="post"
+          class="promotion-plan-edit-form">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="PromotionPlanId" />
+
+        <section class="promotion-plan-edit-card">
+
+            @* 卡片標題 *@
+
+            <div class="promotion-plan-edit-card-header">
+
+                <div class="promotion-plan-edit-section-heading">
+
+                    <span class="promotion-plan-edit-section-mark"></span>
+
+                    <h2>修改曝光方案內容</h2>
+
+                </div>
+
+            </div>
+
+            <div class="promotion-plan-edit-card-body">
+
+                @* ========================================
+                   Model 驗證訊息
+                ======================================== *@
+
+                <div asp-validation-summary="ModelOnly"
+                     class="promotion-plan-edit-validation-summary text-danger">
+                </div>
+
+                @* ========================================
+                   第一行：方案名稱、每日價格
+                ======================================== *@
+
+                <div class="promotion-plan-edit-main-grid">
+
+                    @* 方案名稱 *@
+
+                    <div class="promotion-plan-edit-field">
+
+                        <label asp-for="PlanName"
+                               class="promotion-plan-edit-label">
+                        </label>
+
+                        <input asp-for="PlanName"
+                               class="form-control promotion-plan-edit-input"
+                               placeholder="請輸入方案名稱" />
+
+                        <span asp-validation-for="PlanName"
+                              class="promotion-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 每日價格 *@
+
+                    <div class="promotion-plan-edit-field">
+
+                        <label asp-for="DailyPrice"
+                               class="promotion-plan-edit-label">
+                        </label>
+
+                        <div class="promotion-plan-edit-input-group">
+
+                            <span class="promotion-plan-edit-input-prefix">
+                                NT$
+                            </span>
+
+                            <input asp-for="DailyPrice"
+                                   type="number"
+                                   min="0.01"
+                                   step="0.01"
+                                   class="form-control promotion-plan-edit-input has-prefix"
+                                   placeholder="請輸入每日價格" />
+
+                        </div>
+
+                        <span asp-validation-for="DailyPrice"
+                              class="promotion-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   第二行：方案描述
+                ======================================== *@
+
+                <div class="promotion-plan-edit-description-section">
+
+                    <div class="promotion-plan-edit-field">
+
+                        <label asp-for="Description"
+                               class="promotion-plan-edit-label">
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control promotion-plan-edit-textarea"
+                                  rows="5"
+                                  placeholder="請輸入方案描述"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="promotion-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   第三行：啟用狀態
+                ======================================== *@
+
+                <div class="promotion-plan-edit-status-section">
+
+                    <div class="promotion-plan-edit-status-info">
+
+                        <div class="promotion-plan-edit-status-title">
+                            啟用狀態
+                        </div>
+
+                        <p class="promotion-plan-edit-status-description">
+                            控制此廣告曝光方案是否啟用
+                        </p>
+
+                    </div>
+
+                    <div class="promotion-plan-edit-status-control">
+
+                        <label class="promotion-plan-edit-switch"
+                               for="IsActive">
+
+                            <input asp-for="IsActive"
+                                   class="promotion-plan-edit-switch-input"
+                                   role="switch" />
+
+                            <span class="promotion-plan-edit-switch-slider"></span>
+
+                        </label>
+
+                        <span asp-validation-for="IsActive"
+                              class="promotion-plan-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   建立與修改紀錄
+                ======================================== *@
+
+                <div class="promotion-plan-edit-record-section">
+
+                    <div class="promotion-plan-edit-record-heading">
+
+                        <span class="promotion-plan-edit-section-mark"></span>
+
+                        <h3>方案紀錄</h3>
+
+                    </div>
+
+                    @* 建立人員 *@
+
+                    <div class="promotion-plan-edit-record-row">
+
+                        <span class="promotion-plan-edit-record-label">
+
+                            <i class="bi bi-person"></i>
+
+                            @Html.DisplayNameFor(model => model.CreatedStaffId)
+
+                        </span>
+
+                        <span class="promotion-plan-edit-record-value">
+                            @createdStaffName
+                        </span>
+
+                    </div>
+
+                    @* 建立時間 *@
+
+                    <div class="promotion-plan-edit-record-row">
+
+                        <span class="promotion-plan-edit-record-label">
+
+                            <i class="bi bi-calendar-plus"></i>
+
+                            @Html.DisplayNameFor(model => model.CreatedTime)
+
+                        </span>
+
+                        <span class="promotion-plan-edit-record-value">
+                            @Model.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+                        </span>
+
+                    </div>
+
+                    @* 最後修改時間 *@
+
+                    <div class="promotion-plan-edit-record-row">
+
+                        <span class="promotion-plan-edit-record-label">
+
+                            <i class="bi bi-clock-history"></i>
+
+                            @Html.DisplayNameFor(model => model.UpdatedTime)
+
+                        </span>
+
+                        <span class="promotion-plan-edit-record-value">
+                            @(Model.UpdatedTime?.ToString("yyyy-MM-dd HH:mm") ?? "-")
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        @* ========================================
+           底部操作按鈕
+        ======================================== *@
+
+        <div class="promotion-plan-edit-actions">
+
+            <button type="submit"
+                    class="promotion-plan-edit-save-btn">
+
+                <i class="bi bi-check-lg"></i>
+
+                儲存修改
+
+            </button>
+
+            <a asp-action="Index"
+               class="promotion-plan-edit-back-btn">
+
+                <i class="bi bi-arrow-left"></i>
+
+                返回列表
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

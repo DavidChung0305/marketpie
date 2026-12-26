@@ -1,0 +1,844 @@
+﻿
+/* ========================================
+   市集派 - 後台付款紀錄列表
+   AdminPaymentIndex.css | Light / Dark
+======================================== */
+
+/* ========================================
+   淺色模式
+======================================== */
+
+.payment-page {
+    --payment-primary: #AA5234;
+    --payment-primary-hover: #8F4128;
+    --payment-text: #392F29;
+    --payment-muted: #675B50;
+    --payment-border: #E8DED2;
+    --payment-card: #FFFDFB;
+    --payment-table-bg: #FFFDFB;
+    --payment-table-head: #FFF9F2;
+    --payment-table-hover: #FAF0E6;
+    --payment-input-bg: #FFFCF8;
+    --payment-input-border: #BDA18B;
+    --payment-input-text: #392F29;
+    --payment-placeholder: #78695D;
+    --payment-button-text: #FFFFFF;
+    --payment-focus: rgba(170, 82, 52, .20);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--payment-text);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .payment-page *,
+    .payment-page *::before,
+    .payment-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式
+======================================== */
+
+[data-bs-theme="dark"] .payment-page {
+    --payment-primary: #E3B582;
+    --payment-primary-hover: #F0C99E;
+    --payment-text: #F7F1E8;
+    --payment-muted: #E1D6C9;
+    --payment-border: #71685E;
+    --payment-card: #49453F;
+    --payment-table-bg: #5C554D;
+    --payment-table-head: #6B6259;
+    --payment-table-hover: #686056;
+    --payment-input-bg: #625A50;
+    --payment-input-border: #B59B81;
+    --payment-input-text: #FFF8EE;
+    --payment-placeholder: #E4D5C5;
+    --payment-button-text: #302F2B;
+    --payment-focus: rgba(227, 181, 130, .25);
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.payment-page .payment-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .payment-page .payment-page-header .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   共用卡片
+======================================== */
+
+.payment-page .payment-search-card,
+.payment-page .payment-list-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--payment-card);
+    border: 1px solid var(--payment-border);
+    border-radius: 18px;
+    color: var(--payment-text);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+.payment-page .payment-search-card {
+    margin-bottom: 24px;
+}
+
+[data-bs-theme="dark"] .payment-page .payment-search-card,
+[data-bs-theme="dark"] .payment-page .payment-list-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+======================================== */
+
+.payment-page .payment-search-header,
+.payment-page .payment-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--payment-border);
+}
+
+/* ========================================
+   區塊標題
+======================================== */
+
+.payment-page .payment-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.payment-page .payment-section-mark {
+    width: 5px;
+    height: 21px;
+    flex: 0 0 5px;
+    background: var(--payment-primary);
+    border-radius: 6px;
+}
+
+.payment-page .payment-section-heading h2 {
+    margin: 0;
+    color: var(--payment-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ========================================
+   查詢區
+======================================== */
+
+.payment-page .payment-search-body {
+    padding: 22px 24px;
+}
+
+.payment-page .payment-search-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    width: 100%;
+}
+
+.payment-page .payment-search-field {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 420px;
+    min-width: 220px;
+}
+
+.payment-page .payment-search-label {
+    margin-bottom: 9px;
+    color: var(--payment-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ========================================
+   查詢輸入框
+======================================== */
+
+.payment-page .payment-search-input {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    background: var(--payment-input-bg);
+    border: 1.5px solid var(--payment-input-border);
+    border-radius: 10px;
+    color: var(--payment-input-text);
+    font-size: 14px;
+    font-weight: 550;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    outline: none;
+    color-scheme: light;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+[data-bs-theme="dark"] .payment-page .payment-search-input {
+    color-scheme: dark;
+}
+
+.payment-page .payment-search-input::placeholder {
+    color: var(--payment-placeholder);
+    opacity: 1;
+}
+
+.payment-page .payment-search-input:focus {
+    background: var(--payment-input-bg);
+    border-color: var(--payment-primary);
+    color: var(--payment-input-text);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--payment-focus);
+}
+
+/* ========================================
+   查詢按鈕
+======================================== */
+
+.payment-page .payment-search-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.payment-page .payment-search-btn,
+.payment-page .payment-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+
+/* 查詢 */
+
+.payment-page .payment-search-btn {
+    background: var(--payment-primary);
+    border: 1px solid var(--payment-primary);
+    color: var(--payment-button-text);
+}
+
+    .payment-page .payment-search-btn:hover {
+        background: var(--payment-primary-hover);
+        border-color: var(--payment-primary-hover);
+        color: var(--payment-button-text);
+        transform: translateY(-1px);
+    }
+
+/* 清除查詢 */
+
+.payment-page .payment-clear-btn {
+    background: var(--payment-input-bg);
+    border: 1px solid var(--payment-input-border);
+    color: var(--payment-input-text);
+}
+
+    .payment-page .payment-clear-btn:hover {
+        background: var(--payment-table-head);
+        color: var(--payment-text);
+    }
+
+/* ========================================
+   資料筆數
+======================================== */
+
+.payment-page .payment-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 5px 12px;
+    background: var(--payment-table-head);
+    border: 1px solid var(--payment-border);
+    border-radius: 8px;
+    color: var(--payment-muted);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* ========================================
+   表格容器
+======================================== */
+
+.payment-page .payment-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--payment-border) transparent;
+}
+
+/* ========================================
+   表格基本樣式
+======================================== */
+
+.payment-page .payment-table {
+    width: 100%;
+    min-width: 1600px;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--payment-table-bg);
+    color: var(--payment-text);
+    font-size: 13px;
+    --bs-table-bg: var(--payment-table-bg);
+    --bs-table-color: var(--payment-text);
+    --bs-table-border-color: var(--payment-border);
+}
+
+    /* ========================================
+   表格標頭
+   全部置中
+======================================== */
+
+    .payment-page .payment-table thead,
+    .payment-page .payment-table thead th {
+        background: var(--payment-table-head);
+    }
+
+        .payment-page .payment-table thead th {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--payment-border);
+            color: var(--payment-text);
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+[data-bs-theme="dark"] .payment-page .payment-table thead th {
+    border-bottom-color: #928071;
+}
+
+/* ========================================
+   表格內容
+   預設全部置中
+======================================== */
+
+.payment-page .payment-table tbody td {
+    padding: 16px 12px;
+    background: var(--payment-table-bg);
+    border-bottom: 1px solid var(--payment-border);
+    color: var(--payment-text);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.6;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.payment-page .payment-table tbody tr:hover td {
+    background: var(--payment-table-hover);
+}
+
+.payment-page .payment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   欄位寬度
+======================================== */
+
+.payment-page .payment-table .col-index {
+    width: 55px;
+}
+
+.payment-page .payment-table .col-payment-no {
+    width: 165px;
+}
+
+.payment-page .payment-table .col-amount {
+    width: 115px;
+}
+
+.payment-page .payment-table .col-payment-type {
+    width: 115px;
+}
+
+.payment-page .payment-table .col-payment-method {
+    width: 115px;
+}
+
+.payment-page .payment-table .col-status {
+    width: 110px;
+}
+
+.payment-page .payment-table .col-transaction {
+    width: 190px;
+}
+
+.payment-page .payment-table .col-date {
+    width: 155px;
+}
+
+.payment-page .payment-table .col-staff {
+    width: 105px;
+}
+
+.payment-page .payment-table .col-actions {
+    width: 160px;
+}
+
+/* ========================================
+   序號
+======================================== */
+
+.payment-page .payment-table .payment-index {
+    text-align: center;
+    color: var(--payment-muted);
+    font-weight: 650;
+}
+
+/* ========================================
+   付款單號：靠左
+======================================== */
+
+.payment-page .payment-table .payment-no {
+    text-align: left;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   金額：置中
+======================================== */
+
+.payment-page .payment-table .payment-amount {
+    text-align: center;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ========================================
+   付款類型、付款方式：置中
+======================================== */
+
+.payment-page .payment-table .payment-type,
+.payment-page .payment-table .payment-method {
+    text-align: center;
+}
+
+/* ========================================
+   付款狀態：置中
+======================================== */
+
+.payment-page .payment-table .payment-status-cell {
+    text-align: center;
+}
+
+/* ========================================
+   交易序號：靠左
+======================================== */
+
+.payment-page .payment-table .payment-transaction {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   日期時間：置中
+======================================== */
+
+.payment-page .payment-table .payment-date {
+    text-align: center;
+    color: var(--payment-muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ========================================
+   審核人員：置中
+======================================== */
+
+.payment-page .payment-table .payment-staff {
+    text-align: center;
+}
+
+/* ========================================
+   無資料文字
+======================================== */
+
+.payment-page .payment-muted {
+    color: var(--payment-muted);
+}
+
+/* ========================================
+   付款狀態標籤
+   參考 AdminUserIndex.css
+======================================== */
+
+.payment-page .payment-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ========================================
+   狀態圓點
+======================================== */
+
+.payment-page .payment-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* ========================================
+   未付款：黃色
+   PaymentStatus = 0
+======================================== */
+
+.payment-page .payment-status-unpaid {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* ========================================
+   已付款：綠色
+   PaymentStatus = 1
+======================================== */
+
+.payment-page .payment-status-paid {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* ========================================
+   已退款：灰色
+   PaymentStatus = 2
+======================================== */
+
+.payment-page .payment-status-refunded {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   未知狀態：灰色
+======================================== */
+
+.payment-page .payment-status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   深色模式狀態標籤
+   維持淺底深字
+======================================== */
+
+[data-bs-theme="dark"] .payment-page .payment-status-unpaid {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+[data-bs-theme="dark"] .payment-page .payment-status-paid {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+[data-bs-theme="dark"] .payment-page .payment-status-refunded,
+[data-bs-theme="dark"] .payment-page .payment-status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   操作欄位：置中
+======================================== */
+
+.payment-page .payment-table .payment-actions-cell {
+    text-align: center;
+}
+
+.payment-page .payment-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 7px;
+}
+
+.payment-page .payment-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* ========================================
+   操作按鈕共用樣式
+======================================== */
+
+.payment-page .payment-edit-btn,
+.payment-page .payment-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+/* ========================================
+   修改按鈕
+======================================== */
+
+.payment-page .payment-edit-btn {
+    background: #FFF2E5;
+    border: 1px solid #CDA482;
+    color: #95502E;
+}
+
+    .payment-page .payment-edit-btn:hover {
+        background: #F6DFCB;
+        color: #793B20;
+    }
+
+/* ========================================
+   刪除按鈕
+======================================== */
+
+.payment-page .payment-delete-btn {
+    background: #FCE4E0;
+    border: 1px solid #E7B2AA;
+    color: #A7352D;
+}
+
+    .payment-page .payment-delete-btn:hover {
+        background: #F5D1CB;
+        color: #8F2E27;
+    }
+
+/* ========================================
+   深色模式修改按鈕
+======================================== */
+
+[data-bs-theme="dark"] .payment-page .payment-edit-btn {
+    background: #655344;
+    border-color: #B99B7D;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"] .payment-page .payment-edit-btn:hover {
+        background: #79614D;
+        color: #FFF1DE;
+    }
+
+/* ========================================
+   深色模式刪除按鈕
+======================================== */
+
+[data-bs-theme="dark"] .payment-page .payment-delete-btn {
+    background: #704641;
+    border-color: #C9897E;
+    color: #FFD4CE;
+}
+
+    [data-bs-theme="dark"] .payment-page .payment-delete-btn:hover {
+        background: #86534D;
+        color: #FFE8E4;
+    }
+
+/* ========================================
+   查無資料
+======================================== */
+
+.payment-page .payment-table tbody td.payment-empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: var(--payment-muted);
+}
+
+.payment-page .payment-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--payment-muted);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+    .payment-page .payment-empty-content i {
+        font-size: 28px;
+        opacity: .7;
+    }
+
+/* ========================================
+   SweetAlert2 視窗
+======================================== */
+
+.payment-swal-popup {
+    border-radius: 16px !important;
+    padding: 20px !important;
+}
+
+.payment-swal-title {
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+}
+
+.payment-swal-text {
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+}
+
+/* ========================================
+   SweetAlert2 深色模式
+======================================== */
+
+[data-bs-theme="dark"] .payment-swal-popup {
+    background: #49453F !important;
+    color: #F7F1E8 !important;
+}
+
+[data-bs-theme="dark"] .payment-swal-title,
+[data-bs-theme="dark"] .payment-swal-text {
+    color: #F7F1E8 !important;
+}
+
+/* ========================================
+   鍵盤焦點
+======================================== */
+
+.payment-page .payment-search-btn:focus-visible,
+.payment-page .payment-clear-btn:focus-visible,
+.payment-page .payment-edit-btn:focus-visible,
+.payment-page .payment-delete-btn:focus-visible {
+    outline: 3px solid var(--payment-focus);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .payment-page {
+        padding: 8px 8px 20px;
+    }
+
+        .payment-page .payment-search-body {
+            padding: 20px;
+        }
+
+        .payment-page .payment-table {
+            min-width: 1600px;
+        }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .payment-page {
+        padding: 8px 0 20px;
+    }
+
+        .payment-page .payment-search-card,
+        .payment-page .payment-list-card {
+            border-radius: 14px;
+        }
+
+        .payment-page .payment-search-header,
+        .payment-page .payment-list-header {
+            padding: 18px 16px;
+        }
+
+        .payment-page .payment-search-body {
+            padding: 18px 16px;
+        }
+
+        .payment-page .payment-search-field {
+            flex: 1 1 100%;
+            min-width: 0;
+        }
+
+        .payment-page .payment-section-heading h2 {
+            font-size: 15px;
+        }
+
+        .payment-page .payment-table {
+            min-width: 1600px;
+        }
+}
+
+/* ========================================
+   RWD - 小螢幕
+======================================== */
+
+@media (max-width: 420px) {
+
+    .payment-page .payment-search-actions {
+        width: 100%;
+    }
+
+    .payment-page .payment-search-btn,
+    .payment-page .payment-clear-btn {
+        flex: 1 1 auto;
+    }
+}

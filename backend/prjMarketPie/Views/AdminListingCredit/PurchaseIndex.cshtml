@@ -1,0 +1,319 @@
+
+@model IEnumerable<prjMarketPie.ViewModels.ListingCredit.CListingCreditDetailsViewModel>
+
+@{
+    ViewData["Title"] = "刊登方案購買紀錄";
+
+    var purchaseList = Model?.ToList()
+        ?? new List<prjMarketPie.ViewModels.ListingCredit.CListingCreditDetailsViewModel>();
+
+    var organizerName = ViewBag.OrganizerName?.ToString() ?? "未提供";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminListingCreditPurchaseIndex.css"
+      asp-append-version="true" />
+
+<div class="listing-purchase-page">
+
+    <!-- ========================================
+         頁面標題
+    ======================================== -->
+
+    <div class="listing-purchase-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "刊登方案購買紀錄",
+                Subtitle: "查看主辦單位的刊登方案購買、額度與使用狀態"
+            )
+        )
+
+    </div>
+
+    <!-- ========================================
+         主辦單位資訊
+    ======================================== -->
+
+    <div class="listing-purchase-organizer-card">
+
+        <div class="listing-purchase-organizer-info">
+
+            <div class="listing-purchase-organizer-icon">
+                <i class="bi bi-building"></i>
+            </div>
+
+            <div class="listing-purchase-organizer-text">
+
+                <span class="listing-purchase-organizer-label">
+                    主辦單位
+                </span>
+
+                <strong class="listing-purchase-organizer-name">
+                    @organizerName
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="listing-purchase-organizer-count">
+            共 @purchaseList.Count 筆購買紀錄
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         購買紀錄列表
+    ======================================== -->
+
+    <div class="listing-purchase-card">
+
+        <!-- 卡片標題 -->
+
+        <div class="listing-purchase-card-header">
+
+            <div class="listing-purchase-section-heading">
+
+                <span class="listing-purchase-section-mark"></span>
+
+                <h2>刊登方案購買列表</h2>
+
+            </div>
+
+            <span class="listing-purchase-list-count">
+                共 @purchaseList.Count 筆資料
+            </span>
+
+        </div>
+
+        <!-- 卡片內容 -->
+
+        <div class="listing-purchase-card-body">
+
+            <div class="listing-purchase-table-responsive">
+
+                <table class="table listing-purchase-table">
+
+                    <thead>
+                        <tr>
+
+                            <th class="col-sort">
+                                序
+                            </th>
+
+                            <th class="col-plan">
+                                @Html.DisplayNameFor(model => model.PlanName)
+                            </th>
+
+                            <th class="col-price">
+                                @Html.DisplayNameFor(model => model.PurchasePrice)
+                            </th>
+
+                            <th class="col-purchased">
+                                @Html.DisplayNameFor(model => model.PurchasedTime)
+                            </th>
+
+                            <th class="col-quota">
+                                @Html.DisplayNameFor(model => model.ListingQuota)
+                            </th>
+
+                            <th class="col-remaining">
+                                @Html.DisplayNameFor(model => model.RemainingCredits)
+                            </th>
+
+                            <th class="col-status">
+                                @Html.DisplayNameFor(model => model.StatusText)
+                            </th>
+
+                            <th class="col-action">
+                                操作
+                            </th>
+
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @if (!purchaseList.Any())
+                        {
+                            <tr>
+                                <td colspan="8"
+                                    class="listing-purchase-empty">
+
+                                    <div class="listing-purchase-empty-content">
+
+                                        <i class="bi bi-inbox"></i>
+
+                                        <span>
+                                            查無刊登額度紀錄
+                                        </span>
+
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            int count = 0;
+
+                            foreach (var item in purchaseList)
+                            {
+                                count++;
+
+                                <tr>
+
+                                    <!-- 序號 -->
+
+                                    <td class="col-sort">
+                                        @count
+                                    </td>
+
+                                    <!-- 方案名稱 -->
+
+                                    <td class="col-plan">
+
+                                        <span class="listing-purchase-plan-name">
+                                            @item.PlanName
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 購買金額 -->
+
+                                    <td class="col-price">
+
+                                        <span class="listing-purchase-price">
+                                            @item.PurchasePrice.ToString("C0")
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 購買時間 -->
+
+                                    <td class="col-purchased">
+
+                                        <span class="listing-purchase-date">
+                                            @item.PurchasedTime.ToString("yyyy/MM/dd HH:mm")
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 刊登額度 -->
+
+                                    <td class="col-quota">
+
+                                        <span class="listing-purchase-quota">
+                                            @item.ListingQuota
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 剩餘額度 -->
+
+                                    <td class="col-remaining">
+
+                                        @if (item.RemainingCredits > 0)
+                                        {
+                                            <span class="listing-purchase-credit-badge credit-available">
+                                                @item.RemainingCredits
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="listing-purchase-credit-badge credit-empty">
+                                                @item.RemainingCredits
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <!-- 方案狀態 -->
+
+                                    <td class="col-status">
+
+                                        @{
+                                            var statusText = item.StatusText?.Trim() ?? "";
+
+                                            var statusClass = statusText switch
+                                            {
+                                                "有效" or "啟用" or "使用中" or "正常"
+                                                    => "status-active",
+
+                                                "已用完" or "額度用盡"
+                                                    => "status-used",
+
+                                                "已過期" or "過期"
+                                                    => "status-expired",
+
+                                                "停用" or "已停用" or "已取消"
+                                                    => "status-inactive",
+
+                                                _ => "status-default"
+                                            };
+                                        }
+
+                                        <span class="listing-purchase-status @statusClass">
+
+                                            <span class="listing-purchase-status-dot"></span>
+
+                                            @item.StatusText
+
+                                        </span>
+
+                                    </td>
+
+                                    <!-- 操作 -->
+
+                                    <td class="col-action">
+
+                                        <div class="listing-purchase-action-group">
+
+                                            <a asp-action="PurchaseDetails"
+                                               asp-route-id="@item.PurchaseId"
+                                               class="listing-purchase-detail-btn">
+
+                                                <i class="bi bi-eye"></i>
+
+                                                明細
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ========================================
+         返回管理列表
+    ======================================== -->
+
+    <div class="listing-purchase-bottom-actions">
+
+        <a asp-action="Index"
+           class="listing-purchase-back-btn">
+
+            <i class="bi bi-arrow-left"></i>
+
+            返回管理列表
+
+        </a>
+
+    </div>
+
+</div>

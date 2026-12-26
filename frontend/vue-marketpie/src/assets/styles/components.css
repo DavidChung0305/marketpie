@@ -1,0 +1,42 @@
+/* Shared contextual styles. Page-specific rules live in their Vue component. */
+.button:hover {
+  transform: translateY(-2px);
+}
+.primary:hover {
+  background: var(--orange-dark);
+}
+.secondary:hover {
+  background: #f2e9dc;
+}
+.text-link:hover {
+  color: #804025;
+  gap: 15px;
+}
+.photo-market {
+  background-image:
+    url("../images/market-generated.png"), url("../images/market-art.svg");
+}
+.photo-craft {
+  background-image:
+    url("../images/craft-generated.png"), url("../images/market-art.svg");
+  background-position: center 60%;
+}
+.photo-food {
+  background-image:
+    url("../images/food-generated.png"), url("../images/market-art.svg");
+}
+.photo-plants {
+  background-image:
+    url("../images/plants-generated.png"), url("../images/market-art.svg");
+}
+footer {
+  border-top: 1px solid var(--line);
+  background: #f7f4ec;
+}
+@media (max-width: 640px) {
+  .section-heading .text-link {
+    font-size: 10px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+}

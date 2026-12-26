@@ -1,0 +1,274 @@
+﻿@model IEnumerable<prjMarketPie.Models.SystemAnnouncement>
+
+@{
+    ViewData["Title"] = "首頁跑馬燈公告管理";
+    var now = TaiwanTime.Now;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminAnnouncementIndex.css"
+      asp-append-version="true" />
+
+<div class="announcement-page">
+
+    <!-- 頁面標題 -->
+    <div class="announcement-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "首頁跑馬燈公告管理",
+                Subtitle: "管理前台首頁頂端顯示的輪播公告、排程與跳轉目的地。"
+            )
+        )
+
+        <a asp-action="Create"
+           class="announcement-create-btn">
+            <i class="bi bi-plus-lg"></i>
+            新增公告
+        </a>
+
+    </div>
+
+    <!-- 成功訊息 -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="announcement-alert"
+             role="alert">
+
+            <div class="announcement-alert-content">
+                <i class="bi bi-check-circle-fill"></i>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
+
+        </div>
+    }
+
+    <!-- 公告列表 -->
+    <section class="announcement-card">
+
+        <div class="announcement-card-header">
+
+            <div class="announcement-card-heading announcement-card-title">
+
+                <div>
+                    <h2>公告列表</h2>
+                    <p>查看公告內容、排程與顯示狀態。</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="announcement-card-body">
+
+            <form id="antiForgeryForm">
+                @Html.AntiForgeryToken()
+            </form>
+
+            <div class="announcement-table-responsive announcement-table-scroll">
+
+                <table class="announcement-table">
+
+                    <thead>
+                        <tr>
+                            <th class="col-sort">序</th>
+                            <th class="col-content">公告內容</th>
+                            <th class="col-target-type">跳轉類型</th>
+                            <th class="col-schedule">排程期間</th>
+                            <th class="col-status">狀態</th>
+                            <th class="col-toggle">顯示開關</th>
+                            <th class="col-action">操作</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            bool isExpired =
+                                item.EndDate.HasValue &&
+                                item.EndDate.Value < now;
+
+                            <tr>
+
+                                <!-- 排序 -->
+                                <td class="col-sort">
+                                    @item.SortOrder
+                                </td>
+
+                                <!-- 公告內容 -->
+                                <td class="col-content">
+                                    <div class="announcement-content-text announcement-content">
+                                        @item.Content
+                                    </div>
+                                </td>
+
+                                <!-- 跳轉類型 -->
+                                <td class="col-target-type">
+
+                                    @if (item.TargetType == "Market")
+                                    {
+                                        <span class="announcement-type-badge announcement-tag tag-market type-market">
+                                            市集詳情
+                                        </span>
+                                    }
+                                    else if (item.TargetType == "Brand")
+                                    {
+                                        <span class="announcement-type-badge announcement-tag tag-brand type-brand">
+                                            攤商品牌
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="announcement-type-badge announcement-tag tag-text type-text">
+                                            純文字
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <!-- 排程期間 -->
+                                <td class="col-schedule">
+
+                                    <div class="announcement-schedule schedule-info">
+
+                                        <div class="announcement-schedule-row schedule-row">
+                                            <span class="schedule-label">起</span>
+                                            <span class="schedule-date">
+                                                @(item.StartDate?.ToString("yyyy/MM/dd HH:mm") ?? "立即生效")
+                                            </span>
+                                        </div>
+
+                                        <div class="announcement-schedule-row schedule-row">
+                                            <span class="schedule-label">訖</span>
+                                            <span class="schedule-date">
+                                                @(item.EndDate?.ToString("yyyy/MM/dd HH:mm") ?? "無期限")
+                                            </span>
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- 狀態 -->
+                                <td class="col-status">
+
+                                    @if (isExpired)
+                                    {
+                                        <span class="announcement-status-badge announcement-status status-expired">
+                                            <span class="status-dot"></span>
+                                            已過期(自動隱藏)
+                                        </span>
+                                    }
+                                    else if (item.IsActive)
+                                    {
+                                        <span class="announcement-status-badge announcement-status status-active">
+                                            <span class="status-dot"></span>
+                                            正常輪播中
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="announcement-status-badge announcement-status status-inactive">
+                                            <span class="status-dot"></span>
+                                            已手動停用
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <!-- 顯示開關 -->
+                                <td class="col-toggle">
+
+                                    <div class="announcement-toggle-wrap">
+
+                                        <div class="form-check form-switch announcement-switch">
+
+                                            <input class="form-check-input toggle-switch"
+                                                   type="checkbox"
+                                                   role="switch"
+                                                   aria-label="切換公告顯示狀態"
+                                                   data-id="@item.AnnouncementId"
+                                            @(item.IsActive ? "checked" : "") />
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <!-- 刪除 -->
+                                <td class="col-action">
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@item.AnnouncementId"
+                                          method="post"
+                                          onsubmit="return confirm('確定要刪除這筆公告嗎？');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="announcement-delete-btn">
+                                            <i class="bi bi-trash"></i>
+                                            刪除
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.toggle-switch').forEach(function(el) {
+            el.addEventListener('change', async function() {
+                const id = this.getAttribute('data-id');
+                const token = document.querySelector('#antiForgeryForm input[name="__RequestVerificationToken"]').value;
+
+                try {
+                    const response = await fetch('@Url.Action("ToggleActive", "AdminAnnouncement")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'RequestVerificationToken': token
+                        },
+                        body: `id=${id}`
+                    });
+
+                    const res = await response.json();
+
+                    if (!res.success) {
+                        alert(res.message || '操作失敗');
+                        this.checked = !this.checked;
+                    } else {
+                        location.reload();
+                    }
+                } catch (err) {
+                    alert('網路異常，請稍候再試');
+                    this.checked = !this.checked;
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,236 @@
+@model IEnumerable<prjMarketPie.ViewModels.CUserListViewModel>
+
+@using prjMarketPie.Services
+@using prjMarketPie.Models
+@inject CCurrentPersonService CurrentPersonService
+@inject CRolePermissionService PermissionService
+
+@{
+    ViewData["Title"] = "會員管理";
+
+    var users = Model?.ToList()
+        ?? new List<prjMarketPie.ViewModels.CUserListViewModel>();
+
+    // 取得目前後台登入者的身分
+    int? roleId = CurrentPersonService.GetRoleId(CEnums.LoginType.Admin);
+
+    // 判斷是否具有修改會員帳號狀態的權限
+    bool canEdit = roleId.HasValue &&
+        PermissionService.HasPermission(roleId.Value, "A0004U");
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminUserIndex.css"
+      asp-append-version="true" />
+
+<div class="user-page">
+
+    <!-- 頁面標題 -->
+    <div class="user-page-header">
+
+        <!-- 後台共用標題 -->
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "會員管理",
+                Subtitle: "管理主辦方、攤商與一般會員的帳號資訊及狀態"
+            )
+        )
+
+        <!-- 查詢結果 -->
+        <div class="user-total">
+            <span>查詢結果</span>
+            <strong>@users.Count</strong>
+            <span>筆</span>
+        </div>
+
+    </div>
+
+    <!-- 搜尋區 -->
+    <section class="user-card user-search-card">
+
+        <div class="section-heading">
+            <span class="section-mark"></span>
+            <h2>篩選條件</h2>
+        </div>
+
+        <form asp-action="Index" method="get">
+
+            <div class="search-grid">
+
+                <div class="search-field">
+                    <label for="keyword">關鍵字搜尋</label>
+                    <input id="keyword"
+                           type="text"
+                           name="keyword"
+                           value="@ViewBag.Keyword"
+                           placeholder="Email、姓名、身分或狀態" />
+                </div>
+
+                <div class="search-field">
+                    <label for="startDate">建立日期（起）</label>
+                    <input id="startDate"
+                           type="date"
+                           name="startDate"
+                           value="@(ViewBag.StartDate?.ToString("yyyy-MM-dd"))" />
+                </div>
+
+                <div class="search-field">
+                    <label for="endDate">建立日期（迄）</label>
+                    <input id="endDate"
+                           type="date"
+                           name="endDate"
+                           value="@(ViewBag.EndDate?.ToString("yyyy-MM-dd"))" />
+                </div>
+
+            </div>
+
+            <!-- 日期範圍驗證訊息 -->
+            <div asp-validation-summary="ModelOnly"
+                 class="user-validation"></div>
+
+            <div class="search-actions">
+                <a asp-action="Index" class="btn-reset">
+                    清除查詢
+                </a>
+
+                <button type="submit" class="btn-search">
+                    查詢使用者
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- 使用者清單 -->
+    <section class="user-card user-list-card">
+
+        <div class="list-heading">
+            <div class="section-heading">
+                <span class="section-mark"></span>
+                <h2>使用者清單</h2>
+            </div>
+
+            <span class="list-count">
+                共 @users.Count 筆資料
+            </span>
+        </div>
+
+        <div class="user-table-scroll">
+            <table class="user-table">
+
+                <thead>
+                    <tr>
+                        <th class="index-cell">序</th>
+                        <th>身分</th>
+                        <th>帳號 Email</th>
+                        <th>名稱</th>
+                        <th>統編／身分證</th>
+                        <th>帳號狀態</th>
+                        <th>建立日期</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!users.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                <div class="empty-title">
+                                    目前沒有符合條件的使用者
+                                </div>
+                                <p>請調整搜尋條件後重新查詢</p>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int count = 0;
+
+                        foreach (var item in users)
+                        {
+                            count++;
+
+                            var roleClass = item.RoleName switch
+                            {
+                                "主辦方" => "role-organizer",
+                                "攤商" => "role-vendor",
+                                "一般會員" => "role-member",
+                                _ => "role-default"
+                            };
+
+                            var statusClass = item.StatusName switch
+                            {
+                                "正常" => "status-normal",
+                                "停權" => "status-suspended",
+                                "封鎖" => "status-locked",
+                                "停用" => "status-disabled",
+                                _ => "status-default"
+                            };
+
+                            <tr>
+                                <!-- 序號置中 -->
+                                <td class="index-cell">
+                                    @count
+                                </td>
+
+                                <!-- 身分 -->
+                                <td>
+                                    <span class="role-tag @roleClass">
+                                        @item.RoleName
+                                    </span>
+                                </td>
+
+                                <!-- Email -->
+                                <td class="email-cell">
+                                    @item.AccountEmail
+                                </td>
+
+                                <!-- 名稱 -->
+                                <td class="name-cell">
+                                    @item.Name
+                                </td>
+
+                                <!-- 統編／身分證 -->
+                                <td class="taxid-cell">
+                                    @(item.TaxId ?? "-")
+                                </td>
+
+                                <!-- 帳號狀態 -->
+                                <td>
+                                    <span class="status-tag @statusClass">
+                                        <span class="status-dot"></span>
+                                        @item.StatusName
+                                    </span>
+                                </td>
+
+                                <!-- 建立日期 -->
+                                <td class="date-cell">
+                                    @item.CreatedTime.ToString("yyyy-MM-dd")
+                                </td>
+
+                                <!-- 操作：依照 A0004U 權限顯示 -->
+                                <td>
+                                    @if (canEdit)
+                                    {
+                                        <a asp-action="Edit"
+                                           asp-route-id="@item.AccountId"
+                                           class="btn-edit">
+                                            查看/修改
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <span>—</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,260 @@
+﻿
+@using prjMarketPie.Services
+@using prjMarketPie.Models
+@using prjMarketPie.ViewModels
+
+@inject CCurrentPersonService CurrentPersonService
+@inject CRolePermissionService PermissionService
+
+@{
+    ViewData["Title"] = "後台首頁";
+    Layout = "_AdminLayout";
+
+    // 取得目前登入的後台人員
+    int? loginAccountId =
+        CurrentPersonService.GetAccountId(CEnums.LoginType.Admin);
+
+    CLoginPersonViewModel? currentPerson =
+        loginAccountId.HasValue
+            ? CurrentPersonService.GetLoginPerson(loginAccountId.Value)
+            : null;
+
+    string staffName = currentPerson?.PersonName ?? "平台人員";
+    string roleName = currentPerson?.RoleName ?? "平台人員";
+    int? roleId = currentPerson?.RoleId;
+
+    // 與後台 Sidebar 使用相同的權限檢查方式
+    bool HasPermission(string code)
+    {
+        return loginAccountId.HasValue
+            && roleId.HasValue
+            && PermissionService.HasPermission(roleId.Value, code);
+    }
+
+    // 常用功能候選清單
+    // 依實際權限決定是否顯示
+    var commonFunctions = new[]
+    {
+        new
+        {
+            Title = "市集管理",
+            Description = "查看與管理平台市集",
+            Controller = "AdminMarket",
+            Action = "Index",
+            Permission = "A0006R",
+            Icon = "bi-shop"
+        },
+        new
+        {
+            Title = "會員管理",
+            Description = "管理會員資料及帳號狀態",
+            Controller = "AdminUser",
+            Action = "Index",
+            Permission = "A0003R",
+            Icon = "bi-people"
+        },
+        new
+        {
+            Title = "客服案件管理",
+            Description = "查看與回覆客服案件",
+            Controller = "SupportTicket",
+            Action = "Index",
+            Permission = "A0010R",
+            Icon = "bi-headset"
+        },
+        new
+        {
+            Title = "付款紀錄",
+            Description = "查看平台付款資料",
+            Controller = "Payment",
+            Action = "Index",
+            Permission = "A0009R",
+            Icon = "bi-credit-card"
+        },
+        new
+        {
+            Title = "平台人員管理",
+            Description = "維護平台人員資料",
+            Controller = "AdminStaff",
+            Action = "Index",
+            Permission = "A0001R",
+            Icon = "bi-person-badge"
+        },
+        new
+        {
+            Title = "身分權限管理",
+            Description = "查看與管理角色權限",
+            Controller = "AdminRolePermission",
+            Action = "Index",
+            Permission = "A0002R",
+            Icon = "bi-shield-lock"
+        },
+        new
+        {
+            Title = "停權紀錄管理",
+            Description = "查看會員停權紀錄",
+            Controller = "AdminUser",
+            Action = "SuspensionHistory",
+            Permission = "A0004R",
+            Icon = "bi-person-lock"
+        },
+        new
+        {
+            Title = "跑馬燈公告管理",
+            Description = "維護平台公告內容",
+            Controller = "AdminAnnouncement",
+            Action = "Index",
+            Permission = "A0012R",
+            Icon = "bi-megaphone"
+        },
+        new
+        {
+            Title = "市集分類管理",
+            Description = "維護市集分類資料",
+            Controller = "AdminCategory",
+            Action = "Index",
+            Permission = "A0007R",
+            Icon = "bi-tags"
+        },
+        new
+        {
+            Title = "刊登方案管理",
+            Description = "查看與維護刊登方案",
+            Controller = "AdminListingPlan",
+            Action = "Index",
+            Permission = "A0011R",
+            Icon = "bi-layers"
+        },
+        new
+        {
+            Title = "主辦方刊登額度",
+            Description = "管理主辦方刊登額度",
+            Controller = "AdminListingCredit",
+            Action = "Index",
+            Permission = "A0011R",
+            Icon = "bi-ticket-perforated"
+        },
+        new
+        {
+            Title = "曝光方案管理",
+            Description = "維護平台曝光方案",
+            Controller = "AdminPromotionPlans",
+            Action = "Index",
+            Permission = "A0008R",
+            Icon = "bi-stars"
+        }
+    };
+
+    // 客服優先顯示客服相關功能
+    // 其他角色優先顯示主要管理功能
+    var orderedFunctions = roleId == 3
+        ? commonFunctions.OrderBy(x =>
+            x.Permission == "A0010R" ? 0 :
+            x.Permission == "A0003R" ? 1 :
+            x.Permission == "A0004R" ? 2 : 3)
+        : commonFunctions.AsEnumerable();
+
+    // 最多四個常用入口
+    var visibleFunctions = orderedFunctions
+        .Where(x => HasPermission(x.Permission))
+        .Take(4)
+        .ToList();
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminDashboard.css"
+      asp-append-version="true" />
+
+<div class="admin-dashboard">
+
+    <!-- 頁面標頭 -->
+    <header class="dashboard-page-header">
+        <span class="dashboard-eyebrow">
+            MARKETPIE ADMIN
+        </span>
+
+        <h1>後台首頁</h1>
+
+        <p>您的平台管理工作台</p>
+    </header>
+
+    <!-- 歡迎區 -->
+    <section class="dashboard-welcome">
+
+        <div class="dashboard-welcome-content">
+            <div class="dashboard-welcome-text">
+                <h2>歡迎回來，@staffName</h2>
+
+                <p>
+                    您可以從下方快速進入常用管理功能。
+                </p>
+            </div>
+
+            <!-- 放大的身分標籤 -->
+            <div class="dashboard-role-badge">
+                <i class="bi bi-person-badge"></i>
+                <span>@roleName</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 常用管理功能 -->
+    <section class="dashboard-functions">
+
+        <div class="dashboard-section-heading">
+            <h2>常用管理功能</h2>
+
+            <p>快速前往您經常使用的管理頁面</p>
+        </div>
+
+        @if (visibleFunctions.Any())
+        {
+            <div class="dashboard-function-grid">
+
+                @foreach (var item in visibleFunctions)
+                {
+                    <a class="dashboard-function-card"
+                       asp-controller="@item.Controller"
+                       asp-action="@item.Action">
+
+                        <div class="dashboard-function-content">
+
+                            <div class="dashboard-function-title">
+                                <i class="bi @item.Icon"></i>
+                                <h3>@item.Title</h3>
+                            </div>
+
+                            <p>@item.Description</p>
+
+                        </div>
+
+                        <span class="dashboard-function-arrow"
+                              aria-hidden="true">
+                            <i class="bi bi-arrow-up-right"></i>
+                        </span>
+
+                    </a>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="dashboard-empty">
+                <i class="bi bi-info-circle"></i>
+
+                <div>
+                    <h3>目前沒有額外獲授權的管理功能</h3>
+
+                    <p>
+                        若需要使用其他管理功能，
+                        請洽平台管理人員確認角色權限。
+                    </p>
+                </div>
+            </div>
+        }
+
+    </section>
+
+</div>

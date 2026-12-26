@@ -1,0 +1,685 @@
+﻿
+@model prjMarketPie.ViewModels.CLoginViewModel
+
+@{
+    ViewData["Title"] = "平台管理後台登入";
+    Layout = "_LoginLayout";
+
+    // 接收 Controller 傳來的提示訊息及類型
+    string? redirectMessage = TempData["Message"] as string;
+    string? redirectMessageType = TempData["MessageType"] as string;
+}
+
+<div class="admin-login-page">
+    <div class="admin-login-card">
+
+        <!-- 品牌 -->
+        <div class="admin-login-brand">
+            <div class="admin-login-brand-name">
+                市集派 MarketPie
+            </div>
+            <div class="admin-login-brand-subtitle">
+                平台管理後台
+            </div>
+        </div>
+
+        <!-- 登入表單 -->
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post"
+              class="admin-login-form"
+              id="adminLoginForm"
+              novalidate>
+
+            @Html.AntiForgeryToken()
+
+            <!-- 帳號 -->
+            <div class="admin-form-group">
+                <label asp-for="AccountEmail"
+                       class="admin-form-label">
+
+                    <svg class="admin-form-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M21.75 6.75v10.5A2.25 2.25 0 0 1 19.5 19.5h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0-8.69 5.53a2.25 2.25 0 0 1-2.12 0L2.25 6.75" />
+                    </svg>
+
+                    帳號
+                </label>
+
+                <input asp-for="AccountEmail"
+                       type="email"
+                       class="admin-form-input"
+                       placeholder="請輸入 Email"
+                       autocomplete="username"
+                       maxlength="254"
+                       aria-describedby="emailError" />
+
+                <div class="admin-field-message">
+                    <span asp-validation-for="AccountEmail"
+                          id="emailError"
+                          class="admin-validation-error"
+                          aria-live="polite"></span>
+                </div>
+            </div>
+
+            <!-- 密碼 -->
+            <div class="admin-form-group">
+                <label asp-for="Password"
+                       class="admin-form-label">
+
+                    <svg class="admin-form-icon"
+                         xmlns="http://www.w3.org/2000/svg"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         aria-hidden="true">
+                        <rect x="5"
+                              y="10"
+                              width="14"
+                              height="11"
+                              rx="2" />
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M8 10V7a4 4 0 0 1 8 0v3" />
+                    </svg>
+
+                    密碼
+                </label>
+
+                <div class="admin-password-wrapper">
+                    <input asp-for="Password"
+                           type="password"
+                           class="admin-form-input admin-password-input"
+                           placeholder="請輸入密碼"
+                           autocomplete="current-password"
+                           aria-describedby="passwordError" />
+
+                    <button type="button"
+                            id="togglePassword"
+                            class="admin-password-toggle"
+                            aria-label="顯示密碼"
+                            aria-pressed="false">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="20"
+                             height="20"
+                             fill="none"
+                             viewBox="0 0 24 24"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
+                            <path stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  d="M2.25 12s3.5-6 9.75-6 9.75 6 9.75 6-3.5 6-9.75 6-9.75-6-9.75-6Z" />
+                            <circle cx="12"
+                                    cy="12"
+                                    r="3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="admin-field-message">
+                    <span asp-validation-for="Password"
+                          id="passwordError"
+                          class="admin-validation-error"
+                          aria-live="polite"></span>
+                </div>
+            </div>
+
+            <!-- 忘記密碼 -->
+            <div class="admin-forgot-password">
+                <a asp-controller="Account"
+                   asp-action="ForgotPassword"
+                   class="admin-forgot-link">
+                    忘記密碼？
+                </a>
+            </div>
+
+            <!-- 帳號封鎖時顯示提示 -->
+            <div id="adminLockedMessage"
+                 class="admin-locked-message"
+                 role="alert"
+                 aria-live="polite"
+                 hidden></div>
+
+            <!-- 保留 Razor 驗證摘要，供非同步登入讀取 -->
+            <div class="admin-server-summary" hidden>
+                <div asp-validation-summary="ModelOnly"
+                     id="loginValidationSummary"
+                     class="admin-validation-summary"></div>
+            </div>
+
+            <!-- 登入 -->
+            <button type="submit"
+                    id="adminLoginButton"
+                    class="admin-login-btn">
+                登入管理後台
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- 登入結果彈跳視窗 -->
+<div id="adminLoginModal"
+     class="admin-login-modal"
+     hidden>
+
+    <div class="admin-login-modal-backdrop"></div>
+
+    <div class="admin-login-modal-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="adminModalTitle"
+         aria-describedby="adminModalMessage"
+         tabindex="-1">
+
+        <div id="adminModalIcon"
+             class="admin-modal-icon"
+             aria-hidden="true"></div>
+
+        <h2 id="adminModalTitle"
+            class="admin-modal-title"></h2>
+
+        <p id="adminModalMessage"
+           class="admin-modal-message"></p>
+
+        <button id="adminModalConfirm"
+                type="button"
+                class="admin-modal-confirm">
+            確定
+        </button>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+
+            // 接收 Controller 的 TempData
+            const redirectMessage = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(redirectMessage)
+            );
+
+            const redirectMessageType = @Html.Raw(
+                System.Text.Json.JsonSerializer.Serialize(redirectMessageType)
+            );
+
+            const $form = $("#adminLoginForm");
+            const $email = $("#AccountEmail");
+            const $password = $("#Password");
+            const $button = $("#adminLoginButton");
+            const $locked = $("#adminLockedMessage");
+            const $modal = $("#adminLoginModal");
+            const $modalPanel = $modal.find(".admin-login-modal-panel");
+            const $confirm = $("#adminModalConfirm");
+
+            const emailRegex = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+
+            let submitting = false;
+            let redirectUrl = null;
+
+            // 設定欄位錯誤訊息
+            function setFieldError($input, id, message) {
+
+                $("#" + id).text(message);
+
+                $input.toggleClass(
+                    "input-validation-error",
+                    !!message
+                ).attr(
+                    "aria-invalid",
+                    message ? "true" : "false"
+                );
+
+                return !message;
+            }
+
+            // 驗證 Email
+            function validateEmail() {
+
+                const value = String($email.val() || "").trim();
+
+                if (!value) {
+                    return setFieldError(
+                        $email,
+                        "emailError",
+                        "請輸入 Email"
+                    );
+                }
+
+                if (!emailRegex.test(value)) {
+                    return setFieldError(
+                        $email,
+                        "emailError",
+                        "請輸入正確的 Email 格式"
+                    );
+                }
+
+                return setFieldError(
+                    $email,
+                    "emailError",
+                    ""
+                );
+            }
+
+            // 驗證密碼
+            function validatePassword() {
+
+                return setFieldError(
+                    $password,
+                    "passwordError",
+                    $password.val() ? "" : "請輸入密碼"
+                );
+            }
+
+            // 清除帳號封鎖訊息
+            function clearLocked() {
+
+                $locked.text("").prop("hidden", true);
+            }
+
+            // 顯示帳號封鎖訊息
+            function showLocked(message) {
+
+                $locked.text(message).prop("hidden", false);
+            }
+
+            // 顯示彈跳視窗
+            function showModal(title, message, success, nextUrl) {
+
+                redirectUrl = success ? nextUrl : null;
+
+                $("#adminModalTitle").text(title);
+                $("#adminModalMessage").text(message);
+
+                $("#adminModalIcon").text(
+                    success ? "✓" : "!"
+                );
+
+                $modal.toggleClass(
+                    "is-success",
+                    !!success
+                ).toggleClass(
+                    "is-error",
+                    !success
+                ).prop(
+                    "hidden",
+                    false
+                );
+
+                $("body").addClass("admin-modal-open");
+
+                $modalPanel.trigger("focus");
+                $confirm.trigger("focus");
+            }
+
+            // 關閉彈跳視窗
+            function closeModal() {
+
+                if (redirectUrl) {
+                    window.location.assign(redirectUrl);
+                    return;
+                }
+
+                $modal.prop("hidden", true);
+
+                $("body").removeClass("admin-modal-open");
+
+                $email.trigger("focus");
+            }
+
+            // 彈跳視窗確認按鈕
+            $confirm.on("click", closeModal);
+
+            // 彈跳視窗鍵盤操作
+            $modal.on("keydown", function (e) {
+
+                if (e.key === "Escape" && !redirectUrl) {
+                    closeModal();
+                }
+
+                if (e.key === "Tab") {
+                    e.preventDefault();
+                    $confirm.trigger("focus");
+                }
+            });
+
+            // Email 輸入
+            $email.on("input", function () {
+
+                clearLocked();
+
+                if ($("#emailError").text()) {
+                    validateEmail();
+                }
+            });
+
+            // Email 失去焦點
+            $email.on("blur", function () {
+
+                $email.val(
+                    String($email.val() || "").trim()
+                );
+
+                validateEmail();
+            });
+
+            // 密碼輸入
+            $password.on("input", function () {
+
+                if ($("#passwordError").text()) {
+                    validatePassword();
+                }
+            });
+
+            // 顯示／隱藏密碼
+            $("#togglePassword").on("click", function () {
+
+                const visible =
+                    $password.attr("type") === "password";
+
+                $password.attr(
+                    "type",
+                    visible ? "text" : "password"
+                );
+
+                $(this).attr(
+                    "aria-label",
+                    visible ? "隱藏密碼" : "顯示密碼"
+                ).attr(
+                    "aria-pressed",
+                    String(visible)
+                );
+            });
+
+            // 取得伺服器端驗證錯誤訊息
+            function extractServerMessage(doc) {
+
+                const summary = doc.querySelector(
+                    "#loginValidationSummary, .validation-summary-errors"
+                );
+
+                if (summary) {
+
+                    const lines = Array.from(
+                        summary.querySelectorAll("li")
+                    ).map(
+                        x => x.textContent.trim()
+                    ).filter(Boolean);
+
+                    if (lines.length) {
+                        return lines.join("；");
+                    }
+
+                    const msg = summary.textContent.trim();
+
+                    if (msg) {
+                        return msg;
+                    }
+                }
+
+                const fieldErrors = Array.from(
+                    doc.querySelectorAll(".field-validation-error")
+                ).map(
+                    x => x.textContent.trim()
+                ).filter(Boolean);
+
+                return fieldErrors.join("；");
+            }
+
+            // 恢復登入按鈕狀態
+            function finishLoading() {
+
+                submitting = false;
+
+                $button.prop(
+                    "disabled",
+                    false
+                ).text(
+                    "登入管理後台"
+                );
+            }
+
+            // 非同步登入
+            $form.on("submit", async function (event) {
+
+                event.preventDefault();
+
+                if (submitting || !$modal.prop("hidden")) {
+                    return;
+                }
+
+                const emailValid = validateEmail();
+                const passwordValid = validatePassword();
+
+                if (!emailValid || !passwordValid) {
+
+                    showModal(
+                        "登入失敗",
+                        !emailValid
+                            ? $("#emailError").text()
+                            : $("#passwordError").text(),
+                        false
+                    );
+
+                    return;
+                }
+
+                submitting = true;
+
+                $button.prop(
+                    "disabled",
+                    true
+                ).text(
+                    "登入中..."
+                );
+
+                const action =
+                    $form.attr("action") || window.location.href;
+
+                try {
+
+                    // 維持原本 MVC Account/Login POST 與 AntiForgeryToken
+                    const response = await fetch(action, {
+
+                        method: "POST",
+
+                        body: new FormData($form[0]),
+
+                        credentials: "same-origin",
+
+                        redirect: "follow",
+
+                        headers: {
+                            "X-Requested-With": "XMLHttpRequest"
+                        }
+                    });
+
+                    const contentType =
+                        response.headers.get("content-type") || "";
+
+                    if (!contentType.includes("text/html")) {
+
+                        showModal(
+                            "登入失敗",
+                            "伺服器回應格式與預期不同，請確認登入 Controller。",
+                            false
+                        );
+
+                        return;
+                    }
+
+                    const html = await response.text();
+
+                    const doc = new DOMParser().parseFromString(
+                        html,
+                        "text/html"
+                    );
+
+                    const message = extractServerMessage(doc);
+
+                    const resultUrl = new URL(
+                        response.url || action,
+                        window.location.href
+                    );
+
+                    const loginUrl = new URL(
+                        action,
+                        window.location.href
+                    );
+
+                    // 判斷登入後是否導向其他頁面
+                    const stillLoginPage =
+                        !!doc.querySelector("#adminLoginForm");
+
+                    const isDifferentPage =
+                        resultUrl.pathname.toLowerCase() !==
+                        loginUrl.pathname.toLowerCase();
+
+                    // 登入成功
+                    if (
+                        response.ok &&
+                        response.redirected &&
+                        isDifferentPage &&
+                        !stillLoginPage
+                    ) {
+
+                        clearLocked();
+
+                        showModal(
+                            "登入成功",
+                            "歡迎回來，正在前往平台管理後台。",
+                            true,
+                            resultUrl.href
+                        );
+
+                        return;
+                    }
+
+                    // 登入失敗
+                    const errorText = message || (
+                        !response.ok
+                            ? "登入失敗，請稍後再試。"
+                            : "帳號或密碼錯誤，請重新確認。"
+                    );
+
+                    if (errorText.includes("封鎖")) {
+
+                        showLocked(
+                            "帳號已被封鎖，請使用忘記密碼功能重設密碼。"
+                        );
+
+                    } else {
+
+                        clearLocked();
+                    }
+
+                    showModal(
+                        "登入失敗",
+                        errorText,
+                        false
+                    );
+
+                } catch (error) {
+
+                    showModal(
+                        "登入失敗",
+                        "連線失敗，請稍後再試。",
+                        false
+                    );
+
+                } finally {
+
+                    finishLoading();
+                }
+            });
+
+            // 頁面首次載入時的訊息處理
+            if (redirectMessage) {
+
+                switch (redirectMessageType) {
+
+                    // 成功通知：登出成功、密碼重設成功
+                    case "Success":
+
+                        clearLocked();
+
+                        showModal(
+                            redirectMessage === "登出成功"
+                                ? "登出成功"
+                                : "操作成功",
+                            redirectMessage,
+                            true,
+                            null
+                        );
+
+                        break;
+
+                    // 帳號狀態通知：停用、停權、封鎖
+                    case "AccountStatus":
+
+                        if (redirectMessage.includes("封鎖")) {
+
+                            showLocked(
+                                "帳號已被封鎖，請使用忘記密碼功能重設密碼。"
+                            );
+                        }
+
+                        showModal(
+                            "帳號狀態通知",
+                            redirectMessage,
+                            false
+                        );
+
+                        break;
+
+                    // 一般錯誤通知
+                    case "Error":
+                    default:
+
+                        showModal(
+                            "系統通知",
+                            redirectMessage,
+                            false
+                        );
+
+                        break;
+                }
+
+            } else {
+
+                // 保留原本伺服器端登入驗證錯誤
+                const initialMessage = $("#loginValidationSummary")
+                    .text()
+                    .trim();
+
+                if (initialMessage) {
+
+                    if (initialMessage.includes("封鎖")) {
+
+                        showLocked(
+                            "帳號已被封鎖，請使用忘記密碼功能重設密碼。"
+                        );
+                    }
+
+                    showModal(
+                        "登入失敗",
+                        initialMessage,
+                        false
+                    );
+                }
+            }
+
+        });
+    </script>
+}

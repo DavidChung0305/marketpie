@@ -1,0 +1,378 @@
+﻿
+@model prjMarketPie.ViewModels.SupportTicketReplyViewModel
+
+@{
+    ViewData["Title"] = "處理客服案件";
+
+    // 僅用於案件類別標籤樣式
+    string categoryClass = Model.CategoryName switch
+    {
+        "一般問題" => "ticket-category-general",
+        "帳號問題" => "ticket-category-account",
+        "刊登問題" => "ticket-category-listing",
+        "修改申請" => "ticket-category-change",
+        "審核問題" => "ticket-category-review",
+        "報名問題" => "ticket-category-registration",
+        "繳費問題" => "ticket-category-payment",
+        "檢舉用戶" => "ticket-category-report",
+        "其他問題" => "ticket-category-other",
+        _ => "ticket-category-default"
+    };
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminSupportTicketReply.css"
+      asp-append-version="true" />
+
+<div class="ticket-reply-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="ticket-reply-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "處理客服案件",
+                Subtitle: "查看會員提問內容、更新案件狀態並回覆會員"
+            )
+        )
+
+    </div>
+
+    <div class="ticket-reply-container">
+
+        @* ========================================
+           案件基本資訊
+        ======================================== *@
+
+        <section class="ticket-reply-card">
+
+            <div class="ticket-reply-card-header">
+
+                <div class="ticket-reply-section-heading">
+
+                    <span class="ticket-reply-section-mark"></span>
+
+                    <h2>案件基本資訊</h2>
+
+                </div>
+
+                <span class="ticket-reply-number">
+                    @Model.TicketNo
+                </span>
+
+            </div>
+
+            <div class="ticket-reply-card-body">
+
+                @* 四張資訊卡片：桌面版同一行 *@
+
+                <div class="ticket-reply-info-grid">
+
+                    @* 會員名稱 *@
+
+                    <div class="ticket-reply-info-card">
+
+                        <div class="ticket-reply-info-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="ticket-reply-info-content">
+
+                            <span class="ticket-reply-info-label">
+                                會員名稱
+                            </span>
+
+                            <span class="ticket-reply-info-value">
+                                @Model.AccountName
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    @* 會員 Email *@
+
+                    <div class="ticket-reply-info-card">
+
+                        <div class="ticket-reply-info-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div class="ticket-reply-info-content">
+
+                            <span class="ticket-reply-info-label">
+                                會員 Email
+                            </span>
+
+                            <span class="ticket-reply-info-value ticket-reply-email"
+                                  title="@Model.AccountEmail">
+                                @Model.AccountEmail
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    @* 提問時間 *@
+
+                    <div class="ticket-reply-info-card">
+
+                        <div class="ticket-reply-info-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <div class="ticket-reply-info-content">
+
+                            <span class="ticket-reply-info-label">
+                                提問時間
+                            </span>
+
+                            <span class="ticket-reply-info-value ticket-reply-date">
+                                @Model.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    @* 案件類別 *@
+
+                    <div class="ticket-reply-info-card">
+
+                        <div class="ticket-reply-info-icon">
+                            <i class="bi bi-tags"></i>
+                        </div>
+
+                        <div class="ticket-reply-info-content">
+
+                            <span class="ticket-reply-info-label">
+                                案件類別
+                            </span>
+
+                            <div class="ticket-reply-info-value">
+
+                                <span class="ticket-reply-category-tag @categoryClass">
+                                    @Model.CategoryName
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        @* ========================================
+           會員提問內容
+        ======================================== *@
+
+        <section class="ticket-reply-card">
+
+            <div class="ticket-reply-card-header">
+
+                <div class="ticket-reply-section-heading">
+
+                    <span class="ticket-reply-section-mark"></span>
+
+                    <h2>會員提問內容</h2>
+
+                </div>
+
+            </div>
+
+            <div class="ticket-reply-card-body">
+
+                @* 主旨 *@
+
+                <div class="ticket-reply-content-field">
+
+                    <label class="ticket-reply-field-label">
+                        主旨
+                    </label>
+
+                    <div class="ticket-reply-readonly-box ticket-reply-subject">
+                        @Model.Subject
+                    </div>
+
+                </div>
+
+                @* 問題描述 *@
+
+                <div class="ticket-reply-content-field">
+
+                    <label class="ticket-reply-field-label">
+                        問題描述
+                    </label>
+
+                    <div class="ticket-reply-readonly-box ticket-reply-description">
+                        @Model.Description
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        @* ========================================
+           客服處理與回覆
+        ======================================== *@
+
+        <form asp-action="Reply"
+              method="post"
+              class="ticket-reply-form">
+
+            @Html.AntiForgeryToken()
+
+            @* 保留原本所有隱藏欄位 *@
+
+            <input type="hidden" asp-for="TicketId" />
+            <input type="hidden" asp-for="TicketNo" />
+            <input type="hidden" asp-for="AccountId" />
+            <input type="hidden" asp-for="AccountName" />
+            <input type="hidden" asp-for="AccountEmail" />
+            <input type="hidden" asp-for="CategoryName" />
+            <input type="hidden" asp-for="Subject" />
+            <input type="hidden" asp-for="Description" />
+            <input type="hidden" asp-for="CreatedTime" />
+
+            <section class="ticket-reply-card">
+
+                <div class="ticket-reply-card-header">
+
+                    <div class="ticket-reply-section-heading">
+
+                        <span class="ticket-reply-section-mark"></span>
+
+                        <h2>客服處理與回覆</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="ticket-reply-card-body">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="ticket-reply-validation-summary text-danger">
+                    </div>
+
+                    @* 處理狀態 *@
+
+                    <div class="ticket-reply-form-field">
+
+                        <label asp-for="Status"
+                               class="ticket-reply-field-label">
+                        </label>
+
+                        <select asp-for="Status"
+                                class="form-select ticket-reply-select">
+
+                            <option value="0">未處理</option>
+                            <option value="1">已讀</option>
+                            <option value="2">已回覆</option>
+                            <option value="3">已結案</option>
+
+                        </select>
+
+                        <span asp-validation-for="Status"
+                              class="ticket-reply-error">
+                        </span>
+
+                    </div>
+
+                    @* 客服回覆 *@
+
+                    <div class="ticket-reply-form-field">
+
+                        <label asp-for="Reply"
+                               class="ticket-reply-field-label">
+                        </label>
+
+                        <textarea asp-for="Reply"
+                                  class="form-control ticket-reply-textarea"
+                                  rows="6"
+                                  placeholder="請輸入給會員的回覆內容..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            @* ========================================
+               底部操作按鈕
+            ======================================== *@
+
+            <div class="ticket-reply-actions">
+
+                <a asp-action="Index"
+                   class="ticket-reply-back-btn">
+
+                    <i class="bi bi-arrow-left"></i>
+                    返回列表
+
+                </a>
+
+                <button type="submit"
+                        class="ticket-reply-save-btn">
+
+                    <i class="bi bi-check-lg"></i>
+                    儲存並回覆
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // 保留原本自動切換案件狀態的功能
+            const select = document.getElementById('Status');
+            const textarea = document.getElementById('Reply');
+
+            if (textarea && select) {
+
+                textarea.addEventListener('input', function () {
+
+                    // 有回覆內容時，自動切換為「已回覆」
+                    if (this.value.trim().length > 0) {
+
+                        select.value = '2';
+
+                    } else {
+
+                        // 清空回覆時，從「已回覆」切回「已讀」
+                        if (select.value === '2') {
+                            select.value = '1';
+                        }
+
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
+}

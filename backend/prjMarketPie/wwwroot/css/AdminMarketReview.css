@@ -1,0 +1,471 @@
+﻿
+/* ========================================
+   市集派 - 後台市集審核
+   AdminMarketReview.css | Light / Dark
+   參考 AdminUserIndex.css
+   ======================================== */
+
+/* ========================================
+   淺色模式
+   ======================================== */
+
+.market-review-page {
+    --review-orange: #AA5234;
+    --review-orange-dark: #8F4128;
+    --review-brown: #392F29;
+    --review-muted: #675B50;
+    --review-border: #E8DED2;
+    --review-card: #FFFDFB;
+    --review-card-head: #FFF9F2;
+    --review-input: #FFFCF8;
+    --review-input-border: #BDA18B;
+    --review-input-text: #392F29;
+    --review-placeholder: #78695D;
+    --review-label: #514036;
+    --review-focus: rgba(170, 82, 52, .20);
+    --review-button-text: #FFFFFF;
+    padding: 8px 12px 24px;
+    color: var(--review-brown);
+    font-family: "Noto Sans TC", sans-serif;
+    min-width: 0;
+}
+
+/* ========================================
+   深色模式
+   與 AdminUserIndex.css 一致
+   ======================================== */
+
+[data-bs-theme="dark"] .market-review-page {
+    --review-orange: #E3B582;
+    --review-orange-dark: #F0C99E;
+    --review-brown: #F7F1E8;
+    --review-muted: #E1D6C9;
+    --review-border: #71685E;
+    --review-card: #49453F;
+    --review-card-head: #6B6259;
+    --review-input: #625A50;
+    --review-input-border: #B59B81;
+    --review-input-text: #FFF8EE;
+    --review-placeholder: #E4D5C5;
+    --review-label: #F0E4D6;
+    --review-focus: rgba(227, 181, 130, .25);
+    --review-button-text: #302F2B;
+}
+
+/* ========================================
+   共用頁面標題
+   ======================================== */
+
+.market-review-page-header {
+    margin-bottom: 26px;
+}
+
+    .market-review-page-header .mp-page-header {
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   共用卡片
+   ======================================== */
+
+.market-review-page .market-review-card {
+    background: var(--review-card);
+    border: 1px solid var(--review-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    margin-bottom: 24px;
+    color: var(--review-brown);
+    overflow: hidden;
+    min-width: 0;
+}
+
+[data-bs-theme="dark"] .market-review-page .market-review-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   卡片標題
+   ======================================== */
+
+.market-review-page .market-review-card-header {
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--review-border);
+}
+
+.market-review-page .market-review-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.market-review-page .market-review-section-mark {
+    width: 5px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--review-orange);
+    flex: 0 0 5px;
+}
+
+.market-review-page .market-review-section-heading h2 {
+    margin: 0;
+    color: var(--review-brown);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+/* ========================================
+   卡片內容
+   ======================================== */
+
+.market-review-page .market-review-card-body {
+    padding: 26px 28px;
+}
+
+/* ========================================
+   市集基本資訊
+   ======================================== */
+
+.market-review-page .market-review-info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+}
+
+.market-review-page .market-review-info-item {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 17px 4px;
+    border-bottom: 1px solid var(--review-border);
+}
+
+    .market-review-page .market-review-info-item:first-child {
+        padding-top: 4px;
+    }
+
+    .market-review-page .market-review-info-item:last-child {
+        padding-bottom: 4px;
+        border-bottom: none;
+    }
+
+    .market-review-page .market-review-info-item dt {
+        margin: 0;
+        color: var(--review-label);
+        font-size: 14px;
+        font-weight: 750;
+    }
+
+    .market-review-page .market-review-info-item dd {
+        margin: 0;
+        min-width: 0;
+    }
+
+.market-review-page .market-review-info-value {
+    color: var(--review-brown);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.market-review-page .market-review-name {
+    font-size: 15px;
+    font-weight: 750;
+}
+
+/* ========================================
+   目前審核狀態標籤
+   ======================================== */
+
+.market-review-page .market-review-status-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* 狀態圓點 */
+
+.market-review-page .market-review-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 7px;
+}
+
+/* 待審核：黃色 */
+
+.market-review-page .review-pending {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* 退回修改：橘色 */
+
+.market-review-page .review-returned {
+    color: #9B542C;
+    background: #FBE3D0;
+}
+
+/* 審核通過：綠色 */
+
+.market-review-page .review-approved {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* 審核不通過：紅色 */
+
+.market-review-page .review-rejected {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* 未知狀態：灰色 */
+
+.market-review-page .review-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/*
+   深色模式：
+   沿用會員管理清單的淺底深字標籤。
+   不覆蓋上述標籤顏色。
+*/
+
+/* ========================================
+   審核表單
+   ======================================== */
+
+.market-review-page .market-review-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.market-review-page .market-review-form-label {
+    color: var(--review-label);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* 下拉選單、文字輸入框 */
+
+.market-review-page .market-review-form-control {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 13px;
+    border: 1.5px solid var(--review-input-border);
+    border-radius: 10px;
+    background: var(--review-input);
+    color: var(--review-input-text);
+    font-size: 14px;
+    font-weight: 550;
+    font-family: inherit;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(55, 35, 23, .06);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    color-scheme: light;
+}
+
+[data-bs-theme="dark"] .market-review-page .market-review-form-control {
+    color-scheme: dark;
+}
+
+.market-review-page .market-review-form-control:focus {
+    border-color: var(--review-orange);
+    background: var(--review-input);
+    color: var(--review-input-text);
+    box-shadow: 0 0 0 3px var(--review-focus);
+}
+
+.market-review-page .market-review-form-control::placeholder {
+    color: var(--review-placeholder);
+    opacity: 1;
+}
+
+/* 下拉選單 */
+
+.market-review-page select.market-review-form-control {
+    cursor: pointer;
+}
+
+/* 審核訊息 */
+
+.market-review-page .market-review-textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* ========================================
+   驗證訊息
+   ======================================== */
+
+.market-review-page .market-review-field-error {
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.market-review-page .market-review-validation {
+    color: #B84237;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+    .market-review-page .market-review-validation:empty,
+    .market-review-page .market-review-field-error:empty {
+        display: none;
+    }
+
+    .market-review-page .market-review-validation ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+[data-bs-theme="dark"] .market-review-page .market-review-field-error,
+[data-bs-theme="dark"] .market-review-page .market-review-validation {
+    color: #FFAAA0;
+}
+
+/* ========================================
+   操作按鈕
+   ======================================== */
+
+.market-review-page .market-review-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--review-border);
+}
+
+.market-review-page .market-review-btn-submit,
+.market-review-page .market-review-btn-outline,
+.market-review-page .market-review-btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 750;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+/* 送出審核 */
+
+.market-review-page .market-review-btn-submit {
+    border: 1px solid var(--review-orange);
+    background: var(--review-orange);
+    color: var(--review-button-text);
+}
+
+    .market-review-page .market-review-btn-submit:hover {
+        background: var(--review-orange-dark);
+        border-color: var(--review-orange-dark);
+        color: var(--review-button-text);
+        transform: translateY(-1px);
+    }
+
+/* 返回查看市集 */
+
+.market-review-page .market-review-btn-outline {
+    border: 1px solid #CDA482;
+    background: #FFF2E5;
+    color: #95502E;
+}
+
+    .market-review-page .market-review-btn-outline:hover {
+        background: #F6DFCB;
+        color: #793B20;
+    }
+
+/* 返回市集列表 */
+
+.market-review-page .market-review-btn-reset {
+    border: 1px solid var(--review-input-border);
+    background: var(--review-input);
+    color: var(--review-input-text);
+}
+
+    .market-review-page .market-review-btn-reset:hover {
+        background: var(--review-card-head);
+        color: var(--review-brown);
+    }
+
+/* 深色模式次要按鈕 */
+
+[data-bs-theme="dark"] .market-review-page .market-review-btn-outline {
+    border-color: #B99B7D;
+    background: #655344;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"] .market-review-page .market-review-btn-outline:hover {
+        background: #79614D;
+        color: #FFF1DE;
+    }
+
+/* ========================================
+   響應式
+   ======================================== */
+
+@media (max-width: 900px) {
+
+    .market-review-page {
+        padding: 8px 8px 20px;
+    }
+
+        .market-review-page .market-review-info-item {
+            grid-template-columns: 130px minmax(0, 1fr);
+        }
+}
+
+@media (max-width: 600px) {
+
+    .market-review-page .market-review-card-header {
+        padding: 18px 16px;
+    }
+
+    .market-review-page .market-review-card-body {
+        padding: 20px 16px;
+    }
+
+    .market-review-page .market-review-info-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 15px 2px;
+    }
+
+    .market-review-page .market-review-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .market-review-page .market-review-btn-submit,
+    .market-review-page .market-review-btn-outline,
+    .market-review-page .market-review-btn-reset {
+        width: 100%;
+    }
+}

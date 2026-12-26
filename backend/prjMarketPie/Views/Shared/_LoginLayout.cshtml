@@ -1,0 +1,25 @@
+﻿
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - 市集派</title>
+
+    <link rel="stylesheet"
+          href="~/css/AdminLogin.css"
+          asp-append-version="true" />
+</head>
+<body>
+    @RenderBody()
+
+    @* 先載入 jQuery，供登入頁 JavaScript 使用 *@
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    @await RenderSectionAsync(
+        "Scripts", required: false)
+</body>
+</html>

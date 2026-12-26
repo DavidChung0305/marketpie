@@ -1,0 +1,204 @@
+﻿
+@model prjMarketPie.ViewModels.CMarketReviewViewModel
+
+@{
+    ViewData["Title"] = "市集審核";
+
+    // 依目前審核狀態顯示不同標籤顏色
+    var reviewClass = Model.ReviewStatusText switch
+    {
+        "待審核" => "review-pending",
+        "退回修改" => "review-returned",
+        "審核通過" => "review-approved",
+        "審核不通過" => "review-rejected",
+        _ => "review-default"
+    };
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminMarketReview.css"
+      asp-append-version="true" />
+
+<div class="market-review-page">
+
+    <!-- 共用頁面標題 -->
+    <div class="market-review-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "市集審核",
+                Subtitle: "檢視市集資訊並進行審核作業"
+            )
+        )
+
+    </div>
+
+    <!-- 市集基本資訊 -->
+    <section class="market-review-card">
+
+        <div class="market-review-card-header">
+
+            <div class="market-review-section-heading">
+                <span class="market-review-section-mark"></span>
+                <h2>市集基本資訊</h2>
+            </div>
+
+        </div>
+
+        <div class="market-review-card-body">
+
+            <dl class="market-review-info-grid">
+
+                <!-- 市集名稱 -->
+                <div class="market-review-info-item">
+
+                    <dt>市集名稱</dt>
+
+                    <dd class="market-review-info-value market-review-name">
+                        @Model.MarketName
+                    </dd>
+
+                </div>
+
+                <!-- 主辦單位 -->
+                <div class="market-review-info-item">
+
+                    <dt>主辦單位</dt>
+
+                    <dd class="market-review-info-value">
+                        @Model.OrganizerName
+                    </dd>
+
+                </div>
+
+                <!-- 目前審核狀態 -->
+                <div class="market-review-info-item">
+
+                    <dt>目前審核狀態</dt>
+
+                    <dd class="market-review-info-value">
+
+                        <span class="market-review-status-tag @reviewClass">
+                            <span class="market-review-status-dot"></span>
+                            @Model.ReviewStatusText
+                        </span>
+
+                    </dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+    </section>
+
+    <!-- 審核作業 -->
+    <section class="market-review-card">
+
+        <div class="market-review-card-header">
+
+            <div class="market-review-section-heading">
+                <span class="market-review-section-mark"></span>
+                <h2>審核作業</h2>
+            </div>
+
+        </div>
+
+        <div class="market-review-card-body">
+
+            <form asp-action="Review" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="MarketId" />
+
+                <!-- 審核結果 -->
+                <div class="market-review-form-field">
+
+                    <label asp-for="ReviewStatus"
+                           class="market-review-form-label">
+                        審核結果
+                    </label>
+
+                    <select asp-for="ReviewStatus"
+                            class="form-select market-review-form-control">
+
+                        <option value="">請選擇審核結果</option>
+                        <option value="2">退回修改</option>
+                        <option value="3">審核通過</option>
+                        <option value="4">審核不通過</option>
+
+                    </select>
+
+                    <span asp-validation-for="ReviewStatus"
+                          class="market-review-field-error"></span>
+
+                </div>
+
+                <!-- 審核訊息 -->
+                <div class="market-review-form-field">
+
+                    <label asp-for="ReviewNote"
+                           class="market-review-form-label">
+                        審核訊息
+                    </label>
+
+                    <textarea asp-for="ReviewNote"
+                              class="form-control market-review-form-control market-review-textarea"
+                              rows="4"
+                              placeholder="請輸入審核說明..."></textarea>
+
+                    <span asp-validation-for="ReviewNote"
+                          class="market-review-field-error"></span>
+
+                </div>
+
+                <!-- 驗證訊息 -->
+                <div asp-validation-summary="All"
+                     class="market-review-validation"></div>
+
+                <!-- 操作按鈕 -->
+                <div class="market-review-actions">
+
+                    <button type="submit"
+                            class="market-review-btn-submit">
+
+                        <i class="bi bi-check-circle"></i>
+                        送出審核
+
+                    </button>
+
+                    <a asp-action="Details"
+                       asp-route-id="@Model.MarketId"
+                       class="market-review-btn-outline">
+
+                        <i class="bi bi-eye"></i>
+                        返回查看市集
+
+                    </a>
+
+                    <a asp-action="Index"
+                       class="market-review-btn-reset">
+
+                        <i class="bi bi-arrow-left"></i>
+                        返回市集列表
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

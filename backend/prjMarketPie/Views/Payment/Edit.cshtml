@@ -1,0 +1,319 @@
+﻿
+@model prjMarketPie.ViewModels.PaymentEditVM
+
+@{
+    ViewData["Title"] = "修改付款紀錄";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminPaymentEdit.css"
+      asp-append-version="true" />
+
+<div class="payment-edit-page">
+
+    @* ========================================
+       頁面標題
+    ======================================== *@
+
+    <div class="payment-edit-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "修改付款紀錄",
+                Subtitle: "編輯付款單號、交易資訊、付款狀態與相關時間"
+            )
+        )
+
+    </div>
+
+    @* ========================================
+       修改表單
+    ======================================== *@
+
+    <form asp-action="Edit"
+          method="post"
+          class="payment-edit-form">
+
+        @Html.AntiForgeryToken()
+
+        @* 隱藏主鍵，保留原本 POST 傳遞 *@
+        <input type="hidden" asp-for="PaymentID" />
+
+        <section class="payment-edit-card">
+
+            @* 卡片標題 *@
+
+            <div class="payment-edit-card-header">
+
+                <div class="payment-edit-section-heading">
+
+                    <span class="payment-edit-section-mark"></span>
+
+                    <h2>付款基本資訊</h2>
+
+                </div>
+
+            </div>
+
+            <div class="payment-edit-card-body">
+
+                @* ========================================
+                   驗證摘要
+                ======================================== *@
+
+                <div asp-validation-summary="ModelOnly"
+                     class="payment-edit-validation-summary text-danger">
+                </div>
+
+                @* ========================================
+                   第一行：付款單號 / 金額
+                ======================================== *@
+
+                <div class="payment-edit-grid payment-edit-grid-two">
+
+                    @* 付款單號 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="PaymentNo"
+                               class="payment-edit-label">
+                        </label>
+
+                        <input asp-for="PaymentNo"
+                               class="form-control payment-edit-input"
+                               placeholder="請輸入付款單號" />
+
+                        <span asp-validation-for="PaymentNo"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 金額 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="Amount"
+                               class="payment-edit-label">
+                        </label>
+
+                        <div class="payment-edit-input-group">
+
+                            <span class="payment-edit-input-prefix">
+                                NT$
+                            </span>
+
+                            <input asp-for="Amount"
+                                   type="number"
+                                   step="0.01"
+                                   class="form-control payment-edit-input has-prefix"
+                                   placeholder="請輸入金額" />
+
+                        </div>
+
+                        <span asp-validation-for="Amount"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   第二行：付款類型 / 付款方式 / 付款狀態
+                   桌面版三欄並排
+                ======================================== *@
+
+                <div class="payment-edit-grid payment-edit-grid-three">
+
+                    @* 付款類型 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="PaymentType"
+                               class="payment-edit-label">
+                        </label>
+
+                        <select asp-for="PaymentType"
+                                class="form-select payment-edit-select">
+
+                            <option value="1">攤位租金</option>
+                            <option value="2">廣告曝光</option>
+                            <option value="3">刊登方案</option>
+
+                        </select>
+
+                        <span asp-validation-for="PaymentType"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 付款方式 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="PaymentMethod"
+                               class="payment-edit-label">
+                        </label>
+
+                        <select asp-for="PaymentMethod"
+                                class="form-select payment-edit-select">
+
+                            <option value="1">信用卡</option>
+                            <option value="2">LINE Pay</option>
+                            <option value="3">銀行轉帳</option>
+
+                        </select>
+
+                        <span asp-validation-for="PaymentMethod"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 付款狀態 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="PaymentStatus"
+                               class="payment-edit-label">
+                        </label>
+
+                        <select asp-for="PaymentStatus"
+                                class="form-select payment-edit-select">
+
+                            <option value="0">未付款</option>
+                            <option value="1">已付款</option>
+                            <option value="2">已退款</option>
+
+                        </select>
+
+                        <span asp-validation-for="PaymentStatus"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+                @* ========================================
+                   第三行：交易序號
+                ======================================== *@
+
+                <div class="payment-edit-field payment-edit-transaction-section">
+
+                    <label asp-for="TransactionNo"
+                           class="payment-edit-label">
+                    </label>
+
+                    <input asp-for="TransactionNo"
+                           class="form-control payment-edit-input"
+                           placeholder="請輸入交易序號" />
+
+                    <span asp-validation-for="TransactionNo"
+                          class="payment-edit-error">
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        @* ========================================
+           時間資訊
+        ======================================== *@
+
+        <section class="payment-edit-card">
+
+            <div class="payment-edit-card-header">
+
+                <div class="payment-edit-section-heading">
+
+                    <span class="payment-edit-section-mark"></span>
+
+                    <h2>時間資訊</h2>
+
+                </div>
+
+            </div>
+
+            <div class="payment-edit-card-body">
+
+                <div class="payment-edit-grid payment-edit-grid-two">
+
+                    @* 付款時間 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="PaidTime"
+                               class="payment-edit-label">
+                        </label>
+
+                        <input asp-for="PaidTime"
+                               type="datetime-local"
+                               value="@(Model.PaidTime?.ToString("yyyy-MM-ddTHH:mm"))"
+                               class="form-control payment-edit-input" />
+
+                        <span asp-validation-for="PaidTime"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                    @* 建立時間 *@
+
+                    <div class="payment-edit-field">
+
+                        <label asp-for="CreatedTime"
+                               class="payment-edit-label">
+                        </label>
+
+                        <input asp-for="CreatedTime"
+                               type="datetime-local"
+                               value="@Model.CreatedTime.ToString("yyyy-MM-ddTHH:mm")"
+                               class="form-control payment-edit-input" />
+
+                        <span asp-validation-for="CreatedTime"
+                              class="payment-edit-error">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        @* ========================================
+           底部操作按鈕
+        ======================================== *@
+
+        <div class="payment-edit-actions">
+
+            <button type="submit"
+                    class="payment-edit-save-btn">
+
+                <i class="bi bi-check-lg"></i>
+
+                儲存變更
+
+            </button>
+
+            <a asp-action="Index"
+               class="payment-edit-back-btn">
+
+                <i class="bi bi-arrow-left"></i>
+
+                返回列表
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

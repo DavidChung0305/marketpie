@@ -1,0 +1,711 @@
+﻿
+/* ========================================
+   市集派 - 後台客服案件管理
+   AdminSupportTicketIndex.css
+   Light / Dark
+======================================== */
+
+/* ========================================
+   淺色模式
+======================================== */
+
+.support-ticket-page {
+    --ticket-primary: #AA5234;
+    --ticket-primary-hover: #8F4128;
+    --ticket-text: #392F29;
+    --ticket-muted: #675B50;
+    --ticket-border: #E8DED2;
+    --ticket-card: #FFFDFB;
+    --ticket-table-bg: #FFFDFB;
+    --ticket-table-head: #FFF9F2;
+    --ticket-table-hover: #FAF0E6;
+    --ticket-focus: rgba(170, 82, 52, .20);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 8px 12px 24px;
+    color: var(--ticket-text);
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    .support-ticket-page *,
+    .support-ticket-page *::before,
+    .support-ticket-page *::after {
+        box-sizing: border-box;
+    }
+
+/* ========================================
+   深色模式
+======================================== */
+
+[data-bs-theme="dark"] .support-ticket-page {
+    --ticket-primary: #E3B582;
+    --ticket-primary-hover: #F0C99E;
+    --ticket-text: #F7F1E8;
+    --ticket-muted: #E1D6C9;
+    --ticket-border: #71685E;
+    --ticket-card: #49453F;
+    --ticket-table-bg: #5C554D;
+    --ticket-table-head: #6B6259;
+    --ticket-table-hover: #686056;
+    --ticket-focus: rgba(227, 181, 130, .25);
+}
+
+/* ========================================
+   頁面標題
+======================================== */
+
+.support-ticket-page .support-ticket-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+
+    .support-ticket-page
+    .support-ticket-page-header .mp-page-header {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-bottom: 0;
+    }
+
+/* ========================================
+   列表卡片
+======================================== */
+
+.support-ticket-page .support-ticket-list-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--ticket-card);
+    border: 1px solid var(--ticket-border);
+    border-radius: 18px;
+    color: var(--ticket-text);
+    box-shadow: 0 5px 22px rgba(60, 40, 26, .06);
+    overflow: hidden;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .support-ticket-list-card {
+    box-shadow: none;
+}
+
+/* ========================================
+   列表標題
+======================================== */
+
+.support-ticket-page .support-ticket-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--ticket-border);
+}
+
+/* ========================================
+   區塊標題
+======================================== */
+
+.support-ticket-page .support-ticket-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.support-ticket-page .support-ticket-section-mark {
+    width: 5px;
+    height: 21px;
+    flex: 0 0 5px;
+    background: var(--ticket-primary);
+    border-radius: 6px;
+}
+
+.support-ticket-page .support-ticket-section-heading h2 {
+    margin: 0;
+    color: var(--ticket-text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+/* ========================================
+   案件筆數
+======================================== */
+
+.support-ticket-page .support-ticket-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 5px 12px;
+    background: var(--ticket-table-head);
+    border: 1px solid var(--ticket-border);
+    border-radius: 8px;
+    color: var(--ticket-muted);
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+/* ========================================
+   表格容器
+======================================== */
+
+.support-ticket-page .support-ticket-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ticket-border) transparent;
+}
+
+/* ========================================
+   表格基本樣式
+======================================== */
+
+.support-ticket-page .support-ticket-table {
+    width: 100%;
+    min-width: 1050px;
+    margin: 0;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--ticket-table-bg);
+    color: var(--ticket-text);
+    font-size: 13px;
+    --bs-table-bg: var(--ticket-table-bg);
+    --bs-table-color: var(--ticket-text);
+    --bs-table-border-color: var(--ticket-border);
+}
+
+    /* ========================================
+   表格標頭
+======================================== */
+
+    .support-ticket-page .support-ticket-table thead,
+    .support-ticket-page .support-ticket-table thead th {
+        background: var(--ticket-table-head);
+    }
+
+        .support-ticket-page .support-ticket-table thead th {
+            padding: 16px 13px;
+            border-bottom: 1px solid var(--ticket-border);
+            color: var(--ticket-text);
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+[data-bs-theme="dark"]
+.support-ticket-page .support-ticket-table thead th {
+    border-bottom-color: #928071;
+}
+
+/* ========================================
+   表格內容
+   預設置中
+======================================== */
+
+.support-ticket-page .support-ticket-table tbody td {
+    padding: 16px 13px;
+    background: var(--ticket-table-bg);
+    border-bottom: 1px solid var(--ticket-border);
+    color: var(--ticket-text);
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.6;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.support-ticket-page .support-ticket-table tbody tr:hover td {
+    background: var(--ticket-table-hover);
+}
+
+.support-ticket-page .support-ticket-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   欄位寬度
+======================================== */
+
+.support-ticket-page .support-ticket-table .col-index {
+    width: 55px;
+}
+
+.support-ticket-page .support-ticket-table .col-ticket-no {
+    width: 155px;
+}
+
+.support-ticket-page .support-ticket-table .col-category {
+    width: 125px;
+}
+
+.support-ticket-page .support-ticket-table .col-subject {
+    width: 245px;
+}
+
+.support-ticket-page .support-ticket-table .col-status {
+    width: 115px;
+}
+
+.support-ticket-page .support-ticket-table .col-date {
+    width: 155px;
+}
+
+.support-ticket-page .support-ticket-table .col-actions {
+    width: 150px;
+}
+
+/* ========================================
+   序號：置中
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-index {
+    text-align: center;
+    color: var(--ticket-muted);
+    font-weight: 650;
+}
+
+/* ========================================
+   案件編號：靠左
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-no {
+    text-align: left;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   案件類別：置中
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-category-cell {
+    text-align: center;
+}
+
+/* ========================================
+   主旨：靠左
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-subject {
+    text-align: left;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   處理狀態：置中
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-status-cell {
+    text-align: center;
+}
+
+/* ========================================
+   日期：置中
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-date {
+    text-align: center;
+    color: var(--ticket-muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ========================================
+   案件類別標籤
+======================================== */
+
+.support-ticket-page .ticket-category-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* 一般問題 */
+
+.support-ticket-page .ticket-category-general {
+    color: #8B4F21;
+    background: #FFEBD2;
+}
+
+/* 帳號問題 */
+
+.support-ticket-page .ticket-category-account {
+    color: #53538B;
+    background: #EAE8FA;
+}
+
+/* 刊登問題 */
+
+.support-ticket-page .ticket-category-listing {
+    color: #2F6B4F;
+    background: #DFF1E6;
+}
+
+/* 修改申請 */
+
+.support-ticket-page .ticket-category-change {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* 審核問題 */
+
+.support-ticket-page .ticket-category-review {
+    color: #315E86;
+    background: #DDECF8;
+}
+
+/* 報名問題 */
+
+.support-ticket-page .ticket-category-registration {
+    color: #326A60;
+    background: #E2F0EA;
+}
+
+/* 繳費問題 */
+
+.support-ticket-page .ticket-category-payment {
+    color: #985137;
+    background: #F5E3D8;
+}
+
+/* 檢舉用戶 */
+
+.support-ticket-page .ticket-category-report {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* 其他問題 */
+
+.support-ticket-page .ticket-category-other,
+.support-ticket-page .ticket-category-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   深色模式類別標籤
+   保留淺底深字
+======================================== */
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-general {
+    color: #8B4F21;
+    background: #FFEBD2;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-account {
+    color: #53538B;
+    background: #EAE8FA;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-listing {
+    color: #2F6B4F;
+    background: #DFF1E6;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-change {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-review {
+    color: #315E86;
+    background: #DDECF8;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-registration {
+    color: #326A60;
+    background: #E2F0EA;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-payment {
+    color: #985137;
+    background: #F5E3D8;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-report {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-other,
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-category-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   處理狀態標籤
+======================================== */
+
+.support-ticket-page .ticket-status-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* ========================================
+   狀態圓點
+======================================== */
+
+.support-ticket-page .ticket-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* ========================================
+   未處理：紅色
+   Status = 0
+======================================== */
+
+.support-ticket-page .ticket-status-unhandled {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+/* ========================================
+   已讀：黃色
+   Status = 1
+======================================== */
+
+.support-ticket-page .ticket-status-read {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+/* ========================================
+   已回覆：綠色
+   Status = 2
+======================================== */
+
+.support-ticket-page .ticket-status-replied {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+/* ========================================
+   已結案：灰色
+   Status = 3
+======================================== */
+
+.support-ticket-page .ticket-status-closed {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   未知狀態
+======================================== */
+
+.support-ticket-page .ticket-status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   深色模式處理狀態標籤
+======================================== */
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-status-unhandled {
+    color: #A7352D;
+    background: #FCE4E0;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-status-read {
+    color: #8D5517;
+    background: #FCEBC8;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-status-replied {
+    color: #236C45;
+    background: #DCF1E3;
+}
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-status-closed,
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-status-default {
+    color: #5C554E;
+    background: #EAE5DF;
+}
+
+/* ========================================
+   操作欄位
+======================================== */
+
+.support-ticket-page .support-ticket-table .ticket-actions-cell {
+    text-align: center;
+}
+
+/* ========================================
+   處理 / 回覆按鈕
+======================================== */
+
+.support-ticket-page .ticket-reply-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 13px;
+    background: #FFF2E5;
+    border: 1px solid #CDA482;
+    border-radius: 8px;
+    color: #95502E;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+    .support-ticket-page .ticket-reply-btn:hover {
+        background: #F6DFCB;
+        color: #793B20;
+    }
+
+/* ========================================
+   深色模式操作按鈕
+======================================== */
+
+[data-bs-theme="dark"]
+.support-ticket-page .ticket-reply-btn {
+    background: #655344;
+    border-color: #B99B7D;
+    color: #FFE2BC;
+}
+
+    [data-bs-theme="dark"]
+    .support-ticket-page .ticket-reply-btn:hover {
+        background: #79614D;
+        color: #FFF1DE;
+    }
+
+/* ========================================
+   查無資料
+======================================== */
+
+.support-ticket-page
+.support-ticket-table tbody td.support-ticket-empty {
+    padding: 55px 20px;
+    text-align: center;
+    color: var(--ticket-muted);
+}
+
+.support-ticket-page .support-ticket-empty-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--ticket-muted);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+    .support-ticket-page .support-ticket-empty-content i {
+        font-size: 28px;
+        opacity: .7;
+    }
+
+/* ========================================
+   鍵盤焦點
+======================================== */
+
+.support-ticket-page .ticket-reply-btn:focus-visible {
+    outline: 3px solid var(--ticket-focus);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RWD - 平板
+======================================== */
+
+@media (max-width: 900px) {
+
+    .support-ticket-page {
+        padding: 8px 8px 20px;
+    }
+
+        .support-ticket-page .support-ticket-table {
+            min-width: 1050px;
+        }
+}
+
+/* ========================================
+   RWD - 手機
+======================================== */
+
+@media (max-width: 700px) {
+
+    .support-ticket-page {
+        padding: 8px 0 20px;
+    }
+
+        .support-ticket-page .support-ticket-list-card {
+            border-radius: 14px;
+        }
+
+        .support-ticket-page .support-ticket-list-header {
+            padding: 18px 16px;
+        }
+
+        .support-ticket-page .support-ticket-section-heading h2 {
+            font-size: 15px;
+        }
+
+        .support-ticket-page .support-ticket-table {
+            min-width: 1050px;
+        }
+}

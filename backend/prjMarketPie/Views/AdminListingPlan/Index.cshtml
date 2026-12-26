@@ -1,0 +1,302 @@
+
+@model IEnumerable<prjMarketPie.ViewModels.ListingPlan.CListingPlanViewModel>
+
+@{
+    ViewData["Title"] = "刊登市集方案管理";
+
+    var plans = Model?.ToList()
+        ?? new List<prjMarketPie.ViewModels.ListingPlan.CListingPlanViewModel>();
+
+    var totalCount = plans.Count;
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminListingPlanIndex.css"
+      asp-append-version="true" />
+
+<div class="listing-plan-page">
+
+    @* ========================================
+       頁面標題與新增按鈕
+    ======================================== *@
+
+    <div class="listing-plan-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "刊登市集方案管理",
+                Subtitle: "管理市集刊登方案、價格、刊登額度與方案啟用狀態"
+            )
+        )
+
+        <a asp-action="Create"
+           class="listing-plan-create-btn">
+
+            <i class="bi bi-plus-lg"></i>
+
+            建立新方案
+
+        </a>
+
+    </div>
+
+    @* ========================================
+       刪除失敗訊息
+    ======================================== *@
+
+    @if (TempData["DeleteError"] != null)
+    {
+        <div class="listing-plan-alert"
+             role="alert">
+
+            <div class="listing-plan-alert-content">
+
+                <i class="bi bi-exclamation-circle-fill"></i>
+
+                <span>@TempData["DeleteError"]</span>
+
+            </div>
+
+        </div>
+    }
+
+    @* ========================================
+       方案管理列表
+    ======================================== *@
+
+    <section class="listing-plan-card">
+
+        <div class="listing-plan-card-header">
+
+            <div class="listing-plan-section-heading">
+
+                <span class="listing-plan-section-mark"></span>
+
+                <h2>刊登方案列表</h2>
+
+            </div>
+
+            <span class="listing-plan-count">
+                共 @totalCount 筆
+            </span>
+
+        </div>
+
+        <div class="listing-plan-card-body">
+
+            @if (totalCount > 0)
+            {
+                <div class="listing-plan-table-responsive">
+
+                    <table class="table listing-plan-table">
+
+                        <thead>
+                            <tr>
+
+                                <th class="col-sort">
+                                    序
+                                </th>
+
+                                <th class="col-name">
+                                    @Html.DisplayNameFor(model => model.PlanName)
+                                </th>
+
+                                <th class="col-price">
+                                    @Html.DisplayNameFor(model => model.Price)
+                                </th>
+
+                                <th class="col-quota">
+                                    @Html.DisplayNameFor(model => model.ListingQuota)
+                                </th>
+
+                                <th class="col-months">
+                                    @Html.DisplayNameFor(model => model.ValidMonths)
+                                </th>
+
+                                <th class="col-description">
+                                    @Html.DisplayNameFor(model => model.Description)
+                                </th>
+
+                                <th class="col-status">
+                                    @Html.DisplayNameFor(model => model.IsActive)
+                                </th>
+
+                                <th class="col-action">
+                                    操作
+                                </th>
+
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @{
+                                int count = 0;
+                            }
+
+                            @foreach (var item in plans)
+                            {
+                                count++;
+
+                                <tr>
+
+                                    @* 序號 *@
+
+                                    <td class="col-sort">
+                                        @count
+                                    </td>
+
+                                    @* 方案名稱 *@
+
+                                    <td class="col-name">
+
+                                        <span class="listing-plan-name">
+                                            @item.PlanName
+                                        </span>
+
+                                    </td>
+
+                                    @* 方案價格 *@
+
+                                    <td class="col-price">
+
+                                        <span class="listing-plan-price">
+                                            @(item.Price?.ToString("C0") ?? "—")
+                                        </span>
+
+                                    </td>
+
+                                    @* 刊登額度 *@
+
+                                    <td class="col-quota">
+
+                                        <span class="listing-plan-quota">
+                                            @item.ListingQuota
+                                        </span>
+
+                                        <span class="listing-plan-unit">
+                                            場
+                                        </span>
+
+                                    </td>
+
+                                    @* 有效期限 *@
+
+                                    <td class="col-months">
+
+                                        <span class="listing-plan-months">
+                                            @item.ValidMonths
+                                        </span>
+
+                                        <span class="listing-plan-unit">
+                                            個月
+                                        </span>
+
+                                    </td>
+
+                                    @* 方案說明 *@
+
+                                    <td class="col-description">
+
+                                        <span class="listing-plan-description">
+                                            @item.Description
+                                        </span>
+
+                                    </td>
+
+                                    @* 啟用狀態 *@
+
+                                    <td class="col-status">
+
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="listing-plan-status status-active">
+
+                                                <span class="listing-plan-status-dot"></span>
+
+                                                啟用
+
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="listing-plan-status status-inactive">
+
+                                                <span class="listing-plan-status-dot"></span>
+
+                                                停用
+
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    @* 操作按鈕 *@
+
+                                    <td class="col-action">
+
+                                        <div class="listing-plan-action-group">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@item.ListingPlanId"
+                                               class="listing-plan-view-btn">
+
+                                                <i class="bi bi-eye"></i>
+
+                                                查看
+
+                                            </a>
+
+                                            <form asp-action="Delete"
+                                                  asp-route-id="@item.ListingPlanId"
+                                                  method="post"
+                                                  class="listing-plan-delete-form"
+                                                  onsubmit="return confirm('確定要刪除此刊登方案嗎？');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="listing-plan-delete-btn"
+                                                        aria-label="刪除方案：@item.PlanName"
+                                                        title="刪除方案">
+
+                                                    <i class="bi bi-trash"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="listing-plan-empty">
+
+                    <div class="listing-plan-empty-content">
+
+                        <i class="bi bi-inbox"></i>
+
+                        <span>目前尚無刊登方案資料</span>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+</div>

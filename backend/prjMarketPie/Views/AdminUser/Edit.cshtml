@@ -1,0 +1,546 @@
+@model prjMarketPie.ViewModels.CUserFormViewModel
+
+@{
+    ViewData["Title"] = "使用者帳號管理";
+
+    // 取得資料庫目前的帳號狀態
+    string originalStatus = Model.StatusName ?? "";
+
+    // 此變數只判斷帳號狀態是否允許切換
+    // 角色權限由 AdminUserController 的 A0004U 驗證
+    bool canChangeStatus =
+        originalStatus == "正常" ||
+        originalStatus == "停權";
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminUserEdit.css"
+      asp-append-version="true" />
+
+<div class="user-edit-page">
+
+    <!-- 頁面標題 -->
+    <div class="edit-page-header">
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "使用者帳號資料",
+                Subtitle: "查看使用者基本資訊，並管理帳號停權狀態。"
+            )
+        )
+
+        <a asp-action="Index" class="header-back-link">
+            ← 返回使用者清單
+        </a>
+    </div>
+
+    <form asp-controller="AdminUser"
+          asp-action="Edit"
+          method="post"
+          id="userEditForm"
+          data-original-status="@originalStatus">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="AccountId" />
+        <input type="hidden" asp-for="StatusName" id="StatusName" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="edit-validation-summary"></div>
+
+        <!-- 基本資料 -->
+        <section class="edit-card">
+
+            <div class="edit-card-heading">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2>基本資料</h2>
+                    <p>使用者註冊時所建立的帳號資訊。</p>
+                </div>
+            </div>
+
+            <div class="edit-fields-grid">
+
+                <div class="edit-field">
+                    <label>帳號 Email</label>
+                    <div class="readonly-field">
+                        @(Model.AccountEmail ?? "-")
+                    </div>
+                </div>
+
+                <div class="edit-field">
+                    <label>使用者身分</label>
+                    <div class="readonly-field">
+                        @(Model.RoleName ?? "-")
+                    </div>
+                </div>
+
+                <div class="edit-field">
+                    <label>名稱</label>
+                    <div class="readonly-field">
+                        @(Model.Name ?? "-")
+                    </div>
+                </div>
+
+                <div class="edit-field">
+                    <label>聯絡人姓名</label>
+                    <div class="readonly-field">
+                        @(Model.ContactName ?? "-")
+                    </div>
+                </div>
+
+                <div class="edit-field">
+                    <label>聯絡電話</label>
+                    <div class="readonly-field">
+                        @(Model.ContactPhone ?? "-")
+                    </div>
+                </div>
+
+                <div class="edit-field">
+                    <label>統編／身分證</label>
+                    <div class="readonly-field">
+                        @(Model.TaxId ?? "-")
+                    </div>
+                </div>
+
+                <div class="edit-field full-width">
+                    <label>帳號建立日期</label>
+                    <div class="readonly-field">
+                        @Model.CreatedTime.ToString("yyyy-MM-dd HH:mm")
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 帳號狀態 -->
+        <section class="edit-card status-card">
+
+            <div class="edit-card-heading">
+                <div class="section-icon orange-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2>帳號狀態管理</h2>
+                    <p>管理人員可執行停權及解除停權操作。</p>
+                </div>
+            </div>
+
+            <!-- 目前狀態 -->
+            <div class="current-status-bar">
+                <div class="current-status-content">
+                    <span class="status-label">目前帳號狀態</span>
+
+                    <span class="status-value status-@originalStatus"
+                          id="currentStatusBadge">
+                        @originalStatus
+                    </span>
+                </div>
+            </div>
+
+            <div class="status-options-title">
+                帳號狀態
+            </div>
+
+            <!-- 四種帳號狀態 -->
+            <div class="status-options">
+
+                <!-- 正常 -->
+                <button type="button"
+                        class="status-option"
+                        data-status="正常"
+                        aria-pressed="false">
+
+                    <span class="status-option-icon normal-icon">
+                        ✓
+                    </span>
+
+                    <span class="status-option-content">
+                        <strong>正常</strong>
+                        <small>帳號可正常登入及使用平台</small>
+                    </span>
+
+                    <span class="status-radio"></span>
+                </button>
+
+                <!-- 停權 -->
+                <button type="button"
+                        class="status-option"
+                        data-status="停權"
+                        aria-pressed="false">
+
+                    <span class="status-option-icon suspended-icon">
+                        !
+                    </span>
+
+                    <span class="status-option-content">
+                        <strong>停權</strong>
+                        <small>由平台管理人員暫停帳號使用權限</small>
+                    </span>
+
+                    <span class="status-radio"></span>
+                </button>
+
+                <!-- 停用：只能查看 -->
+                <button type="button"
+                        class="status-option readonly-option"
+                        data-status="停用"
+                        disabled>
+
+                    <span class="status-option-icon inactive-icon">
+                        —
+                    </span>
+
+                    <span class="status-option-content">
+                        <strong>停用</strong>
+                        <small>由使用者自行停用帳號</small>
+                        <span class="readonly-note">僅供查看</span>
+                    </span>
+
+                    <span class="status-radio"></span>
+                </button>
+
+                <!-- 封鎖：只能查看 -->
+                <button type="button"
+                        class="status-option readonly-option"
+                        data-status="封鎖"
+                        disabled>
+
+                    <span class="status-option-icon blocked-icon">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+                            <rect x="5" y="10"
+                                  width="14" height="11"
+                                  rx="2"></rect>
+                            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                        </svg>
+                    </span>
+
+                    <span class="status-option-content">
+                        <strong>封鎖</strong>
+                        <small>因登入安全機制而封鎖帳號</small>
+                        <span class="readonly-note">僅供查看</span>
+                    </span>
+
+                    <span class="status-radio"></span>
+                </button>
+
+            </div>
+
+            <!-- 不可編輯的狀態說明 -->
+            @if (!canChangeStatus)
+            {
+                <div class="status-notice">
+
+                    @if (originalStatus == "停用")
+                    {
+                        <span>
+                            此帳號已由使用者自行停用，
+                            後台不可直接修改其狀態。
+                        </span>
+                    }
+                    else if (originalStatus == "封鎖")
+                    {
+                        <span>
+                            此帳號目前處於封鎖狀態，
+                            請依帳號安全管理流程處理。
+                        </span>
+                    }
+                    else
+                    {
+                        <span>
+                            此帳號目前不支援從本頁修改狀態。
+                        </span>
+                    }
+
+                </div>
+            }
+
+            <!-- 停權原因 -->
+            <div class="suspension-reason-panel"
+                 id="suspensionReasonPanel"
+                 hidden>
+
+                <div class="reason-heading">
+                    <h3>
+                        停權原因
+                        <span class="required-mark">*</span>
+                    </h3>
+
+                    <p>
+                        請填寫停權原因，此內容將保留於帳號停權紀錄中。
+                    </p>
+                </div>
+
+                <textarea id="suspensionReason"
+                          name="suspensionReason"
+                          maxlength="500"
+                          rows="4"
+                          placeholder="請輸入停權原因，例如：違反平台使用規範..."></textarea>
+
+                <div class="reason-footer">
+                    <span id="reasonError"
+                          class="reason-error"></span>
+
+                    <span class="reason-counter">
+                        <span id="reasonCount">0</span> / 500
+                    </span>
+                </div>
+            </div>
+
+            <!-- 修改提示 -->
+            @if (canChangeStatus)
+            {
+                <div class="status-change-hint"
+                     id="statusChangeHint">
+                    尚未修改帳號狀態。
+                </div>
+            }
+
+        </section>
+
+        <!-- 操作區 -->
+        <div class="edit-actions">
+
+            <a asp-action="Index"
+               class="btn-cancel-edit">
+                返回清單
+            </a>
+
+            @if (canChangeStatus)
+            {
+                <button type="submit"
+                        id="saveButton"
+                        class="btn-save-edit"
+                        disabled>
+                    儲存變更
+                </button>
+            }
+
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("userEditForm");
+            if (!form) return;
+
+            const originalStatus = form.dataset.originalStatus;
+
+            const statusInput = document.getElementById("StatusName");
+            const statusButtons = document.querySelectorAll(".status-option");
+
+            const reasonPanel = document.getElementById("suspensionReasonPanel");
+            const reasonInput = document.getElementById("suspensionReason");
+            const reasonError = document.getElementById("reasonError");
+            const reasonCount = document.getElementById("reasonCount");
+
+            const saveButton = document.getElementById("saveButton");
+            const changeHint = document.getElementById("statusChangeHint");
+
+            let selectedStatus = originalStatus;
+            let isSubmitting = false;
+
+            // 只允許正常與停權互相切換
+            function isAllowedStatus(status) {
+
+                if (status === originalStatus) {
+                    return true;
+                }
+
+                if (originalStatus === "正常") {
+                    return status === "停權";
+                }
+
+                if (originalStatus === "停權") {
+                    return status === "正常";
+                }
+
+                return false;
+            }
+
+            // 更新畫面
+            function updateUI() {
+
+                const hasChanged =
+                    selectedStatus !== originalStatus;
+
+                const needsReason =
+                    originalStatus === "正常" &&
+                    selectedStatus === "停權";
+
+                statusInput.value = selectedStatus;
+
+                statusButtons.forEach(function (button) {
+
+                    const status = button.dataset.status;
+
+                    const allowed =
+                        isAllowedStatus(status) &&
+                        status !== "停用" &&
+                        status !== "封鎖";
+
+                    button.disabled = !allowed;
+
+                    button.classList.toggle(
+                        "is-selected",
+                        status === selectedStatus
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(status === selectedStatus)
+                    );
+                });
+
+                reasonPanel.hidden = !needsReason;
+                reasonInput.required = needsReason;
+
+                if (!needsReason) {
+                    reasonError.textContent = "";
+                }
+
+                if (saveButton) {
+                    saveButton.disabled =
+                        !hasChanged || isSubmitting;
+                }
+
+                if (changeHint) {
+
+                    if (!hasChanged) {
+                        changeHint.textContent =
+                            "尚未修改帳號狀態。";
+
+                        changeHint.classList.remove(
+                            "has-changes"
+                        );
+                    }
+                    else {
+                        changeHint.textContent =
+                            "狀態將由「" + originalStatus +
+                            "」變更為「" + selectedStatus +
+                            "」，儲存後才會生效。";
+
+                        changeHint.classList.add(
+                            "has-changes"
+                        );
+                    }
+                }
+            }
+
+            // 點擊狀態卡片
+            statusButtons.forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    if (button.disabled || isSubmitting) {
+                        return;
+                    }
+
+                    selectedStatus = button.dataset.status;
+
+                    updateUI();
+                });
+            });
+
+            // 停權原因字數統計
+            reasonInput.addEventListener("input", function () {
+
+                reasonCount.textContent =
+                    reasonInput.value.length;
+
+                reasonError.textContent = "";
+            });
+
+            // 表單送出驗證
+            form.addEventListener("submit", function (event) {
+
+                if (isSubmitting) {
+                    event.preventDefault();
+                    return;
+                }
+
+                // 不允許未修改或非法狀態
+                if (selectedStatus === originalStatus ||
+                    !isAllowedStatus(selectedStatus)) {
+
+                    event.preventDefault();
+                    return;
+                }
+
+                const needsReason =
+                    originalStatus === "正常" &&
+                    selectedStatus === "停權";
+
+                // 停權原因必填
+                if (needsReason &&
+                    !reasonInput.value.trim()) {
+
+                    event.preventDefault();
+
+                    reasonError.textContent =
+                        "請輸入停權原因";
+
+                    reasonInput.focus();
+                    return;
+                }
+
+                // 停權原因不可超過500字
+                if (needsReason &&
+                    reasonInput.value.trim().length > 500) {
+
+                    event.preventDefault();
+
+                    reasonError.textContent =
+                        "停權原因不可超過500字";
+
+                    reasonInput.focus();
+                    return;
+                }
+
+                // 防止重複提交
+                isSubmitting = true;
+
+                if (saveButton) {
+                    saveButton.disabled = true;
+                    saveButton.textContent = "儲存中...";
+                }
+            });
+
+            // 初始化畫面
+            updateUI();
+        });
+    </script>
+}

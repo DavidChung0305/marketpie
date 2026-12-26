@@ -1,0 +1,640 @@
+
+@model prjMarketPie.Models.CMarketWrap
+
+@{
+    ViewData["Title"] = "查看市集";
+
+    // 市集活動狀態
+    var statusClass = Model.StatusText switch
+    {
+        "尚未上架" => "status-unpublished",
+        "已上架" => "status-published",
+        "已下架" => "status-unlisted",
+        "已過期" => "status-expired",
+        "強制下架" => "status-forced",
+        _ => "status-default"
+    };
+
+    // 審核狀態
+    var reviewClass = Model.ReviewStatusText switch
+    {
+        "待審核" => "review-pending",
+        "退回修改" => "review-returned",
+        "審核通過" => "review-approved",
+        "審核不通過" => "review-rejected",
+        _ => "review-default"
+    };
+}
+
+<link rel="stylesheet"
+      href="~/css/AdminMarketDetails.css"
+      asp-append-version="true" />
+
+<div class="market-details-page">
+
+    <!-- 頁面標題 -->
+    <div class="market-details-page-header">
+
+        @await Html.PartialAsync(
+            "_AdminPageHeader",
+            (
+                Title: "查看市集",
+                Subtitle: "檢視市集基本資料、攤位安排與審核資訊"
+            )
+        )
+
+    </div>
+
+    <!-- ============================
+         基本資料
+         ============================ -->
+    <section class="market-details-card">
+
+        <div class="market-details-card-header">
+            <div class="market-details-section-heading">
+                <span class="market-details-section-mark"></span>
+                <h2>基本資料</h2>
+            </div>
+        </div>
+
+        <div class="market-details-card-body">
+
+            <dl class="market-details-info-list">
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.MarketNo)</dt>
+                    <dd>@Html.DisplayFor(model => model.MarketNo)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.OrganizerName)</dt>
+                    <dd>@Html.DisplayFor(model => model.OrganizerName)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.MarketName)</dt>
+                    <dd class="market-details-emphasis">
+                        @Html.DisplayFor(model => model.MarketName)
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.Description)</dt>
+                    <dd class="market-details-multiline">
+                        @Html.DisplayFor(model => model.Description)
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.PosterUrl)</dt>
+                    <dd>
+                        @if (!string.IsNullOrWhiteSpace(Model.PosterUrl))
+                        {
+                            <img src="@Model.PosterUrl"
+                                 alt="市集海報"
+                                 class="market-details-poster" />
+                        }
+                        else
+                        {
+                            <span class="market-details-empty">
+                                尚未上傳市集海報
+                            </span>
+                        }
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.City)</dt>
+                    <dd>@Html.DisplayFor(model => model.City)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.District)</dt>
+                    <dd>@Html.DisplayFor(model => model.District)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.Address)</dt>
+                    <dd>@Html.DisplayFor(model => model.Address)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.ContactEmail)</dt>
+                    <dd>@Html.DisplayFor(model => model.ContactEmail)</dd>
+                </div>
+
+                <!-- 活動狀態 -->
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.StatusText)</dt>
+                    <dd>
+                        <span class="market-details-status-tag @statusClass">
+                            <span class="market-details-status-dot"></span>
+                            @Model.StatusText
+                        </span>
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.StartDate)</dt>
+                    <dd>@Model.StartDate?.ToString("yyyy/MM/dd")</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.EndDate)</dt>
+                    <dd>@Model.EndDate?.ToString("yyyy/MM/dd")</dd>
+                </div>
+
+                <!-- 每日活動時間 -->
+                <div class="market-details-info-item">
+                    <dt>每日活動時間</dt>
+                    <dd>
+                        @if (Model.Schedules.Any())
+                        {
+                            <div class="market-details-table-scroll">
+                                <table class="market-details-table market-details-schedule-table">
+                                    <thead>
+                                        <tr>
+                                            <th>活動日期</th>
+                                            <th>開始時間</th>
+                                            <th>結束時間</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var schedule in Model.Schedules)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @schedule.ScheduleDate.ToString("yyyy/MM/dd")
+                                                </td>
+                                                <td>
+                                                    @schedule.StartTime.ToString(@"hh\:mm")
+                                                </td>
+                                                <td>
+                                                    @schedule.EndTime.ToString(@"hh\:mm")
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="market-details-empty">
+                                尚未設定每日活動時間
+                            </span>
+                        }
+                    </dd>
+                </div>
+
+            </dl>
+
+        </div>
+    </section>
+
+    <!-- ============================
+         攤商招募
+         ============================ -->
+    <section class="market-details-card">
+
+        <div class="market-details-card-header">
+            <div class="market-details-section-heading">
+                <span class="market-details-section-mark"></span>
+                <h2>攤商招募</h2>
+            </div>
+        </div>
+
+        <div class="market-details-card-body">
+
+            <dl class="market-details-info-list">
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.BoothFee) (TWD)
+                    </dt>
+                    <dd>@Html.DisplayFor(model => model.BoothFee)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.BoothLimit)</dt>
+                    <dd>@Html.DisplayFor(model => model.BoothLimit)</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.BoothWidth)</dt>
+                    <dd>
+                        @(Model.BoothWidth?.ToString("0.##") ?? "未設定")
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.BoothDepth)</dt>
+                    <dd>
+                        @(Model.BoothDepth?.ToString("0.##") ?? "未設定")
+                    </dd>
+                </div>
+
+                <!-- 招募類別 -->
+                <div class="market-details-info-item">
+                    <dt>招募類別</dt>
+                    <dd>
+                        @if (Model.CategoryNames.Any())
+                        {
+                            <div class="market-details-category-list">
+                                @foreach (var categoryName in Model.CategoryNames)
+                                {
+                                    <span class="market-details-category-tag">
+                                        @categoryName
+                                    </span>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="market-details-empty">
+                                尚未設定招募類別
+                            </span>
+                        }
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.RecruitmentRequirements)
+                    </dt>
+                    <dd class="market-details-multiline">
+                        @Html.DisplayFor(model => model.RecruitmentRequirements)
+                    </dd>
+                </div>
+
+                <!-- 攤位配置圖 -->
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.BoothLayoutUrl)
+                    </dt>
+                    <dd>
+                        @if (!string.IsNullOrWhiteSpace(Model.BoothLayoutUrl))
+                        {
+                            <a href="@Model.BoothLayoutUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               title="點擊查看完整攤位配置圖"
+                               class="market-details-image-link">
+
+                                <img src="@Model.BoothLayoutUrl"
+                                     alt="攤位配置圖"
+                                     class="market-details-layout-image" />
+                            </a>
+
+                            <div class="market-details-image-hint">
+                                點擊圖片可查看完整尺寸
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="market-details-empty">
+                                尚未上傳攤位配置圖
+                            </span>
+                        }
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ApplicationStartDate)
+                    </dt>
+                    <dd>
+                        @Model.ApplicationStartDate?.ToString("yyyy/MM/dd")
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ApplicationEndDate)
+                    </dt>
+                    <dd>
+                        @Model.ApplicationEndDate?.ToString("yyyy/MM/dd")
+                    </dd>
+                </div>
+
+            </dl>
+
+        </div>
+    </section>
+
+    <!-- ============================
+         攤位安排
+         ============================ -->
+    <section class="market-details-card">
+
+        <div class="market-details-card-header">
+            <div class="market-details-section-heading">
+                <span class="market-details-section-mark"></span>
+                <h2>攤位安排</h2>
+            </div>
+        </div>
+
+        <div class="market-details-card-body">
+
+            <dl class="market-details-info-list">
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.BoothAssignmentStatusText)
+                    </dt>
+                    <dd>@Model.BoothAssignmentStatusText</dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.BoothAssignmentStartedAt)
+                    </dt>
+                    <dd>
+                        @(Model.BoothAssignmentStartedAt?.ToString("yyyy/MM/dd HH:mm:ss") ?? "尚未開始")
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.BoothAssignmentPublishedAt)
+                    </dt>
+                    <dd>
+                        @(Model.BoothAssignmentPublishedAt?.ToString("yyyy/MM/dd HH:mm:ss") ?? "尚未公布")
+                    </dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+    </section>
+
+    <!-- ============================
+         攤位配置明細
+         ============================ -->
+    <section class="market-details-card">
+
+        <div class="market-details-card-header market-details-booth-header">
+
+            <div class="market-details-booth-heading">
+
+                <div class="market-details-section-heading">
+                    <span class="market-details-section-mark"></span>
+                    <h2>攤位配置明細</h2>
+                </div>
+
+                <p class="market-details-booth-summary">
+                    已建立 <strong>@Model.BoothDetails.Count</strong> 個攤位，
+                    已安排 <strong>@Model.AssignedBoothCount</strong> 個
+                </p>
+
+            </div>
+
+            <button class="market-details-btn-collapse collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#boothDetailsCollapse"
+                    aria-expanded="false"
+                    aria-controls="boothDetailsCollapse">
+
+                <i class="bi bi-chevron-down"></i>
+                展開／收合明細
+
+            </button>
+
+        </div>
+
+        <div class="collapse" id="boothDetailsCollapse">
+
+            <div class="market-details-card-body market-details-booth-body">
+
+                @if (Model.BoothDetails.Any())
+                {
+                    <div class="market-details-table-scroll">
+
+                        <table class="market-details-table market-details-booth-table">
+
+                            <thead>
+                                <tr>
+                                    <th>攤位編號</th>
+                                    <th>攤商品牌</th>
+                                    <th>安排狀態</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var booth in Model.BoothDetails)
+                                {
+                                    <tr>
+                                        <td>@booth.BoothNumber</td>
+
+                                        <td>
+                                            @(booth.VendorName ?? "—")
+                                        </td>
+
+                                        <td>
+                                            @if (booth.VendorApplicationId.HasValue)
+                                            {
+                                                <span class="market-details-booth-assigned">
+                                                    <span class="market-details-status-dot"></span>
+                                                    已安排
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="market-details-booth-unassigned">
+                                                    尚未安排
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <p class="market-details-empty mb-0">
+                        尚未建立攤位編號
+                    </p>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ============================
+         審核資訊
+         ============================ -->
+    <section class="market-details-card">
+
+        <div class="market-details-card-header">
+            <div class="market-details-section-heading">
+                <span class="market-details-section-mark"></span>
+                <h2>審核資訊</h2>
+            </div>
+        </div>
+
+        <div class="market-details-card-body">
+
+            <dl class="market-details-info-list">
+
+                <!-- 審核狀態 -->
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.ReviewStatusText)
+                    </dt>
+                    <dd>
+                        <span class="market-details-status-tag @reviewClass">
+                            <span class="market-details-status-dot"></span>
+                            @Model.ReviewStatusText
+                        </span>
+                    </dd>
+                </div>
+
+                <!-- 審核訊息 -->
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.ReviewNote)</dt>
+                    <dd>
+                        @if (!string.IsNullOrWhiteSpace(Model.ReviewNote))
+                        {
+                            <span class="market-details-multiline">
+                                @Model.ReviewNote.Trim()
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="market-details-empty">
+                                無審核訊息
+                            </span>
+                        }
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.ReviewedTime)</dt>
+                    <dd>
+                        @(Model.ReviewedTime?.ToString("yyyy/MM/dd HH:mm:ss") ?? "尚未審核")
+                    </dd>
+                </div>
+
+                <!-- 審核人員 -->
+                <div class="market-details-info-item">
+                    <dt>審核人員</dt>
+                    <dd>
+                        @if (!string.IsNullOrWhiteSpace(Model.ReviewerName))
+                        {
+                            @Model.ReviewerName
+                        }
+                        else if (Model.ReviewedBy.HasValue)
+                        {
+                            <span class="market-details-empty">
+                                查無審核人員資料（ID：@Model.ReviewedBy）
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="market-details-empty">
+                                尚無審核人員紀錄
+                            </span>
+                        }
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.SubmittedTime)</dt>
+                    <dd>
+                        @(Model.SubmittedTime?.ToString("yyyy/MM/dd HH:mm:ss") ?? "尚未送審")
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.CorrectionDeadline)
+                    </dt>
+                    <dd>
+                        @(Model.CorrectionDeadline?.ToString("yyyy/MM/dd HH:mm:ss") ?? "無")
+                    </dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+    </section>
+
+    <!-- ============================
+         系統資訊
+         ============================ -->
+    <section class="market-details-card">
+
+        <div class="market-details-card-header">
+            <div class="market-details-section-heading">
+                <span class="market-details-section-mark"></span>
+                <h2>系統資訊</h2>
+            </div>
+        </div>
+
+        <div class="market-details-card-body">
+
+            <dl class="market-details-info-list">
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.CreatedTime)</dt>
+                    <dd>
+                        @Model.CreatedTime.ToString("yyyy/MM/dd HH:mm:ss")
+                    </dd>
+                </div>
+
+                <div class="market-details-info-item">
+                    <dt>@Html.DisplayNameFor(model => model.UpdatedTime)</dt>
+                    <dd>
+                        @(Model.UpdatedTime?.ToString("yyyy/MM/dd HH:mm:ss") ?? "尚未更新")
+                    </dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+    </section>
+
+    <!-- ============================
+         操作按鈕
+         ============================ -->
+    <div class="market-details-actions">
+
+        <a asp-action="Review"
+           asp-route-id="@Model.MarketId"
+           class="market-details-btn-primary">
+
+            <i class="bi bi-clipboard-check"></i>
+            審核
+
+        </a>
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.MarketId"
+           class="market-details-btn-outline">
+
+            <i class="bi bi-pencil-square"></i>
+            編輯
+
+        </a>
+
+        <a asp-action="Index"
+           class="market-details-btn-reset">
+
+            <i class="bi bi-arrow-left"></i>
+            返回市集列表
+
+        </a>
+
+    </div>
+
+</div>
